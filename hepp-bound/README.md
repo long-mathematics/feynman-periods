@@ -1,6 +1,8 @@
 # An irreducible counterexample to the Hepp-bound conjecture
 
-Contributed by Christopher D. Long · 14 December 2026 · [Paper](hepp-bound.pdf) · [LaTeX source](hepp-bound.tex) · [Mathematical review](REVIEW.md) · [Prior work](PRIORITY.md)
+Christopher D. Long · Submitted to Hexagon on 14 December 2026 · `2612.01992` · [Submission details](submission.md)
+
+[Paper](hepp-bound.pdf) · [LaTeX source](hepp-bound.tex) · [Mathematical review](REVIEW.md) · [Prior work](PRIORITY.md)
 
 The paper studies [Panzer’s Conjecture 1.2](https://ems.press/content/serial-article-files/39461#page=4) for primitive four-dimensional $\phi^4$ graphs. The main example uses two copies of a four-terminal block. Swapping two terminals preserves the Hepp bound but changes the period.
 
