@@ -2,7 +2,16 @@
 
 Research on algebraic relations among individual graph integrals and combinations that survive in physical observables. The first example is the two-loop equal-mass sunrise in two dimensions.
 
-* [The Arithmetic of the Equal-Mass Sunrise Feynman Integral](sunrise/sunrise.pdf) proves real non-splitting on every smooth fiber and determines the ideal of polynomial relations among all derivatives at smooth algebraic parameters. The numerical argument applies OpenAI’s Theorem 7.6(ii) at a point. See the [paper and checks](sunrise/README.md) and the [final review](sunrise/final-audit.md).
+## Equal-mass sunrise
+
+**[The Arithmetic of the Equal-Mass Sunrise Feynman Integral](sunrise/sunrise.pdf)**
+
+Christopher D. Long · Submitted to Hexagon on 14 December 2026 · `2612.01948` · [Submission details](sunrise/submission.md)
+
+The paper proves real non-splitting on every smooth fiber and determines the ideal of polynomial relations among all derivatives at smooth algebraic parameters. The numerical argument applies OpenAI’s Theorem 7.6(ii) at a point. See the [paper and checks](sunrise/README.md) and the [final review](sunrise/final-audit.md).
+
+## Related work
+
 * The [fixed-point comparison audit](sunrise/comparison-audit.pdf) checks the rank argument in Theorem 7.6(ii) and derives the ordinary period implication needed for the sunrise under explicit measurement hypotheses.
 * The [arithmetic availability audit](sunrise/availability-audit.pdf) derives sufficient error margins for those measurements and checks the simultaneous selection argument at a fixed point.
 * The [adelic comparison audit](sunrise/adelic-audit.pdf) checks the proof of Theorem A.1, reduces the modular plane input to four-point tensor comparisons and gives a direct proof for the parity codes used in the shared-bit estimate.

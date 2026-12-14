@@ -1,8 +1,8 @@
 # The Arithmetic of the Equal-Mass Sunrise Feynman Integral
 
-Christopher D. Long · 14 December 2026
+Christopher D. Long · Submitted to Hexagon on 14 December 2026 · `2612.01948` · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-[Manuscript](sunrise.pdf) · [pdfLaTeX source](sunrise.tex) · [Pre-submission audit](final-audit.md) · [Hexagon metadata](submission.md)
+[Manuscript](sunrise.pdf) · [pdfLaTeX source](sunrise.tex) · [Pre-submission audit](final-audit.md) · [Submission details](submission.md)
 
 ## Results
 
