@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,amsthm,lmodern,microtype,booktabs}
-\usepackage[margin=1.02in]{geometry}
+\usepackage[margin=0.96in]{geometry}
 \usepackage{xcolor}
 \definecolor{ink}{HTML}{173E5B}
 \usepackage[colorlinks=true,allcolors=ink]{hyperref}
@@ -28,7 +28,7 @@
 \title{\color{ink}Two independent periods of the sunrise graph\\[3pt]
 \large Real non-splitting at every smooth fiber and a numerical consequence}
 \author{Long Mathematics \quad$\cdot$\quad Research draft for review}
-\date{13 December 2026}
+\date{13 December 2026 $\cdot$ Revised after internal audit}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -142,7 +142,7 @@ Taking sign in the sequence of the pair gives the extension of
 Theorem~\ref{main} with $M_s=H^2(X,D)^{\rm sgn}$. Compare the
 pullback construction in \cite[(6.20), Lemma~6.21]{BV}.
 
-The lifted positive triangle $\Delta$ has boundary a generator
+For $s\in(0,1)$ the lifted positive triangle $\Delta$ has boundary a generator
 of the hexagon. It defines the dual vector above $1$ after orienting
 that generator, with sign projection understood. Its pairing with
 $\Omega$ is $S$. The form pulls back to zero on each boundary curve,
@@ -215,33 +215,49 @@ at one. Moreover, with normalized Haar measure on the unit two-torus,
 \end{equation}
 \end{lem}
 \begin{proof}
-At $0,1,9$ the homogeneous equation has a repeated exponent zero
-and one analytic solution up to scale. The other has a logarithm,
-as is also seen by reduction of order using $1/p$.
-At zero the line and conic meet transversely at two conjugate
-nonreal points. A circle about one neck on the line is taken by
-conjugation to the negative of a circle about the other. The two
-circles with their complex orientations are opposite in homology
-on the smoothed line with two disks removed. Thus the vanishing
-cycle is fixed. At one the cubic is
-$(x+y)(y+z)(z+x)=0$ in homogeneous coordinates. At any node the two
-branches are real and conjugation reverses the neck circle.
-The smoothing parameter is a local coordinate at each of these
-nodes since $xyz\ne0$ there.
+Here we determine the phases by real intervals on the Weierstrass
+model. Write $P_s(t)=t(t-e_-)(t-e_+)$ with
+\[
+ A=(s^2-6s-3)/4,\qquad
+ e_\pm=\tfrac12(-A\pm\sqrt{A^2-4s}).
+\]
+On $(0,1)$ we have $0<e_-<e_+$ since $A<0$ and
+$16(A^2-4s)=(s-1)^3(s-9)>0$.
+Lift the successive intervals $[0,e_-]$ and $[e_-,e_+]$ on one
+sheet and return on the other. On the first the square root is
+real and on the second purely imaginary. Thus their periods of the
+residue are real and imaginary respectively, both nonzero. The
+\emph{tube} periods have an extra $2\pi i$, so they are imaginary and
+real respectively. In particular the two cycles are independent over
+$\R$ and span real elliptic homology. The intervals vary continuously
+and give flat classes. With fixed real rescalings of the tubes,
+the two corresponding functions are $iu$ and $f$, where
+\[
+ \begin{aligned}
+ u(s)&=\frac{\sqrt3}{2\pi}
+ \int_0^1\frac{\dd v}{\sqrt{v(1-v)(e_+-e_-v)}},\\
+ f(s)&=\frac1{\pi}
+ \int_0^1\frac{\dd v}{\sqrt{v(1-v)(e_-+(e_+-e_-)v)}} .
+ \end{aligned}
+\]
+Indeed use $t=e_-v$ and $t=e_-+(e_+-e_-)v$.
+The limits $(e_-,e_+)\to(0,3/4)$ at zero and $(1,1)$ at one
+give $u(0)=f(1)=1$ by dominated convergence for the respective
+integrals. At $0,1,9$ the indicial equation has a double zero
+exponent, with one analytic solution up to scale and the other
+logarithmic by reduction of order. Boundedness therefore gives
+regularity at the claimed endpoints.
 
-In both cases the residue on a neck is a holomorphic unit times
-$\dd w/w$ in local coordinates $wv=\epsilon$. One sees this by
-writing the two-form in local coordinates for the nodal smoothing.
-Integration extracts a holomorphic constant term in $\epsilon$ with
-nonzero limit. The periods of the residue are therefore real at
-the first neck and purely imaginary at the second, on the common
-real interval. Multiplying by $2\pi i$ gives the stated tube types.
-They are real-linearly independent there. No nonzero real elliptic
-cycle has zero holomorphic period, by the Riemann bilinear relations.
-Thus after normalization $u,f$ remain positive. They are independent
-also as complex solutions. Otherwise the ratio of two independent
-elliptic periods would be constant despite the nonconstant
-$j$-invariant of the family (see \eqref{j} below).
+At zero $e_-\asymp s$. In the integral for $f$, put
+$\delta=e_-/(e_+-e_-)$ and factor out $(e_+-e_-)^{-1/2}$.
+Replacing $(1-v)^{-1/2}$ by one costs $O(1)$ uniformly, by
+integrability of $((1-v)^{-1/2}-1)/v$. The integral left is
+$2\operatorname{arsinh}(1/\sqrt\delta)$.
+Thus $f(s)=-(2/(\pi\sqrt3))\log s+O(1)$.
+In the logarithmic solution the log multiplies a constant times
+$u$, so this also determines its derivative to leading order.
+In particular the solutions are independent over $\C$ and
+$p(uf'-u'f)=-6\sqrt3/\pi$ by constancy and the limit at zero.
 
 For \eqref{torus}, $h(w)=\int_{\T^2}(T-w)^{-1}\dd\mu$ at $|w|>9$
 is a constant multiple of an absolute period of $\Omega$ on
@@ -278,7 +294,16 @@ $a,b$. Consequently
 \end{equation}
 Parallel transport uses real cycles so the test holds for continued
 branches. Changing the lift of the boundary adds a real tube
-combination and leaves the two tests unchanged.
+combination and leaves the two tests unchanged for fixed $iu,f$. More explicitly, with
+$W=[u,f]$, $a=i[f,S]/W$ and $b=[u,S]/W$ are the unique complex
+coefficients. Together the two conditions are also sufficient.
+Subtract the real combination from the top row to obtain a real
+functional taking the boundary class to $1$ and killing $F^1$.
+This respects both filtrations. Under a change of real tube basis
+the two imaginary parts transform by an invertible real matrix,
+and changing the lift only shifts the coefficients by real numbers.
+Thus simultaneous vanishing is invariant. One convenient path to
+each point suffices, even if the individual tests mix on another path.
 
 \begin{prop}\label{nosplit}
 At every $s\in U$ at least one condition in \eqref{conditions} fails.
@@ -419,24 +444,33 @@ entries and inverse entries vanishing at $c$ has differential zero
 along $c\Lie(G)_\C$.
 \end{lem}
 \begin{proof}
-Use \cite[Def.~6.7, Thm.~7.6(ii)]{O} with base a point, without
-free coordinates. At an infinite scale in the ordinary ultrapower,
-the fixed tuple of matrices and inverses is moderate. The graph
-over this base consists of that one tuple in the chosen marking.
-Hence the representative with gap on the graph is the tuple itself.
-The residue low locus $Y$ lies in every fixed algebraic equation
-over $\A$ satisfied by the tuple, since each such equation is low
-(and one may use the exact low locus at the gap representative).
-The base locus is the point. The asserted submersion reads
+Use \cite[Def.~6.7, Thm.~7.6(ii)]{O} with base $\operatorname{Spec}\A$,
+no free coordinates, a fixed marking and a Tate slot. In the ordinary
+ultrapower (regime U) with infinite scale and $g=0$, the constant
+tuple of matrices and inverses is moderate, since all its entries
+are standard finite numbers. The graph is a singleton in this marking.
+The \emph{last sentence} of (ii) gives a representative with gap on
+the graph. Hence that representative is $c$ itself. Moderateness
+alone would not give gap. The base locus is the point, so the
+generic group $M_X$ is the joint fiber group $G$, even at a CM point.
+
+By the exact-locus and gap lemmas of \cite[\S7.5]{O},
+the residue low locus $Y$ is the exact low locus of $c$. In particular
+it satisfies every fixed algebraic equation over $\A$ holding at $c$.
+A finite list of these is low since it has standard degrees, heights
+and a single common number field of standard degree. The frame
+entries can vary on $Y$ even though they are fixed on the graph.
+With $\Phi(\sigma)=c^{-1}\sigma$, part (ii) gives
 \[
  c^{-1}T_cY=\Lie(G)_{\!{}^*\C}
 \]
-in frame coordinates, including the inverse matrices by their
-defining equations. The fixed polynomial therefore has differential
-zero on every standard direction displayed in the lemma. These
-are ordinary complex equalities. For the same implication on
-subquotients one can also use adapted bases on the larger system
-and the surjection of Tannaka groups onto the subcategory group.
+on the forward matrix slots, with inverse slots determined by their
+equations. Thus for standard $X\in\Lie(G)_\C$ the differential
+of each fixed relation vanishes on
+$(cX,-Xc^{-1})$. This is an ordinary complex equality. In particular
+the period matrix of integrals is the \emph{inverse} comparison
+in rational Betti and algebraic de Rham bases. The real normalizations
+of Lemma~\ref{real} have no role in the algebraic equations.
 \end{proof}
 
 \paragraph{Verification of the geometric input.}
@@ -450,20 +484,39 @@ eightfold. Over $X$ introduce six equations
 $u_i v_i=s_i$ with $s_i$ the section defining $D_i$,
 $u_i$ scalar and $v_i$ in $\mathcal O_X(D_i)$. Transversality gives
 smoothness. The product of $1-\tau_i^*$, where $\tau_i$ replaces
-$(u_i,v_i)$ by $(1,s_i)$, selects the summand. On the inverse
-image of the boundary the corresponding factor contracts on each
-intersection over $D_i$. On the open with all $u_i\ne0$ one has
-the pair $(X,D)\times\mathbf G_m^6$. The relative restriction
-is an isomorphism by the local contractions in the cited lemma,
-and the projector selects the six degree-one torus factors.
-All maps respect the three realizations. Take the sign summand on
-the relative object and undo the twist. The same lemma supplies a
-finite presentation for each auxiliary Nori motive. These are
+$(u_i,v_i)$ by $(1,s_i)$, selects the summand. On the open with all $u_i\ne0$ the pair is
+$(X,D)\times\mathbf G_m^6$, and the projector selects the six
+degree-one torus factors. With $Z_D$ over $D$ and
+$Z^\circ$ the open just described, first compare $(Z,Z_D)$ to $Z$.
+On any intersection of preimages over $D_i$, a corresponding
+factor $u_iv_i=0$ contracts to $(0,0)$ and then moves to $(1,0)$,
+so $1-\tau_i^*$ kills its cohomology. The closed-cover spectral
+sequence and idempotence show that the product kills $H^*(Z_D)$.
+Second, restriction of relative cohomology to the open pair is an
+isomorphism. On small base polydisks meeting $D$ at the center,
+trivialize the bundles and use the vanishing sections as coordinates.
+Scale them by $\lambda^2$ down to zero, scaling both corresponding
+fiber variables by $\lambda$ on $Z$, and keeping the other $u_i$
+fixed. On $Z^\circ$ keep every $u_i$ fixed. Solve for the remaining
+$v_i$ in each case. Both homotopies preserve the pairs and end in
+their boundaries. This gives zero relative stalks for ordinary
+derived direct image along $D$, and off $D$ the two pairs agree.
+The isomorphisms use algebraic arrows of pairs, the projector and
+K\"unneth. The topological argument checks the Betti maps, so
+compatibility transfers the result to the other two realizations.
+Thus $H^2(X,D)(-6)\simeq\epsilon H^8(Z)$, with $\epsilon$ the
+product projector. Take sign on the relative object and undo the twist.
+The same lemma supplies a finite presentation for each auxiliary Nori motive. These are
 ordinary-coefficient generators with constant anchor, with smooth
 normal-crossing compactifications by resolution, finite data over
-number fields and integral Betti lattices modulo torsion. At a point
-level and variation impose no further geometric monodromy condition.
-We include a Tate line and all summands in the same application.
+number fields and integral Betti lattices modulo torsion.
+The geometric lattice modulo four is constant on a point.
+A finite extension of the number field stabilizes the chosen dyadic
+lattices since each stabilizer is open. The unit on a point is an
+allowed anchor by \cite[Def.~6.5]{O}. We include a Tate line and
+all summands in the same application. For the claim over the
+elliptic field alone the explicit eightfold and Tate twists suffice,
+since $H^1(E_s)$ is obtained from the quotient by untwisting.
 
 \begin{proof}[Proof of Theorem~\ref{numerical}]
 Adjoin any finite list of auxiliary objects in the definition of
@@ -654,7 +707,8 @@ the cancellations in the inhomogeneous recurrence.
 The extension and functional arguments do not use (C). The arithmetic
 conclusions do. We have not evaluated the separate dependence problem
 for multiple isogenous fibers, unequal masses, higher loops or
-gravitational amplitudes. The accompanying SageMath script
+gravitational amplitudes. The separate audit includes interval checks of continuation along
+specified paths and of the loop matrices. The accompanying SageMath script
 \texttt{check.py} checks the rational differential identities,
 the source term, the first eighty coefficients of the Wronskian
 identity and sample denominator tests. These computations check

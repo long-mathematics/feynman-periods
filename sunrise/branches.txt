@@ -1,0 +1,8 @@
+PASS: both value/derivative pairs match the real-interval integrals
+PASS: 1/2  Im[u,S]=zero in ball  Re[f,S]=3.24168927
+PASS:  -1  Im[u,S]=zero in ball  Re[f,S]=14.38441703
+PASS: 2+i  Im[u,S]=-12.01421976  Re[f,S]=-5.73771159
+PASS:   2  Im[u,S]=-7.09216265  Re[f,S]=-5.45954935
+PASS:  10  Im[u,S]=-57.69639762  Re[f,S]=-44.41470759
+PASS: positive loop around 0, both jets consistent
+PASS: positive loop around 1, both jets consistent

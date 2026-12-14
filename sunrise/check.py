@@ -93,7 +93,7 @@ def examples():
     print(f"PASS: j(2)={j(2)}, j(4)={j(4)}, j(3)=0 and {len(ps)} primes")
 
 
-def enclosures():
+def zero_bounds():
     # Rational lower sums on [0,1] for both factors at zero momentum.
     R = PolynomialRing(QQ, 'x')
     x = R.gen()
@@ -110,6 +110,11 @@ def enclosures():
     lo = 4*(D*L).integral()(1)+2*sum(c/QQ(i+1)**2 for i,c in enumerate(D.list()))
     hi = lo+6*(QQ(2)/3)**(M+1)+4*QQ(2)**(-M)
     assert 0 < lo < hi < 6
+    return lo, hi, N
+
+
+def enclosures():
+    lo, hi, N = zero_bounds()
     # Evaluate truncated Taylor sums at the endpoints. All coefficients
     # of the dependence on c_0 are positive by the torus formula.
     def sums(c0):

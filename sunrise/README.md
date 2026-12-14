@@ -1,5 +1,11 @@
 # Equal-mass sunrise
 
+## Internal audit
+
+[Audit report](audit.pdf) · [Audit source](audit.tex) · [Continuation checks](branches.py) · [Results](branches.txt)
+
+The audit of [the original draft](https://github.com/long-mathematics/feynman-periods/tree/5d6f09d/sunrise) found no fatal flaw in the real non-splitting proof or the use of the written comparison statement. The revised paper determines the phases using two real intervals, computes the exact Wronskian and distinguishes the real and rational frames. The audit checks the hypotheses for the relative object and the pointwise deduction. The numerical independence theorem remains conditional on the external comparison theorem.
+
 ## Results in the research draft
 
 [Paper](sunrise.pdf) · [LaTeX](sunrise.tex) · [SageMath checks](check.py) · [Exact transcript](verification.txt)
@@ -10,7 +16,7 @@ The draft treats the equal-mass scalar graph in two dimensions. The real non-spl
 * Under the comparison input, $S(s)$ and $S'(s)$ are algebraically independent at each smooth algebraic parameter over a field containing all pure, mixed Tate and 1-motive periods over the algebraic numbers. The result holds jointly for pairwise non-isogenous curves. One example is the infinite set $\{2,3,4\}\cup\{9-p:p\text{ prime},\ p\ge11\}$.
 * At $s=2$, the conditional transcendence degree over the algebraic numbers is five for $S(2),S'(2)$, two first-kind periods and $2\pi i$. It is six upon including the full elliptic matrix. The draft also states a projection criterion for other graph integrals with explicit comparison hypotheses.
 
-Run `make check SAGEPY=/path/to/sage/environment/bin/python` here with SageMath 10.9 and `make pdf` with latexmk and pdfLaTeX. The exact checks include two rational enclosures of width $10^{-45}$, algebraic differential identities and several finite tests. They do not formalize the proof. No independence theorem for arbitrary higher loops, unequal masses or gravitational observables is claimed.
+Run `make check SAGEPY=/path/to/sage/environment/bin/python` here with SageMath 10.9 and `make pdf` with latexmk and pdfLaTeX. The exact checks include two rational enclosures of width $10^{-45}$, algebraic differential identities and several finite tests. The branch checks also use 448-bit complex balls and explicit Taylor tail bounds on selected paths. These tests do not formalize the proof. No independence theorem for arbitrary higher loops, unequal masses or gravitational observables is claimed.
 
 ## Normalization and expansion at zero
 

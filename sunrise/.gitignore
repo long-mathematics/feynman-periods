@@ -1,0 +1,7 @@
+__pycache__/
+*.tmp
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out

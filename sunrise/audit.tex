@@ -1,0 +1,428 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,lmodern,booktabs,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{173E5B}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\C}{\mathbf C}
+\newcommand{\A}{\overline{\mathbf Q}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\OAI}{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1}
+\newcommand{\ZP}{\OAI/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex}
+\newcommand{\orig}{https://github.com/long-mathematics/feynman-periods/blob/5d6f09d1c3b88919f74ae2fe1038e6d8167b4701/sunrise/sunrise.tex}
+\newcommand{\susp}{https://github.com/long-mathematics/relative-schanuel/blob/387f1aaaf8e56c1189c53effb972af25b6a7276d/relative-mixed/relative-mixed-periods.tex}
+\title{\color{ink}Adversarial audit of the sunrise proof\\[3pt]
+\large Real splitting, continuation and comparison at an algebraic point}
+\author{Long Mathematics \quad$\cdot$\quad Internal mathematical review}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\noindent
+\textbf{Verdict.} I found no counterexample or fatal gap in the
+two main deductions of the \href{\orig}{draft at \texttt{5d6f09d}}.
+The sign of each tube period is consequential. An independent
+calculation below determines the two phases and the Wronskian including
+its constant. The real non-splitting proof survives this check.
+The numerical independence theorem remains \textbf{conditional} on
+the stated point case of
+\href{\ZP\#L2792-L2862}{OpenAI's Theorem 7.6(ii)}.
+I checked applicability and the transfer to ordinary complex
+equalities. I did not verify the full proof of that external theorem.
+This is an internal audit, with no independent referee or
+machine certification of the mathematical proof.
+
+\medskip
+\begin{center}
+\small
+\begin{tabular}{@{}p{.32\linewidth}p{.63\linewidth}@{}}
+\toprule
+Potential failure & Finding and action\\
+\midrule
+Relative class loses the boundary & The sign part has exactly three dimensions.
+The lifted triangle pairs to one with the boundary generator.\\[4pt]
+A phase is off by $i$ & The real tube frame is $iu,f$.
+The revised proof uses two explicit intervals on the double cover.\\[4pt]
+A different branch could split & Simultaneous vanishing is intrinsic.
+Separate Wronskian coordinates can mix.\\[4pt]
+A point is outside the theorem & The unit anchor and smooth affine
+top cohomology suffice. The relative pair needs a presentation, supplied in \S3.\\[4pt]
+The graph has zero tangent & The rank assertion acts on the
+residue low locus in the frame space. The graph selects the representative.\\[4pt]
+Auxiliary periods could move & The joint weight $-3$ subspace
+acts trivially on every allowed auxiliary block after splitting weights.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Which extension and which real structure?}
+
+The amplitude is the integral of $\Omega=\dd x\wedge\dd y/F_s$ over
+the positive quadrant, where
+$F_s=(1+x+y)(x+y+xy)-sxy$ and $s\notin\{0,1,9\}$. Use a continued
+branch above threshold. In the
+\href{\orig\#L118-L162}{original relative construction}, blowing
+up the three vertices gives $P$, with strict cubic $E_s$, complement
+$X$ and punctured boundary hexagon $D$. The six components of $D$
+are affine lines. Their incidence graph gives a weight-zero boundary
+line, on which transpositions reverse the orientation. The divisor
+classes on $P$ consist of the hyperplane class and the three permuted
+exceptional classes. They contain no sign representation.
+The Gysin sequence gives $H^1(X)=0$ by injectivity of the divisor
+class map. The residue of the alternating two-form is nonzero, so
+$H^1(E_s)$ is sign on both Hodge types. Thus the sequence of the
+pair in sign is
+\[
+ 0\longrightarrow\Q(0)\longrightarrow H^2(X,D)^{\rm sgn}
+ \longrightarrow H^1(E_s)(-1)\longrightarrow0.
+\]
+The boundary edges of the lifted integration chain pass once around
+the graph. Sign projection leaves this pairing unchanged.
+The splitting discussed before
+\href{https://arxiv.org/pdf/1309.5865\#page=23}{Bloch--Vanhove (6.20)}
+removes the divisor contribution in absolute cohomology.
+It leaves this relative extension to analyze.
+
+The logarithmic two-form has zero restriction to the boundary
+curves and gives a relative $F^2$ class. Transversality puts its
+covariant derivative in $F^1$. The weight-zero kernel has $F^1=0$.
+The quotient has types $(2,1),(1,2)$, so $F^1$ has dimension two.
+Independence of the two forms follows from the nonzero determinant
+below. This rules out a hidden boundary direction in the filtration.
+
+\section{Trying to make the extension split}
+
+\subsection*{A check independent of the nodal orientation argument}
+
+For $0<s<1$ set $A=(s^2-6s-3)/4$,
+$e_\pm=(-A\pm\sqrt{A^2-4s})/2$. The model
+$Y^2=t(t-e_-)(t-e_+)$ has $0<e_-<e_+$. The birational
+Jacobian gives residue $\pm\dd t/(2Y)$. Lifting each successive
+interval between the roots and returning on the opposite sheet
+gives two real Betti cycles. The residue period over $[0,e_-]$
+is real and over $[e_-,e_+]$ it is purely imaginary. The normal
+circle contributes $2\pi i$. Thus the tube pair can be normalized
+by \emph{real} constants to $iu,f$, respectively, with
+\[
+ u=\frac{\sqrt3}{2\sqrt{e_+}}H(m),\qquad
+ f=\frac{1}{\sqrt{e_+}}H(1-m),\qquad
+ m=e_-/e_+,\quad
+ H(q)=\sum_{j\ge0}\binom{2j}{j}^2(q/16)^j.
+\]
+These follow by the beta integral. The limits are $u(0)=f(1)=1$.
+The normalizations need not be algebraic. They are used only
+for the real splitting test.
+
+Write $p=s(s-1)(s-9)$, $Lh=(ph')'+(s-3)h$ and
+$[g,h]=p(gh'-g'h)$. The independent exact differential and Bessel
+recurrence checks in \texttt{check.py} support $Lu=Lf=0$ and
+$LS=-6$. In particular $D_z^3 K_0(z)^3\to-6$ at zero, with
+$D_z=z\partial_z$. Dropping that endpoint would destroy the test.
+The second interval integral has
+$f=-(2/(\pi\sqrt3))\log s+O(1)$ at zero, since
+$\int_0^1\dd v/\sqrt{v(v+\delta)}=2\operatorname{arsinh}(1/\sqrt\delta)$
+and $\delta=e_-/(e_+-e_-)\asymp s$. The revised paper bounds
+the discarded term and uses the local logarithmic solution.
+Consequently
+\[
+ W=[u,f]=-6\sqrt3/\pi,\qquad
+ \det\begin{pmatrix}iu&iu'\\ f&f'\end{pmatrix}=iW/p .
+\]
+Both phases and the nonzero Wronskian are fixed without having to
+identify how conjugation transports the individual neck circles.
+
+\subsection*{Necessary and sufficient conditions}
+
+A real retraction onto the boundary must have value one on its
+generator and kill $F^1$. Conversely those conditions suffice because
+the target has weight and Hodge type zero and there are no negative
+weights in the source. The unique complex coefficients solving
+$(S,S')=a(iu,iu')+b(f,f')$ at a point are
+\[
+ a=i[f,S]/W,\qquad b=[u,S]/W .
+\]
+No derivative of $a$ or $b$ enters. Splitting is thus equivalent to
+$\Re[f,S]=\Im[u,S]=0$. Over $\C$ the system always has a solution.
+It is reality in Betti homology that supplies the obstruction.
+Transport from another path changes the tube basis by a real
+invertible matrix and can shift the lift by real tube combinations.
+The imaginary parts of the coefficient vector change by an invertible
+real linear transformation. Their simultaneous vanishing is invariant.
+A real multiple of a tube is an instructive negative control: adding it
+to $S$ cannot change the obstruction, whereas replacing $iu$ by $u$
+changes the real structure being tested. For example, at $1/2$ the
+incorrect frame $u,f$ would yield a spurious splitting: the whole
+two-by-two system and the data $S,S'$ are real. The correct frame
+gives $\Im a=\Re[f,S]/W\ne0$.
+
+\subsection*{No missing interval or branch}
+
+For the solutions continued from $(0,1)$ one has
+$[g,S]'=gLS-SLg=-6g$. On the unit torus put
+$b_0=|1+e^{i\theta}+e^{i\phi}|^2/9$. Pullback of the homogeneous
+equation by $s\mapsto 9/s$ with multiplier $-9/s$ gives
+$u=\int(1-sb_0)^{-1}\dd\mu$ by normalization at zero. The integration
+constant in $[u,S]$ vanishes at zero, since both functions are regular.
+Hence
+\[
+ [u,S]=-6\int\frac{-\log(1-sb_0)}{b_0}\,\dd\mu .
+\]
+At $b_0=0$ use the continuous value $s$ for the integrand.
+The logarithm reached from zero makes its imaginary part positive
+in the upper half-plane and negative in the lower. At real $x>1$
+the upper value of $\Im[u,S]$ is $-6\pi\int_{b_0>1/x}\dd\mu/b_0<0$.
+There is no appeal to an integral through a physical pole.
+For $b_0<1/(2x)$ bound the logarithmic quotient uniformly by its
+power series near $x$. Elsewhere the argument bound suffices and
+the exceptional level set has measure zero. Smooth points above
+nine have local branches by the ODE. At two the square
+$|\theta|,|\phi|\le\pi/4$ gives the explicit upper bound $-3\pi/8$.
+
+At $x<1$ the first test can vanish. The integration constant in
+$[f,S]$ vanishes at one. Between zero and one $f>0$, so
+$[f,S](x)=6\int_x^1 f(t)\dd t>0$. For negative $x$ continue
+past zero in the upper half-plane. The logarithmic term in $f$
+keeps positive real part immediately to the left. For all negative
+$t$, $u(t)>0$ by the torus integral. A zero of $\Re f(t)$ would
+make the two tube values real-linearly dependent. A nonzero
+holomorphic differential on a smooth elliptic curve maps real
+homology isomorphically to $\C$ by integration, forbidding this.
+The detour contributes $O(\epsilon|\log\epsilon|)$ to the primitive.
+Thus $\Re[f,S]$ stays strictly positive. The excluded fibers
+$0,1,9$ are singular and no such conclusion has been inferred there.
+
+\section{Does the comparison theorem apply?}
+
+The reference is the 11 December 2026 edition of
+\href{\ZP}{\emph{Effective Zilber--Pink for mixed Shimura varieties}}
+at OpenAI commit \texttt{0a7d702}. The full source blob
+\texttt{dbc7d0fe0e608e510acff02cbca4032bbde378b1} matched the
+default branch at audit time. The checks below are on that written
+version. The \href{\OAI/lean/docs/383.md}{Lean scope document}
+lists computation of optima among the formal statements. It gives
+no certification here of the precise comparison assertion applied
+to the sunrise.
+
+\subsection*{Geometric eligibility}
+
+\paragraph{Objection 1. The base should be a mixed Shimura variety.}
+The \href{\ZP\#L1668-L1706}{definitions of a triple and an anchor}
+and \href{\ZP\#L1731-L1745}{Definition 6.7}
+allow geometric systems beyond the headline application. Choose
+the base $\operatorname{Spec}\A$ with the given embedding, and
+the unit anchor on a point, explicitly allowed by the source.
+Fix the algebraic fiber \emph{before} invoking the theorem.
+No special-subvariety hypothesis or positive lower bound on the
+base dimension occurs in \href{\ZP\#L2792-L2862}{the assertion}.
+The base has trivial geometric monodromy, while $M_X$ in the
+conclusion is its generic Mumford--Tate group, here the group
+of the fiber. Confusing those two groups would give a vacuous test.
+
+\paragraph{Objection 2. Relative cohomology is not a listed generator.}
+This requires a construction. On the degree-six del Pezzo surface
+the strict transform of the cubic has class $3H-\sum E_i=-K_P$,
+ample, so its complement is affine. For the six normal crossing
+divisors $D_i$ with canonical sections $s_i$, take
+$u_i v_i=s_i$ over $X$, where $v_i$ lies in $\mathcal O(D_i)$.
+This is a closed subvariety of a vector bundle over an affine base.
+There are $12$ fiber coordinates and six independent equations:
+when $u_i=v_i=0$ the independent rows come from the transverse
+divisors. The total space $Z$ is smooth affine of dimension eight.
+
+I checked the two steps of the
+\href{\susp\#L430-L505}{simultaneous suspension argument}.
+With $\epsilon=\prod(1-\tau_i^*)$ for the commuting resets
+$\tau_i:(u_i,v_i)\mapsto(1,s_i)$, the projector kills the cohomology
+over the boundary. On each closed-cover intersection one factor
+$u_iv_i=0$ contracts, and the idempotent killing the associated
+gradeds kills the filtered space. For the open restriction on
+\emph{pairs}, ordinary derived direct images agree off $D$.
+Over arbitrarily small coordinate polydisks along $D$, scaling
+all vanishing coordinates to zero contracts both pairs into their
+respective boundaries. On the whole space scale corresponding
+$u_i,v_i$ together. On the open keep $u_i\ne0$ fixed and solve
+for $v_i$. Hence the relative stalks vanish on both sides, even
+though the map is not proper. The open pair is a product with six
+copies of $\mathbf G_m$, and $\epsilon$ picks their top exterior
+class. This yields
+\[
+ H^2(X,D)(-6)\simeq\epsilon H^8(Z).
+\]
+The maps across the zigzag, projections and products are algebraic.
+The homotopies verify Betti isomorphisms, which transfer by comparison
+to de Rham and dyadic realizations. Take sign on the relative object.
+The elliptic quotient is available by a subquotient and a Tate twist.
+The benchmark therefore needs no general assertion that every
+Hodge subobject admits an arithmetic realization.
+
+\paragraph{Objection 3. A fixed triple lacks a compatible marking.}
+The cohomology carries integral Betti lattices modulo torsion and
+the rational subquotients inherit full lattices. A finite field
+extension suffices for dyadic stability by the open lattice stabilizer.
+The \href{\ZP\#L1590-L1603}{geometric level condition} holds on a point.
+Characteristic-zero resolution supplies the required smooth
+compactification of the affine generator with simple normal crossings
+boundary. Filtered de Rham data are algebraic. Finite semialgebraic
+triangulations over the real algebraic numbers and rational singular
+cycles in them give the required markings.
+No assertion that every Betti class is a cycle in the Chow group
+is involved. Use the Tate line and a \emph{single} direct sum
+in all three realizations. For arbitrary extra Nori objects the
+larger coefficient-field claim additionally uses the general
+\href{\susp\#L430-L505}{generation lemma}. It suffices to take
+finitely many at a time. A defect in that separate general
+reduction would still leave the explicit sunrise presentation.
+
+\subsection*{The logical step at a point}
+
+Use the \href{\ZP\#L2241-L2264}{ordinary ultrapower regime U}
+with $g=0$, a standard marked system, its inverse matrices and
+no free coordinates. The only graph tuple $p$ in that marking is
+the constant frame $c$ and its inverse. Its entries are moderate.
+The following distinctions are essential.
+
+\begin{enumerate}
+\item Moderateness does not imply gap. The
+\href{\ZP\#L2714-L2727}{general gap lemma} could move the frame.
+It is the \href{\ZP\#L2852-L2862}{last sentence of 7.6(ii)}
+that puts a gap representative on the graph, forcing it to be $p$.
+The paper itself uses the same fixed-point reasoning for an algebraic
+base point in \href{\ZP\#L12784-L12798}{its separation argument}.
+\item The \href{\ZP\#L2675-L2687}{exact low locus} of this tuple
+is therefore its residue low locus $Y$. Every standard polynomial
+over $\A$ vanishing at $p$ vanishes on $Y$, since its data are
+\href{\ZP\#L2491-L2509}{low}. No common field of definition for
+infinitely many relations is needed.
+\item The discrepancy is constant on the graph. The differential
+in (ii) acts on $T_pY$, in the ambient frame space. At fixed base
+it sends $\delta\sigma$ to $c^{-1}\delta\sigma$. Consequently
+each standard relation in the two matrix slots satisfies
+\[
+ \dd P_{(c,c^{-1})}(cX,-Xc^{-1})=0
+ \quad\text{for every }X\in\Lie(\MT)_\C .
+\]
+The vector in both slots is fixed and standard. This is an ordinary
+complex equality. No transfer of an external gap predicate occurs.
+\end{enumerate}
+
+\paragraph{Additional consistency check.}
+For a constant standard frame there is a stronger way to check
+the dimensions. Let $Z_0$ be its ordinary $\A$-Zariski closure.
+Then $Y={}^*Z_0$ in this regime. The forward inclusion follows
+from a finite list of equations. Conversely a relatively closed low
+locus through the constant tuple is represented, almost everywhere
+for the ultrafilter, by relatively closed $\A$-subvarieties through
+that same tuple. Each contains $Z_0$ by ordinary minimality.
+This reasoning would fail for a moving tuple. Since $Z_0$ is smooth
+at its generic comparison point, equality of tangent images gives
+$\dim Z_0=\dim\MT$. Invariance of the polynomial ideal under the
+rational Lie directions, by iteration of the tangent formula, gives
+$c\MT_\C\subseteq Z_{0,\C}$ as in Proposition 6 of the draft.
+Both are irreducible of the same dimension and the coset is closed
+in the frame variety, forcing equality. This consequence depends on the same assumption.
+The numerical argument needs only the differential implication.
+
+\subsection*{What remains external}
+
+This specialization is strong. A proof only for pure objects,
+for a generic fiber, for a smaller monodromy group, or only for
+flag varieties would not give the required statement. In the source,
+\href{\ZP\#L2878-L2892}{the reduction to rank} uses part (i),
+and the \href{\ZP\#L11907-L11960}{rank argument} concludes at
+\href{\ZP\#L12726-L12731}{the end of the comparison proof}.
+The present audit checks the interface with that argument and the
+deduction from its stated output. It does not establish the lengthy
+arithmetic estimates inside it. The use of (ii) as a premise keeps
+precisely that dependency visible.
+
+\section{The last step and numerical stress tests}
+
+\paragraph{Can the elliptic or auxiliary periods absorb a translation?}
+A non-split rational extension has nonzero radical here since a
+reductive group would split the representation. Its translation module
+$V_s^\vee$ is rationally simple even at CM: a proper rational
+constituent would have rank one and odd weight. For pairwise
+non-isogenous curves these modules are nonisomorphic. The radical
+of a joint Mumford--Tate group maps onto each individual radical
+by reductivity of the quotient. Strictness and semisimplicity
+therefore give their direct sum in the image at weight $-3$.
+For isogenous curves that conclusion would require another argument.
+
+The potential pitfall is a lower-weight change in auxiliary blocks
+after passing from the associated graded to actual matrices.
+Functorial Deligne splitting over $\C$ applied to the Lie algebra
+and endomorphism spaces lifts weight $-3$ to actual simultaneous
+directions. On every auxiliary block the corresponding direct
+summand is zero, by weight range or parity. Thus those matrices
+are fixed exactly. The Lie action on the inverse matrix adds a row
+times the rationally framed invertible tube block. All partial
+derivatives of a minimal relation would vanish, contradicting
+minimality. Taking algebraic closure after the finite-list argument
+preserves the count. An individual period theorem applied separately
+to each summand could not justify this deduction.
+
+\paragraph{Independent continuation.}
+The companion \texttt{branches.py} starts from regular power series
+at zero and one and the original rational enclosure of $S(0)$.
+It shares the differential equation and this starting enclosure
+with the paper, but uses no sign prediction or logarithmic torus
+primitive in the propagation. At $1/2$ it also checks both homogeneous
+jets against the two interval integrals using the positive series
+for $H$ and its differentiated tail. The table lists rounded
+diagnostic values. All asserted signs use balls before rounding.
+For the upper paths go from $1/2$ to $1/2+i$ and horizontally
+to $x+i$, then vertically to $x$ when appropriate. Lower paths
+are conjugate. For $10$ there is an intermediate stop at $2+i$.
+\[
+\begin{array}{lrr}
+\toprule
+s &\Im[u,S]&\Re[f,S]\\
+\midrule
+1/2&0\ \text{in ball}&3.24168927\\
+-1&0\ \text{in ball}&14.38441703\\
+2+i&-12.01421976&-5.73771159\\
+2\text{ from above}&-7.09216265&-5.45954935\\
+10\text{ from above}&-57.69639762&-44.41470759\\
+\bottomrule
+\end{array}
+\]
+The lower paths reverse the first sign and preserve the second.
+At two the continuation also agrees with the rational enclosures
+for $S,S'$ derived in the disk of radius nine. The checks around
+zero and one use positive diamond loops from $1/2$.
+The logarithmic coefficients from $W$ give respectively
+\[
+ f\mapsto f-4iu/\sqrt3,\qquad
+ iu\mapsto iu+(3\sqrt3/2)f .
+\]
+The other homogeneous solution and $S$ are fixed on each loop.
+The balls agree in both values and derivatives. An overlap checks
+consistency and does not establish an identity.
+
+\paragraph{How the error bounds were checked.}
+At an ordinary center $z$, put $p_j=[t^j]p(z+t)$ and use
+$y=\sum a_nt^n$ for $Ly=b$. With $a_{-1}=0$ the recurrence is
+\[
+ p_0(n+1)(n+2)a_{n+2}+p_1(n+1)^2 a_{n+1}
+ +(p_2 n(n+1)+z-3)a_n+n^2 a_{n-1}=b\,\mathbf1_{n=0}.
+\]
+After the first three terms, $|a_j|\le M R^{-j}$ follows by induction
+when $M\ge\max_{j\le2}|a_j|R^j$ and
+\[
+ |p_1|R+(|p_2|+|z-3|/6)R^2+R^3<|p_0|.
+\]
+The program bisects steps until this holds for twice the step length.
+At zero and one the simple-root recurrences give the initial bound
+$6(5/4)^j$. For $\rho=|t|/R<1$, omitting terms starting at $m$
+costs at most $M\rho^m/(1-\rho)$ in value and
+$(M/R)\rho^{m-1}(m/(1-\rho)+\rho/(1-\rho)^2)$ in derivative.
+The script uses 448-bit SageMath balls and degree 320.
+Run \texttt{make check} with \texttt{SAGEPY} pointing to SageMath's
+Python in \texttt{sunrise/}. The checks are finite regression tests.
+The proof for all smooth parameters rests on the analytic inequalities
+in \S2, and the algebraic independence of numbers still requires (C).
+\end{document}
