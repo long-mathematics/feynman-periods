@@ -1,0 +1,10 @@
+__pycache__/
+*.tmp
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out
+
+/actual.txt
+/thirteen/check13

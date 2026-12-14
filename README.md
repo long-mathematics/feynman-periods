@@ -1,6 +1,16 @@
 # Feynman periods
 
-Research on algebraic relations among individual graph integrals and combinations that survive in physical observables. The first example is the two-loop equal-mass sunrise in two dimensions.
+This repository studies when Feynman integrals satisfy algebraic relations, which graph invariants can detect equal periods, and which combinations of integrals survive in physical observables.
+
+## Hepp bounds and graph periods
+
+**[An irreducible counterexample to the Hepp-bound conjecture](hepp-bound/hepp-bound.pdf)**
+
+Research draft · 14 December 2026 · [Source](hepp-bound/hepp-bound.tex) · [Reproduce the calculations](hepp-bound/) · [Mathematical review](hepp-bound/REVIEW.md) · [Prior work](hepp-bound/PRIORITY.md)
+
+Does equality of Hepp bounds force equality of Feynman periods? The draft gives two irreducible 18-loop completions in four-dimensional $\phi^4$ theory with identical bounds and ordinary Martin polynomials. It proves a strict inequality between their periods by writing the difference as a squared norm and showing that two Mellin coefficients differ. For all 24 labeled gluings of the same block, the parity of the gluing permutation determines which of two periods occurs.
+
+The reverse implication in [Panzer’s Conjecture 1.2](https://ems.press/content/serial-article-files/39461#page=4) remains open here. The draft also examines [Baraiya’s three 13-loop pairs](https://doi.org/10.5281/zenodo.24560046) and gives a separate 107-loop comparison conditional on an arithmetic hypothesis.
 
 ## Equal-mass sunrise
 

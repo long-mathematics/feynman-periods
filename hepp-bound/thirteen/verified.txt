@@ -1,0 +1,5 @@
+/bcde/2469/89a/4578/57/6e/ab/ce/bd/cd/bc///e// M=71544 H=5237427787193/1944
+M(G doubled)=268222963836147204096, c2(3)=1
+/bcde/489a/3567/578/569/e/ab/ce/bd/cd/bc///e// M=71604 H=5237427787193/1944
+M(G doubled)=268261011285444919296, c2(3)=0
+All exact graph checks passed.

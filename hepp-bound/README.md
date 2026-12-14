@@ -1,0 +1,45 @@
+# An irreducible counterexample to the Hepp-bound conjecture
+
+Research draft · 14 December 2026 · [Paper](hepp-bound.pdf) · [LaTeX source](hepp-bound.tex) · [Mathematical review](REVIEW.md) · [Prior work](PRIORITY.md)
+
+The paper studies [Panzer’s Conjecture 1.2](https://ems.press/content/serial-article-files/39461#page=4) for primitive four-dimensional $\phi^4$ graphs. The main example uses two copies of a four-terminal block. Swapping two terminals preserves the Hepp bound but changes the period.
+
+| Loop order | Result | Where to look |
+| --- | --- | --- |
+| 18 | The parallel gluing has strictly larger period than the swapped gluing. Both have Hepp bound $11453861079557697988/1771875$. | Sections 2–6 and [graph files and checks](checks/) |
+| 13 | The three pairs of [V. S. Baraiya](https://doi.org/10.5281/zenodo.24560046) have equal bounds and distinct doubled-edge Martin invariants within each pair. Their period comparisons remain open here. | Section 7 and [all six graphs](thirteen/) |
+| 107 | The two products have equal bounds. Period separation uses the point comparison hypothesis. | Appendix B and [graph files](graphs107/) |
+
+The 18-loop proof is independent of the 107-loop hypothesis. Appendix A gives the finite calculations. The [review](REVIEW.md) describes the AI-assisted checks and the analytic steps that merit independent review. This draft has no byline.
+
+## Reproduce the finite calculations
+
+Run from the `hepp-bound/` directory on a Unix-like system with Python 3.10 or newer, g++ with C++20 support, and the Boost.Multiprecision headers. No external Python packages, network access or mathematical solver are required. The reference run used Python 3.14.4 and g++ 15.2.
+
+~~~sh
+sha256sum -c SHA256SUMS
+sh run.sh > actual.txt
+diff -u verified.txt actual.txt
+~~~
+
+The script checks the graph files and exact numbers using assertions. It writes transient files in a private temporary directory. The expected last line is “All finite checks passed.” Small differences in the order of printed data across Python versions can be checked against the assertions. The programs do not evaluate Feynman periods numerically or formally verify the analytic argument.
+
+To build the paper use a TeX Live installation with latexmk, pdfLaTeX and TikZ.
+
+~~~sh
+latexmk -pdf -interaction=nonstopmode -halt-on-error hepp-bound.tex
+~~~
+
+## Contents
+
+- **checks/block.txt**, **parallel.txt** and **swapped.txt** in the same directory list unordered edges in decimal. The terminal order is 0, 1, 2, 3. Letters A and B in the paper mean 10 and 11.
+- **checks/verify_block.py** reconstructs the cut table, symmetry and path counts. **check_ope.py** checks the harmonic path calculation. **audit.py** recomputes the endpoint contributions from ordered radii, checks the data against the C++ block and verifies the 13-loop relabelings.
+- **checks/check18.cpp** computes the bound for each deletion by the vertex recurrence. **check_martin.py** checks the duplicated-edge invariants. The default script includes the prime-five calculation.
+- [thirteen/](thirteen/) contains the six graph records, a Python checker for all three pairs, and separate Python and C++ checks for pair 3. Its README gives sources, licenses and reproduction instructions.
+- **graphs107/** contains completions and deletions. **checks/check107.py** rebuilds both chains, verifies cuts, and evaluates the fourteen distinct block bounds by edge subsets. **crosscheck.py** uses vertex subsets. For an optional provenance check, run the following command with the [Panzer–Schnetz ancillary file](https://arxiv.org/abs/1603.04289) and Panzer's table as separate local files.
+
+~~~sh
+python3 checks/crosscheck.py /path/to/Periods /path/to/HeppBoundsPhi4.txt
+~~~
+
+See the paper for source citations and the AI assistance disclosure. The [checksums](SHA256SUMS) cover the paper, source, documentation, data, scripts and reference outputs in this directory.
