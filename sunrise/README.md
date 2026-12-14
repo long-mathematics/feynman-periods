@@ -1,5 +1,11 @@
 # Equal-mass sunrise
 
+## Adelic tensor comparison
+
+[Audit of Theorem A.1](adelic-audit.pdf) · [Source](adelic-audit.tex) · [Exact checks](adelic.py) · [Transcript](adelic.txt)
+
+The audit traces the geometric height bound, the random integral lifts, the simultaneous choice of local laws and the archimedean dimension correction. It gives a direct argument for the parity codes using directional decoding. Page 2 reduces existence of the modular plane to an explicit family of four-point comparisons. The seven bipartite flattenings all fail to witness the required obstruction. This reduction still relies on the dimension-two case of OpenAI’s arithmetic tensor geometry theorem for the obstruction itself. The numerical independence result remains conditional.
+
 ## Arithmetic availability at a point
 
 [Audit](availability-audit.pdf) · [Source](availability-audit.tex) · [Exact checks](availability.py) · [Transcript](availability.txt)

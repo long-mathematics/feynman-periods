@@ -1,0 +1,552 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,lmodern,booktabs,microtype}
+\usepackage[margin=1.02in,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173E5B}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Adelic tensor comparison for the sunrise proof},pdfauthor={Long Mathematics}]{hyperref}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\A}{\overline{\mathbf Q}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sz}{\operatorname{size}}
+\newcommand{\base}{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints}
+\newcommand{\ZP}{\base/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex}
+\newcommand{\MO}{\base/Monodromy-and-algebraic-relations-among-periods-December-11-2026/build/main.tex}
+\newcommand{\AD}{\base/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex}
+\newcommand{\prior}{https://github.com/long-mathematics/feynman-periods/blob/4f0347eb1cec4f13e7c5bb0cdd9443a784673b01/sunrise}
+\newcommand{\src}[2]{\href{\ZP\#L#1}{#2}}
+\newcommand{\ad}[2]{\href{\AD\#L#1}{#2}}
+\newcommand{\mo}[2]{\href{\MO\#L#1}{#2}}
+\newcommand{\head}[1]{\section*{\color{ink}#1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}LONG MATHEMATICS\quad / \quad FEYNMAN PERIODS}
+\fancyhead[R]{\small\sffamily\color{ink}14 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}SUNRISE \quad / \quad ADELIC TENSOR COMPARISON}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\newcommand{\ggt}[2]{\href{\base/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L#1}{#2}}
+\newcommand{\euc}[2]{\href{\base/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/ew.tex\#L#1}{#2}}
+\newcommand{\soft}{\operatorname{soft}}
+\newcommand{\R}{\mathbf R}
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\status}[1]{\textbf{\color{ink}#1}}
+\begin{document}
+{\LARGE\bfseries\color{ink}Adelic tensor comparison\par}
+{\large An adversarial audit of Theorem A.1 for the shorter sunrise proof\par}
+
+\status{Finding.} I found no fatal error in the argument of
+\ad{386-L415}{OpenAI's Theorem A.1} (AD), given its spectral geometry
+inputs. I reduced the modular plane input to an explicit family of comparisons
+on four points and checked the parity argument without assuming the general
+Gaussian formula for codes. The four-point obstruction is still an external
+input. The numerical independence claim for the sunrise remains
+\textbf{conditional}.
+
+\head{1. What has to be simultaneous}
+The \href{\prior/comparison-audit.pdf}{shorter argument} tests a rational
+kernel, its determinant and one polynomial relation. It uses the ordinary
+point case $N=1$ of \src{6531-L6571}{arithmetic availability} (ZP).
+Fix the finite geometric data and a scale. The current field $K$ can include
+the dyadic marking and $i$, so all archimedean places are complex. Use
+$n_v=[K_v:\Q_{v_0}]/[K:\Q]$, absolute values extending the usual ones,
+and $F_v$ equal to Frobenius norm at infinity and maximum entry norm
+elsewhere. The weights over any one place of $\Q$ sum to one.
+
+For this $K$ we need a geometric value $H$ independent of place and
+temperature. For each $\lambda>0$ we need one stationary law at each place
+with additive local values $P_v$. For every nonzero tensor $T$ over $K$,
+\[
+ P_v(T)\le H(T)+\lambda\log F_v(T),\qquad
+ \sum_v n_v\big(\E P_v(T)-H(T)\big)\ge0.                 \tag{1}
+\]
+Stationarity means invariance of the law under translation of the placement.
+Neither a samplewise product inequality nor independence of the values on
+different tensors is asserted. A different maximizing law for each coefficient
+would be inadequate. No coupling across changing fields is needed for (1).
+
+\status{Why the plane matters.}
+The \src{10359-L10394}{coefficient tests} include the hub $(h,0)$ and
+several registers at $(0,\lambda t)$. A fixed base in the period problem
+does not put these points on a line. The maps must respect the different
+registers, including auxiliary legs. A scalar height estimate or a single
+matrix flattening loses this information.
+
+\status{Scope.} I followed \ad{504-L1906}{AD Sections A2--A9} at
+OpenAI revision \texttt{0a7d702}. I use the
+\ad{507-L555}{ordinary spectral comparison, curvature, joint convexity and
+flat width theorems} as inputs. Page 2 isolates the additional arithmetic
+geometry input. Pages 3--6 check the height argument. Pages 7--10 check the
+local laws and their use. The \href{\prior/availability-audit.pdf}{previous
+audit} checks the bridge deduction separately. All OpenAI source links here
+use the same revision.
+\newpage
+\head{2. A concrete four-point obstruction}
+\status{Reduction.} Subject to the ordinary spectral facts and the blocked
+duality and extension on page 3, the following is equivalent to existence
+of a modular spectral plane over $K$. It suffices to use it for the
+totally imaginary fields in the construction. It is an input to this proof
+of A.1. Necessity for A.1 itself is a separate question.
+
+Label the corners of a square cyclically. Let $W_i$, $1\le i\le6$, be
+the six binary wires, sides first, with trivial factors elsewhere. Products
+are grouped by site. A coefficient in front of a tensor counts direct
+copies on all four sites. For an integer $e\ge1$ set
+\[
+ a=(1/2,1/2,1/2,1/2,1/\sqrt2,1/\sqrt2),\quad
+ m_i=\lfloor ea_i\rfloor,\quad B_e=\prod_i W_i^e .
+\]
+Write $B_{e,i}^+$ for $B_e$ with exponent $2e$ on wire $i$ and
+$B_{e,i}^-$ for exponent zero there. The assertion is that for unbounded $e$,
+\[
+ X_e=16\cdot 2^e B_e\quad\npreceq\quad
+ Y_e=\bigoplus_{i=1}^6
+ \left(2^{e-m_i}B_{e,i}^+\oplus 2^{e+m_i}B_{e,i}^-\right).       \tag{2}
+\]
+Here $\preceq$ has the full error, rate and seed quantifiers on page 3.
+
+\status{Proof.} With $\ell_i=\log_2\varphi(W_i)$, divide both spectral
+evaluations by $2^e\varphi(B_e)$. The two values become
+\[
+ 16\qquad\text{and}\qquad
+ \sum_{i=1}^6 (2^{u_i}+2^{-u_i}),\qquad u_i=e\ell_i-m_i .
+\]
+A unit square on a modular plane has width two, half its perimeter.
+Thus $\ell_i=a_i$ and the sum is at most $6(2+1/2)=15$.
+Conversely, by duality, failure of comparison gives a modular point with
+sum below 16, hence every $|u_i|<4$ and $|\ell_i-a_i|<5/e$.
+Compactness gives an exact limit. At scale two its wire distances are
+the six unit-square distances. Complete the space by modular midpoints,
+fill the square by geodesic interpolation and dilate at its center.
+On successively larger squares, compactness on finite configurations gives
+a modular plane, as in \ggt{1222-L1273}{Arithmetic tensor geometry (ATG),
+Proposition 5.7}.
+
+\status{Status.} The rational unblocked version of (2) follows from
+\ggt{1274-L1294}{ATG Theorem 5.8 in dimension two}. Rational descent
+then gives (2) over $K$. This audit does not independently verify the
+compression argument proving that theorem. Every bipartite flattening
+has $\ell_i\in\{0,1\}$, so for $e\ge8$ a side alone has $|u_i|\ge4$.
+Every such test strictly favors $Y_e$. Any proof by these ranks alone
+would miss the obstruction.
+\newpage
+\head{3. Auditing the comparison order}
+\status{Composition.} In the \ad{564-L684}{blocked preorder}, for every
+accuracy $c$, rate $\epsilon$ and seed bound $b$, all sufficiently large $n$
+and all partitions into seeds of size at most $b$ must work. Each of at most
+$e^{\epsilon n}$ terms uses a finite menu of integral maps on bounded blocks
+coarsening whole seeds. Its scalar lies in $\OK[1/2]$ with exponential size
+and denominator. The errors are in $2^{cn}\OK$ and at most $2^{-cn}$ at
+every infinite place, respectively. Two pair partitions can have a connected
+union of size $n$. Taking each outer partition as the inner seeds avoids
+this failure. Choose the inner accuracy last to cover outer denominators,
+dimensions and term counts.
+
+For addition, group seeds into lengths $[d,3d]$. Sorting words by the
+counts of first-summand positions in each group costs at most
+$(3d+1)^{n/d}$ patterns. For $j\ge\theta n$ selected positions use their
+nonempty groups as seeds and scale accuracy by at least $1/\theta$ plus
+the tensoring loss. Tags at every point allow the same maps on all words
+of that pattern. For $j<\theta n$ a fixed $r$-term exact expansion costs
+at most $r^{\theta n}$. Taking $d$ large then $\theta$ and the inner rate
+small pays for both.
+
+\status{Descent and duality.} For rational inputs use an integral basis
+containing $1$ and project onto that coordinate. First combine maps at
+each site, including the scalar at one site. Expansion costs at most
+$[K:\Q]^s$ for $s$ sites, independent of $n$. The projection preserves
+high divisibility and has bounded real operator norm on all embeddings
+together. This gives the \ggt{925-L964}{unblocked rational order}.
+For integers $r>s>0$, an alleged comparison would yield a matrix of
+size $r^n$ congruent to the identity modulo $2^{cn}$, of odd determinant.
+All but at most $e^{\epsilon n}s^n$ singular values are at most
+$r^n2^{-cn}$ by the low error. The rest are at most $e^{O(n)}$.
+Choose $c>\log_2 r$ and $\epsilon<\log(r/s)$ to force determinant
+magnitude below one. This checks the integer condition for
+\href{https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_Final_2025.pdf\#page=39}{Strassen duality, Wigderson--Zuiddam Theorem 3.22}.
+Rank expansion supplies the finite upper bounds.
+
+\ad{685-L749}{Duality} gives $X^j\preceq l_jY^j$ with $\log l_j=o(j)$.
+Fix $j$ first, batch $j$ seeds of equal size and transpose positions
+within each batch. The batch is one new seed in $j$-copy units. At most
+$(j-1)b(b+1)/2$ positions remain. Expand copy choices at cost
+$\log l_j/j$ per original position, handling remainders exactly.
+
+\status{Midpoints.} In the \ad{751-L834}{separation argument}, pair the
+equal target bundles at the new site, then pull the contraction through
+each supply block. A matrix between bundles of $u,v$ bits needs only
+$\min(u,v)$ wires, covered by $\lceil(u+v)/2\rceil$. Rounding costs at
+most a factor two per supply test, within the strict multiplicity margin.
+The contraction has integral entries and exponential size loss. Bounded
+blocks survive. This permits completion inside the modular spectrum.
+\newpage
+\head{4. From the square to microscopic tiles}
+\status{What must be ruled out.}
+The \ad{846-L917}{height lemma} forbids, for arbitrarily large $m$,
+simultaneous decompositions over $K$ at the places of a finite $\Sigma$
+containing infinity, two and all bad places,
+\[
+ T_0^m=E_v+Z_v,\quad H(Z_v)\le m(H(T_0)-\gamma),\quad
+ \log F_v(E_v)\le ma_v,\quad \sum_{\Sigma}n_va_v<0,\quad\gamma>0.
+\]
+The same $H$ is used at every place. To choose it, shrink any modular
+plane and divide its values by the shrink factor. Joint convexity and
+zero value at coincidence give a decreasing limit as the factor goes to
+zero. Compactness gives a minimal homogeneous member $H$ by taking
+lower bounds of chains. If any modular plane lies below $H$, shrinking
+it yields a homogeneous member below both, forcing equality throughout.
+This stronger minimality is essential.
+
+Approximate placements by rational ones before dilation to integer offsets.
+Even for $Z_v$ the movement loss is $O(m)$ times the perturbation since
+the format is fixed per copy. Keep a smaller positive gap. Set
+$2\eta=-\sum_\Sigma n_va_v/\sum_\Sigma n_v$. The target logarithms
+$-m(a_v+2\eta)$ lie on the product formula hyperplane. A common
+$\Sigma$-unit matches them to $O(1)$, so the scaled errors have log norm
+at most $-\eta m$ and the remainders at most $O(m)$. Take a small
+rational fraction $\alpha$ first, then one sufficiently large $m$. For the
+scaled tile $T$ and $W_*=1+4l$, where $l$ is the chosen tree length, the per-tile averages are at most $-100$ in log norm for
+$Z$ fraction $\le\alpha$, and at most $H(T)-100W_*$ in value for fraction
+$\ge\alpha$. The latter uses $H(E_v)\le H(T)+W(S)\log2$.
+
+\status{The apparent loss of a factor $J$.}
+For the \ad{988-L1065}{microscopic estimate}, a nearly nonexpanding map
+$g$ has convergent macroscopic values on a square. For a box centered
+at $b$, a fixed small $\delta>0$ and a nonzero offset $w$, set
+\[
+ f(x)=d(g(x),g(b+\delta w)),\quad D=J(f(x)-f(x+w/J)),\quad
+ t=1/(J\delta).
+\]
+Uniform $o(1)$ convergence of $f$ alone cannot control $D$ pointwise.
+On integrating, the overlap cancels and the strips have area $O(1/J)$.
+Thus the mean of $D$ approaches $|w|$ as the box diameter becomes small
+relative to $\delta|w|$, taking $J\to\infty$ first. The upper bound
+$D\le(1+o(1))|w|$ upgrades this to mean absolute error. The scaled
+squared error in replacing the displaced point by geodesic fraction $t$
+toward the reference target is at most
+\[
+ (1-t)(1+o(1))|w|^2-2fD/\delta+tD^2+f^2/\delta^2.
+\]
+Its mean tends to zero in the same order. For $w=0$ the scaled distance
+is bounded by $(1+o(1))|x-b|/\delta$. Use the same $t$ for all legs.
+Joint convexity now gives the upper estimate. A fixed modular deficit
+on positive area would allow a diagonal choice on countably many rational
+tests, yielding a plane below $H$ with one strict inequality. Minimality
+rules this out.
+\newpage
+\head{5. Keeping the quantifiers in order}
+In \ad{919-L986}{the square construction}, the retained set $B$ is a
+fine dyadic mesh \emph{including interior points}. The hidden grid of
+spacing $1/J$ has separate labels even at coincident coordinates. The
+tensor $G_J$ has about $J^2$ tiles and a scaffold of shared labels, log
+alphabet $A$, along row and column pieces of length about $\sqrt J$ steps.
+There are $O(J^{3/2})$ labels and only $O(J)$ touch the retained points.
+Write $N=2A+H(T)$. The two conclusions have different quantifiers.
+
+\status{Ordinary upper bound.} For each nearby retained functional one
+can choose an extension. Smooth the placement in a complete geodesic
+spectral enlargement using barycenters. The \ad{1066-L1127}{reflection
+coupling} keeps the common kernel mass fixed. The rest moves in a single
+direction with mean length, including the stationary mass, exactly the
+center displacement $|h|$. The residual densities are $O(|h|)$ at fixed
+smoothing radius. The $L^1$ placement error and additive mesh errors thus
+cost $o(1)|h|$. The barycenter contraction gives the needed Lipschitz
+bound, even for arbitrarily small $h$. Contract the square slightly
+at fixed $A$. A common random shift by one cell converts the integrated
+estimate on page 4 to a choice with mean positive excess at most one
+simultaneously for the finite alternatives. Each tile has width
+$\le W_*/J$ and the scaffold costs at most $(2A+1)J$.
+
+\status{Modular lower bound.} \emph{Every} nearby modular extension must
+give $G_J$ at least $(N-1)J$. In a \ad{1128-L1172}{contrary sequence}
+take $A\to\infty$, mesh errors $o(1/A)$ and then $J$ sufficiently large.
+The endpoints cost at least $(2A-o(1))J$. Nonnegative tile values force
+mean line excess $o(1)$. The piece containing a random grid point adds
+only $O(J^{-1/2})$ times the mean sum of diameters. Near equality on
+both lines puts the point near their intersection in measure by curvature
+and the limiting square. A constant plus the line excess bounds distances,
+giving $L^1$ control. Smooth with a common shift for every leg. Jensen's
+inequality and integral offsets give each cell convolution weight at most
+$J^{-2}$, so for an interior square $Q$ the tile sum divided by $J$ is at
+least $|Q|H(T)+o(1)$. Choose the radius and $Q$ so the loss is strictly
+less than one. This contradicts the proposed deficit.
+
+\status{Separation.}
+On the retained spectrum, products, scaled logs and large direct powers
+approximate continuous functions by differences of log evaluations
+via the lattice Stone--Weierstrass theorem. The
+\ad{1174-L1260}{cutoff construction} gives integral $C,D,Y$ and $m_0$
+fixed before $J$, with $H(Y)<H(D)$ and
+$D^J\preceq R=G_J^{m_0}C^J$. The normalized differences at $H$ for
+$D,Y$ relative to $C$ are respectively $N-2,N-5$ within $1/4$.
+Outside the chosen neighborhood $C$ supplies $D$, and the retained
+log dimension bounds closures independently of $J$ after division by
+$J$. If the retained sites collapse, the target has zero geometric value.
+\newpage
+\head{6. Testing the trace construction}
+\status{Chunk simulation.} In $R^n=\mathcal F_v+\mathcal C_v$, classify
+terms by their \emph{total} number of $Z_v$ occurrences. The part below
+fraction $\alpha$ has $F_v(\mathcal F_v)\le e^{-10J^2n}$ by page 4, even
+after counting choices. Group the rest by counts per tile per chunk.
+The type sums add at most $(W_*/J)l\log2$ per tile of length $l$.
+The high fraction bound on page 4 absorbs this cost and the mean excess.
+The cutoff thus gives strict ordinary comparison with $Y^{JL}$ for any
+product of closures of nonnegative total weight and total length $L$.
+
+Here is an elementary check of \ad{1260-L1301}{finite generation}. Clear
+the weight denominators for a fixed finite menu. Append enough $-1$
+slack symbols to total zero. Split into minimal zero-sum multisets.
+If absolute weights are at most $M\ge1$, order a minimal multiset
+starting positive and choosing the opposite sign of each running sum.
+The partial sums before return are distinct in $[1-M,M]$, including
+the initial zero. Length is at most $2M$ (a zero singleton is harmless).
+Remove slack. This yields finitely many generators preserving whole
+chunks. Strict ordinary comparison on each generator and fixed large
+batches give arbitrarily small rate. Requiring each chunk to have
+nonnegative weight would lose terms.
+
+\status{Error budget.} Fix $h=(c+4)J$, $\tau=\epsilon/100$, and choose
+$J^2$ larger than $100h$ and $100$ times the log output dimension.
+Obtain $P$ from the blocked test at $2h,\tau$ for the prescribed seeds.
+Fix its exponential bounds before choosing small $\theta,\delta$, large
+$B'$, an extension of degree $u$ with $(u-1)\delta>B'$, then the chunk
+threshold $d$, then $n$. At one extension of each complex place target
+the original entries within $e^{-B'l}$, elsewhere target zero within
+$e^{\delta l}$. The log tolerances have positive mean. A common unit
+scales an integral basis into a vanishing fraction of these radii. Unbiased
+rounding of the real basis coordinates gives the required means. Lift the
+scalar once at length $n$.
+
+\ad{1342-L1434}{Retain errors} on chunks of total length at most $\theta n$
+and re-expand the differences. Discarded products cost
+$e^{-B'\theta n+O(n)}$, unlike a single chunk error. At other embeddings
+contract unlifted chunks first. Distinct remaining index tuples differ in
+an independent centered entry. The root mean square per term is at most
+$e^{-10J^2n+C'\theta n+(s+1)\delta n}\le e^{-9J^2n}$ for $s$ sites.
+Triangle in $L^2$ over $e^{2\tau n}$ terms and a union bound at threshold
+$e^{-3J^2n}$ cost at most $[L':\Q]\exp((4\tau-12J^2+J^2/100)n)$ for the
+fixed extension $L'$. Expanded terms may be correlated.
+
+\status{Descent.} \ad{1435-L1501}{Trace without division} gives
+$U=P+A_v+O(2^{-hn})$ at infinity. At finite places the integral lifted
+maps permit the replacement by $\mathcal C_v$ inside the trace. Chunk
+counts and basis expansions cost at most $(3d+1)^{an/d}u^{sn/d}$
+for $a$ tile factors. Choose $d$ after $u$. The Chinese remainder
+theorem on cleared scalars, including all denominator primes, gives
+$U-V\in2^{hn}\OK$. Keep that error fixed, then round the archimedean tuples
+in $V-A_v$ dyadically. This yields $D\preceq Y$, the contradiction.
+\newpage
+\head{7. Turning the height bound into local values}
+\status{An envelope is only subadditive.}
+On a finite set of sites $S$ use $w=W(S)+\lambda$ with
+$W(S)=\sqrt{2\pi}\,\E_g\max_{x\in S}g\cdot x$ for a standard planar
+Gaussian. Put $\soft_w(a_i)=w\log\sum_i e^{a_i/w}$, using maximum at
+$w=0$. The \ad{1503-L1578}{local construction} sets
+\[
+ c(T)=H(T)+\lambda\log F_v(T),\quad
+ r(T)=\inf_{T=\sum T_i}\soft_w(c(T_i)),\quad
+ p_v(T)=\lim_n r(T^n)/n .
+\]
+The infimum uses tensors over $K$. The triangle inequality gives
+$r(T)\ge\lambda\log F_v(T)$. Subadditivity on products gives the limit
+and exactness on powers. Additivity across different factors requires a
+further argument.
+
+Raise a near-minimizing decomposition of a fixed power to higher powers.
+There are polynomially many multiplicity types. A type of size $M$ costs
+at most $w\log M$ above a single word, paid by its contribution to the
+original soft sum. Increasing the accuracy slowly gives decompositions
+into $e^{o(n)}$ terms of cost at most $np_v(T)+o(n)$. Conversely such
+short decompositions bound $p_v$ from above. This characterization removes
+dependence on unused sites. A map with uniform geometric increase $a$
+can be applied copy by copy even with every other copy as an extra leg.
+The product norm bound gives the inherited increase
+$a+\lambda\log\|L\|_v$. A bound proved only on isolated inputs would
+be insufficient here.
+
+\status{Why a maximizing additive value exists.}
+Use \ad{1579-L1653}{exponents of a finite list of factors} as coordinates
+for $p$. The difference on adding factor $A$ is between
+$\lambda\log|a|_v$ for any nonzero entry $a$ and $p_v(A)$.
+Coordinate extraction and the analogous upper bound with $r(A)$
+control the unregularized function too. Consequently scaled $r$ converges
+along varying exponent vectors with a limiting direction, by approximation
+on rational rays. Expanding a power of $A+B$ and grouping by counts
+yields the derivative bound at an interior differentiability point
+\[
+ P(A+B)\le \max_{0\le t\le1}
+ \{tP(A)+(1-t)P(B)+w\,\mathsf h(t)\}
+ =\soft_w(P(A),P(B)),
+\]
+where $\mathsf h$ is binary entropy in nats. The remainder is uniform in
+$t$ by differentiability on a compact set of directions. Differentiating
+product identities and inherited bounds gives additivity and inheritance.
+Approach the specified ray by differentiability points. Bounded gradients
+and Euler's identity give equality at the requested tensor. Compactness
+over finite lists gives a maximizer for that tensor.
+
+\status{First global inequality.} If the weighted sum of $p_v-H$ is
+negative, it is negative already on a finite set containing the required
+places. In short decompositions collect terms with $H/m<H(T)-2\delta$
+into $Z_v$. The remaining sum has $\lambda\log F_v/m$ at most
+$p_v(T)-H(T)+2\delta+o(1)$. For small fixed $\delta$ this contradicts
+the height bound. The maximizing choices may still depend on $T$.
+\newpage
+\head{8. An independent check for the parity codes}
+The \ad{1683-L1785}{shared-bit lemma} needs exact preservation of $H$.
+Here is a specialization of the \ggt{1918-L1969}{directional decoding
+argument in ATG}. It bypasses the general Gaussian cut theorem for
+abelian codes in this step.
+
+Put $M$ translated copies of a bit shared on $S$ in the abstract lattice
+box. Port $x$ of copy $o$ reaches check $y=o+e_x$, with planar projection
+$y=o+x$ in dot products below. Add missing ports as external legs. For
+generic $g$ use the port maximizing $g\cdot x$ as each check's output.
+Sweep in decreasing height. Every internal bit is set at its highest
+occurrence and available at all lower occurrences. Tied checks with no
+dependency may be ordered arbitrarily. Thus the incoming external bits
+$I_g$ freely and uniquely determine the full codeword, with
+$|I_g|=b$ independent of direction. A singleton gives a scalar. Let $B$
+be the indicator tensor of the code and $x_j$ its external leg positions.
+
+\status{Decoding lower bound.} Choose a finite set $V$ of poles whose
+maximizing chambers refine the orders on $S$. Take the vertices of
+the sum of symmetric segments in all pair-difference and coordinate
+directions, scaled so $h_V(g)=\max_v g\cdot v>\max_j g\cdot x_j$
+for $g\ne0$. Duplicate each leg at every $x_j+t v$, retaining the
+coefficient once. Convexity and homogeneity bound the cost by
+\[
+ H(B)+tW(V)b\log2 .
+\]
+Indeed the two placements being added are local duplication at $x_j$
+and a full codeword shared at the poles $tv$.
+
+At each outer pole $(t+1)v$ copy just the determining bits for its
+chamber. By \euc{47-L116}{the readable-label inequality}, copying bit
+$j$ to all its required outer poles costs at most the increase in width
+of $x_j+tV$ times $\log2$. In each generic direction the support-function
+increment tends to $\mathbf1_{j\in I_g}(h_V(g)-g\cdot x_j)$. It is bounded
+by a constant times $|g|$, so integration is valid. Decode the entire
+word at every outer pole and erase the original legs with all-ones maps.
+This supplies a diagonal of value $(t+1)W(V)b\log2$. Cancel the two
+pole contributions and let $t\to\infty$ to obtain
+\[
+ H(B)\ge\sqrt{2\pi}\log2\;\E_g\sum_{j\in I_g}g\cdot x_j .
+\]
+At $s=|S|$, subtract internal inputs from all check inputs to get
+\[
+ \sum_{j\in I_g}g\cdot x_j
+ =(s-1)\sum_y g\cdot y-
+ \sum_o\left((s-1)g\cdot o+\sum_{x\in S}g\cdot x-\max_{x\in S}g\cdot x\right).
+\]
+All linear terms average to zero. Thus $H(B)\ge MW(S)\log2$.
+The local parity restrictions give the reverse bound. The same argument
+works for each shared bit separately, with the other factors untouched.
+\newpage
+\head{9. A single family of probability laws}
+\status{Checking the copying input.}
+For $r\ge2$ readers of $h\in\{0,\ldots,q-1\}$, the
+\euc{61-L115}{interpolation proof} spends a shared alphabet
+$2r(q-1)+1$ on the readers and a new site. It extracts degree $r(q-1)$
+from the product with local exponents $q-1-h+(r-1)v_1$, $q-1-v_j$
+for $j>1$, and $z$ at the new site. This imposes
+$z=h+\sum_{j>1} v_j-(r-1)v_1$. Replace $z$ in the cross term of
+$(z-h)^2$ by this formula to separate the weights over sites.
+Degenerate to weight zero, then use
+$\sum_{j>1}v_j^2-(r-1)v_1^2=\sum_{j>1}(v_j-v_1)^2$ on the remaining
+support. This returns an independent alphabet $q$ on the readers.
+Over $K$ both degenerations are justified by taking powers and
+interpolating polynomially many evaluations at nonzero parameters.
+Applying the construction to $q^n$ labels removes the constant factor
+$2r$ in the logarithmic rate. One reader needs just a wire.
+
+\status{Why the gain is exactly a half.} Random internal flips change
+the code by a translate. The sweep on page 8 shows that internal signs
+are an affine character of the incoming bits, removable by local signed
+permutations. For $b_a$ internal ports of an $s$-port check, random
+signs kill cross terms, then flips give squared-norm multiplier
+$2^{s-1-b_a}$. An interior check contributes $1/2$. For one bit the
+total exponent is exactly $-M+b$ since the incoming count is
+$b=(s-1)(\#\text{checks}-M)$. The boundary gives $b=o(M)$.
+At fixed box first take powers and apply Markov's inequality to a
+subexponential number of terms. Only then grow the box. The finite
+maps are integral. Applying page 7 to the resulting tensor forces
+$\sum n_v(p_v(T)-H(T))\ge k\lambda\log2/2$ for $k$ shared bits.
+
+\status{Simultaneous selection.}
+For a finite list of lower bounds in \ad{1786-L1838}{AD A8}, enlarge
+each place set to the common union. Added terms are nonpositive because
+the tensor was integral there. For any integer weights maximize at
+the product with those multiplicities at each place. Additivity gives
+a nonnegative weighted total, including the shared-bit gains. By density
+and convex separation the compact set of attainable expectation vectors
+meets the required orthant. Compactness then gives one family of laws.
+The upper bounds on a single shared bit exhaust its lower bound
+since $\sum_{v\mid\infty}n_v=1$. Each individual deficit vanishes on
+the support by continuity. Testing each finite place explicitly avoids
+any countable intersection of full-measure events.
+
+Sandwich arbitrary alphabets between binary powers. Group a direct-sum
+power by type. The common tags permit sorting at every occupied site.
+A type contributes its product value plus the exact value of the
+multinomial shared label. The number of types is polynomial. Maximizing
+the limiting entropy expression gives $\soft_{W(S)+\lambda/2}$ at
+infinity and $\soft_{W(S)}$ elsewhere, including the singleton case.
+\newpage
+\head{10. What actually reaches the sunrise calculation}
+\status{Extension and regularity.} First extend from $K$ to $K_v$ on
+a fixed finite set using the ordinary sum bound with $w=W(S)+\lambda$.
+The difference of $e^{P/w}$ on two tensors is bounded by its value on
+their difference, hence by a format constant times $F_v^{\lambda/w}$
+there. Coordinate extraction prevents a zero limit off zero. Now on the
+$s$ sites actually used, with width $W'$, addition is a restriction of
+direct sum of norm one at finite places. At infinity scale summand $i$
+by $p_i^{-s/2}$ and add using local weights $\sqrt{p_i}$ for a probability
+vector $p$. These maps are contractions. Optimizing gives the ordinary
+sum parameter $W'+(s+1)\lambda/2$, independent of the ambient sites.
+This removes a possible loss of continuity under enlargement.
+
+In \ad{1840-L1906}{AD A9}, compactness on $K$ with these bounds permits
+whole-plane laws and extension to completions. The action of each fixed
+translation is continuous and preserves the joint constraints. Averaging
+on boxes of integer powers of finitely many translations and taking
+limits gives stationarity. For a polynomial tensor of degree $d$,
+$T(0)^n$ is the mean of $T(\zeta)^n$ at $dn+1$ roots of unity. The sum
+cost is $O(\log n)$ for a fixed placement. Divide by $n$ and approximate
+holomorphic disks to get the maximum principle. Scalar multiplication
+by $\exp(-f/\lambda)$ subtracts $\Re f$, giving harmonic comparison.
+At zeros $P=-\infty$ is consistent with upper semicontinuity.
+This verifies the plurisubharmonicity needed for torus sampling.
+
+\status{Dimension and sign.} Apply \ad{1920-L1941}{AD Proposition A.12}
+to the same algebraic coefficient $C_p$ selected at the farther hub,
+evaluated at the original hub. Write $m_p=H(C_p)+2gp\log d_0-H(C'_p)$
+for the movement deficit of the two groups of dimension $d_0^p$.
+Using the local upper bound at dyadic places increases the left side, so
+\[
+ \frac1p\left[\sum_{v\mid\infty}n_v(\E P_v(C_p)-H(C_p))
+ +\lambda\sum_{v\nmid\infty}n_v\log F_v(C_p)\right]
+ \ge\frac{\lambda}{2}\log d_0-\frac{2m_p}p-
+ \frac{\lambda^2\log2}{2g}\log d_0 .
+\]
+For $\rho=\log k$, $g=\sqrt\rho$, $\lambda=(nB)^{-1/2}$,
+$\lambda^2\log d_0=O(\rho)$, the final loss is $O(\sqrt\rho)$.
+The Frobenius charge on $d_*=qd_0$ leaves just $\lambda\log q/2$
+for bounded $q$. The potentially growing $\lambda\log d_0/2$ cancels.
+The \src{10467-L10557}{weighted shortfall} includes both the comparison
+deficit and norm slack. Restrict to the desired packet only after averaging
+over the full field.
+
+\status{Verdict.} This preserves the shorter route to algebraic independence
+of $S(s),S'(s)$ over the \href{\prior/sunrise.tex}{period field $\mathcal B$} at algebraic
+$s\notin\{0,1,9\}$ under the stated measurement hypotheses. It leaves the square obstruction, ordinary
+spectral inputs and downstream thermal, grid and joint realization
+arguments to verify independently. The accompanying \texttt{adelic.py}
+checks finite identities and failure examples. It cannot certify (2)
+or the asymptotic existence of the laws.
+
+\end{document}

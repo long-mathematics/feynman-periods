@@ -13,9 +13,12 @@ check:
 	$(SAGEPY) -B availability.py > availability.tmp
 	diff -u availability.txt availability.tmp
 	cat availability.tmp
+	$(SAGEPY) -B adelic.py > adelic.tmp
+	diff -u adelic.txt adelic.tmp
+	cat adelic.tmp
 
 pdf:
-	latexmk -pdf -halt-on-error -interaction=nonstopmode sunrise.tex audit.tex comparison-audit.tex availability-audit.tex
+	latexmk -pdf -halt-on-error -interaction=nonstopmode sunrise.tex audit.tex comparison-audit.tex availability-audit.tex adelic-audit.tex
 
 clean:
-	latexmk -c sunrise.tex audit.tex comparison-audit.tex availability-audit.tex
+	latexmk -c sunrise.tex audit.tex comparison-audit.tex availability-audit.tex adelic-audit.tex
