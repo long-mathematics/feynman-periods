@@ -1,6 +1,12 @@
 # Equal-mass sunrise
 
-## Internal audit
+## Fixed-point comparison audit
+
+[Comparison audit](comparison-audit.pdf) · [Source](comparison-audit.tex) · [Finite checks](comparison.py) · [Transcript](comparison.txt)
+
+The numerical result needs only that ordinary polynomial relations on the inverse comparison matrix persist under its Mumford–Tate orbit. The audit derives this implication directly from the point case of OpenAI’s Section 11 measurement rules. It follows the kernel of one relation and its determinant line, avoiding the moving jet construction. It also examines the stronger rank argument and identifies the polynomial conditioning needed in mixed weights. The analytic foundations and simultaneous arithmetic comparison remain external inputs.
+
+## Sunrise geometry and applicability audit
 
 [Audit report](audit.pdf) · [Audit source](audit.tex) · [Continuation checks](branches.py) · [Results](branches.txt)
 

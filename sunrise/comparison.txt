@@ -1,0 +1,7 @@
+Shifted band tests: 140 passed. Squaring gives valuations 2 through 12.
+Orbit lattice: rank drops mod 2, index 4, joint kernel removed by enlargement.
+Mixed frame: exact squared cosecant 1+k^3 at 15 scales.
+Activation: 6144 fractional-part identities, 30948 carry cases passed.
+Exterior identity: all 32 columns passed in Q[x]/(x^3).
+Jet inequalities: 2880 cases including rank zero passed.
+Strict mean-order contradictions at h=4,6 with illustrative parameters.
