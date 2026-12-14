@@ -1,0 +1,8 @@
+Arrow margin: 13052 cyclic tests, 7 transverse subgroup tests passed.
+Signed threshold formula: 1263 atoms passed. Nonnegative thresholds alone fail.
+Window identity: 270 scalar cases, 1050 surviving Taylor modes passed.
+Fourier extraction: 108 pole cases passed. Small p has an explicit alias.
+Packet budget: error exponents -1/2 per test, -1/4 after the two menus (up to log k).
+Hodge-only budget without windows: -3/4 after amplitude selection (up to log k).
+Slope, packet-conditioning and determinant-one stress tests passed.
+Bridge: all parity recovery cases and the dyadic cancellation identity passed.

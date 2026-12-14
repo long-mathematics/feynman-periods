@@ -4,6 +4,7 @@ Research on algebraic relations among individual graph integrals and combination
 
 * [Sunrise](sunrise/README.md) includes a [research draft](sunrise/sunrise.pdf) proving real non-splitting at every smooth fiber and functional independence of the amplitude and its derivative. Numerical algebraic independence at algebraic parameters is conditional on OpenAI’s finite-precision comparison theorem. The [checks](sunrise/verification.txt) include rational enclosures at $s=2$.
 * The [fixed-point comparison audit](sunrise/comparison-audit.pdf) checks the rank argument in Theorem 7.6(ii) and derives the ordinary period implication needed for the sunrise under explicit measurement hypotheses.
+* The [arithmetic availability audit](sunrise/availability-audit.pdf) derives sufficient error margins for those measurements and checks the simultaneous selection argument at a fixed point.
 * [Gravitational scattering](gravity/README.md) records the fifth post-Minkowskian problem and the cancellation test for observables.
 
 ## Questions recovered from the physics survey

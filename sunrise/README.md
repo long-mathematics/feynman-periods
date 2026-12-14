@@ -1,5 +1,11 @@
 # Equal-mass sunrise
 
+## Arithmetic availability at a point
+
+[Audit](availability-audit.pdf) · [Source](availability-audit.tex) · [Exact checks](availability.py) · [Transcript](availability.txt)
+
+The three uses of OpenAI's Section 11.3 in the shorter argument admit explicit positive error margins. The audit replaces the outer countable selection of volume tests with finite lists at each scale, assuming the geometric preparation, tensor comparison and measurement estimates. It checks packet mass, recovery of the Frobenius term, signed thresholds and selection of replica levels. The two Hodge tests allow constant disks. One artificial filtration still requires interpolation. The numerical theorem remains conditional.
+
 ## Fixed-point comparison audit
 
 [Comparison audit](comparison-audit.pdf) · [Source](comparison-audit.tex) · [Finite checks](comparison.py) · [Transcript](comparison.txt)

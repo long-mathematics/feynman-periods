@@ -10,9 +10,12 @@ check:
 	$(SAGEPY) -B comparison.py > comparison.tmp
 	diff -u comparison.txt comparison.tmp
 	cat comparison.tmp
+	$(SAGEPY) -B availability.py > availability.tmp
+	diff -u availability.txt availability.tmp
+	cat availability.tmp
 
 pdf:
-	latexmk -pdf -halt-on-error -interaction=nonstopmode sunrise.tex audit.tex comparison-audit.tex
+	latexmk -pdf -halt-on-error -interaction=nonstopmode sunrise.tex audit.tex comparison-audit.tex availability-audit.tex
 
 clean:
-	latexmk -c sunrise.tex audit.tex comparison-audit.tex
+	latexmk -c sunrise.tex audit.tex comparison-audit.tex availability-audit.tex

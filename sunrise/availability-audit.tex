@@ -1,0 +1,523 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,lmodern,booktabs,microtype}
+\usepackage[margin=1.02in,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173E5B}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Arithmetic availability at a point},pdfauthor={Long Mathematics}]{hyperref}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\A}{\overline{\mathbf Q}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sz}{\operatorname{size}}
+\newcommand{\base}{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints}
+\newcommand{\ZP}{\base/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex}
+\newcommand{\MO}{\base/Monodromy-and-algebraic-relations-among-periods-December-11-2026/build/main.tex}
+\newcommand{\AD}{\base/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex}
+\newcommand{\prior}{https://github.com/long-mathematics/feynman-periods/blob/45c0b8a59c1289889da06317448d48103237afbf/sunrise}
+\newcommand{\src}[2]{\href{\ZP\#L#1}{#2}}
+\newcommand{\ad}[2]{\href{\AD\#L#1}{#2}}
+\newcommand{\mo}[2]{\href{\MO\#L#1}{#2}}
+\newcommand{\head}[1]{\section*{\color{ink}#1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}LONG MATHEMATICS\quad / \quad FEYNMAN PERIODS}
+\fancyhead[R]{\small\sffamily\color{ink}13 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}SUNRISE \quad / \quad ARITHMETIC AVAILABILITY}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{ink}Arithmetic availability at a point\par}
+{\large Audit of Section 11.3 for the shorter sunrise proof\par}
+
+\textbf{Finding.} I found no fatal error in the passage from prepared
+arithmetic tests to the simultaneous comparisons needed at a fixed point.
+I can weaken simultaneous exact agreement to a prescribed positive tolerance
+for each of three finite sets of tests. This permits a direct finite choice of
+exponents and amplitudes at each scale. It leaves substantive hypotheses on
+the arithmetic and analytic construction of those tests. The numerical
+independence result in the \href{\prior/sunrise.tex}{sunrise paper} remains
+\textbf{conditional}.
+
+\head{1. What is being tested}
+I used OpenAI's \src{6531-L6571}{arithmetic availability theorem}
+in \emph{Effective Zilber--Pink for mixed Shimura varieties} (ZP), revision
+\texttt{0a7d702}. Links below also point to the same revision of
+\ad{386-L415}{\emph{Adelic comparison for tensors and Hodge filtrations}}
+(AD) and \mo{6358-L6385}{\emph{Monodromy and algebraic relations among periods}}
+(MO). The ZP source blob agrees with the GitHub copy checked for this audit.
+
+For a fixed algebraic parameter, form a finite direct sum of the geometric
+systems used by the proposed relation. Work in the ordinary ultrapower
+setting with multiplicity $N=1$. Fix the systems, their presentations,
+a finite set of algebraic flags and the auxiliary number field before
+the scale $k$ tends to infinity. A packet is a set of embeddings extending
+the chosen embedding of that field, with a prescribed finite dyadic marking.
+The complex fiber stays the same. Its marking on finite groups can change.
+
+The \href{\prior/comparison-audit.tex}{shorter argument} needs three separate
+experiments. Each uses its own finite family and scale. The first two use
+the Hodge filtration in both slots. The last uses one high jump on an
+algebraic de Rham line, with the Hodge filtration in the other slot.
+The tests are sizes after products, restrictions, quotients and prescribed
+finite group maps. They can differ in Betti coordinates between embeddings.
+
+\textbf{Conditional reduction proved here.} Assume the ZP wire and flag
+calculus, the geometric realization and preparation inputs specified on
+pages 3--5, and the AD tensor and MO array estimates specified on pages
+5--7. Then the three experiments admit simultaneous agreement to any
+fixed positive tolerance within each experiment. The margins on page 2
+suffice for the ordinary period-orbit implication. No comparison of all
+periods at once, recursive bounds or growing families are claimed.
+
+In particular, let $c$ denote the Betti-to-de Rham comparison on this
+direct sum and $M$ its Mumford--Tate group. The downstream assertion is
+\[
+             P(c^{-1})=0\ \Longrightarrow\
+             P(gc^{-1})=0\quad (P\in\A[X],\ g\in M(\C)).
+\]
+The geometric translation action then rules out polynomial relations
+between the two sunrise coordinates over the allowed auxiliary periods.
+The external assumptions enter before this last geometric step.
+
+\newpage
+\head{2. How much accuracy is needed?}
+For measured objects $X,Y$ and a homomorphism $f$ of their finite groups
+write
+\[
+ d_f(X,Y)=\sz(Y\vee f_!X)-\sz(Y).
+\]
+This measures failure of the arrow condition. The \src{6193-L6297}{wire
+rules} imply $d_{f+a}=d_f$ if $a:X\to Y$ is an arrow. Indeed the map
+$f+a$ is an arrow to $Y\vee f_!X$, and subtraction gives the reverse
+inclusion of the two joins. Postcomposing by a homomorphism and pushing
+the target forward cannot increase the defect, by contraction for
+ordered pairs. If the image supplies hot on a subgroup of normalized size
+$b$ on which $Y$ restricts to cold, the defect is at least $b$. Grade
+the join along that subgroup. The subgroup contributes $b$ and the
+quotient cannot lose size.
+
+\textbf{A. Rationality of a kernel.}
+In the \src{11372-L11460}{subspace test}, a last stable depth $l$ would
+give a marking $R=D[l+s_0]$, $s_0=\lceil\tau\log_2 k\rceil$. The map
+from hot on $R$ into the quotient by the stable subgroup has zero
+defect by marker separation. At the translated marking a transverse
+row supplies the whole leftmost $s_0$ digits on each real copy in a
+cold band. Projection gives defect at least $2\tau$. Comparing the two
+sizes defining the defect to error $\zeta<\tau$ suffices.
+
+\textbf{B. A stable rational line.}
+In the \src{11524-L11572}{shifted marker test}, put
+$l=\lfloor\epsilon_0\log_2 k\rfloor$. The untwisted band positions may
+be far apart. In coordinates centered at the generator's gauge length,
+the two markings give maps differing by $2^l$ times a unit on $2l$
+digits. At the second measurement the original map is an arrow by
+reconstruction at the same complex fiber. Subtract it there. The
+difference takes the hot right quotient onto the cold left subgroup
+on both real copies. Its defect is $2\epsilon_0$. Take $\zeta<\epsilon_0$.
+Subtracting maps at different measured objects would be invalid.
+
+\textbf{C. One polynomial relation.}
+In the \href{\prior/comparison-audit.tex\#L199-L232}{row argument},
+let $q$ be the quotient rank, $a$ bound the absolute weight, index and
+gauge exponents, and put the de Rham line at $n_0>30aq$.
+If it survives, the source size is at least $2Bq+2\eta(n_0-aq)$ on
+a wide band ending at $B$. The sum of the $q$ full image bounds
+is $q(2B+4a)$. For $\eta\ge 1/10$ the difference is at least
+\[
+                 \Delta=(n_0-aq)/5-4aq>0 .
+\]
+With $J$ short grades the sum pays at most $qJ\zeta$ in comparisons
+and zero limiting cost for the fixed lattice index. Take
+$\zeta<\Delta/(2qJ)$. The flag range, band, marking width and $J$
+are fixed before specifying this tolerance.
+
+\newpage
+\head{3. The point removes some geometry}
+\textbf{Budget.} Use $D$ for the rank in A or B. Shrink the positive
+widths to ensure $D^2\tau,\,2D\epsilon_0,\,q^2\tau_C\le1/8$, where
+$\tau_C$ is the grade width in C. Counting lifts of the stable reduction,
+a marked vector, or a basis gives at most $O(k^{1/8})$ images in the
+respective cases. Full cuts, where used, are stable. No count for a
+choice of basis on the entire wide band is permitted. Passing to all
+lifts preserves mass. Thus, after any fixed extensions required for
+presentation, for the least packet mass $\delta$ and distinct-call
+height budget $H$ one has
+\[
+              \delta\gg k^{-1/8},\qquad H=O(1+\log k).
+\]
+The potentially large field used to trivialize finite fibers is allowed.
+Its degree cannot be substituted for the orbit size. One must retain all
+lifts. Overlapping packets can be kept separate using a bounded auxiliary
+extension as in \src{10337-L10358}{the place allocation argument}.
+
+Take $\alpha=1/2$, $\gamma=2/3$ and
+$13/16\le\beta\le7/8$ inside the interval used by the shorter proof.
+The inequalities hold strictly even if the height exponent is increased
+to $9/16$. All centers, lifts chosen for fixed presentations and fixed
+inverse coordinates have bounded depth. Thus the trimming of moving
+centers in \src{8526-L8572}{the deduction of availability} is unnecessary.
+This gives no uniform bound on the heights of the finite-level frames.
+
+\textbf{What still moves.} A geometric system is presented in the limit
+of a polarized variation (a seed) at a puncture $w=0$. In A and B use
+constant deformation in a second variable $s$ throughout. Here $s$ is
+an auxiliary coordinate, unrelated to the kinematic parameter.
+At $|w|=e^{-Ck}$ the \src{8206-L8279}{extraction assertion} identifies
+the residue of the chain with a fixed Hodge object, in the limiting
+metric, for all turns. The chain is stable under inertia and inertia
+acts trivially on its quotient. These facts are needed separately.
+The nilpotent exponential preserves the chain and acts trivially on
+the quotient, so the limiting flag there is the desired one. The cold
+lower band descends to the subspace by injection, the hot upper band
+to the quotient by surjection. The opposite bands follow from the
+size formula and Hodge symmetry on the intermediate weight grades.
+
+The first two experiments can therefore use constant specializing disks.
+The geometric approximation of the limit, its standard profile, and
+the transfer between dyadic markings remain genuine inputs. In C the
+artificial filtration need not be Hodge. Constancy of the base alone
+does not give a constant specializing disk.
+
+\textbf{Instruction check.} In \src{8582-L8647}{the diagram reduction}
+the intermediate maps at the center must be arithmetic even though
+the artificial flag is only algebraic de Rham data. Saturate before
+cutting to finite bands. Duplicate any reused operand, form the product
+of the chains, and pull later subgroup chains back through the previous
+quotient. This works by transitivity within a flag. It does not license
+interchanging unrelated cuts. Fixed denominators cost $O(1)/\log k$
+in size. Anchor additions cover the graphs of the induced maps.
+
+\newpage
+\head{4. The one artificial filtration}
+\textbf{Generation at a point.}
+For the explicit sunrise presentation the coefficient anchor is the unit.
+The \src{5103-L5187}{generation argument} has no base derivations in this
+case. Over $A=\A[[s]]$ it still has $\partial_s$. The Kummer graph slopes
+$\log(1+cs)/\log(1+s)$ reduce to $c$. Taking numerator $\log(1+s^2)$
+instead gives a uniformizer. These statements follow from the first
+nonzero terms. Successive approximation gives a dense scalar subring.
+
+Here is the check on the passage from the
+\src{4925-L4944}{moving-section detection lemma} to the wanted line.
+Assume detection and the available presentations of its arcs. Graphs
+reduce the loss bound of a natural operator by one under commutator with
+a generating scalar. On a fixed object sufficiently many commutators
+vanish by the finite jump range. For a uniformizer $\pi$ the expansion
+of $T(\pi^jv)$ gives divisibility by $\pi^{j-b}$ for order at most $b$.
+This proves continuity before passing to the dense ring's closure.
+Commutators with algebraic scalars are semisimple after splitting the
+separable minimal polynomial, so nilpotence implies commutation.
+
+For the unit anchor there is one block. Intersecting the flags along
+rational slopes gives the single-jump flag of
+\src{5250-L5293}{Section 10.6}. In each coefficient the distinct
+homogeneous degrees in the slope separate. Loss $-1$ now forces zero.
+For order zero detection gives scalar action after taking the auxiliary
+Hodge index sufficiently low. The included unit fixes the scalar on all
+objects. Inductively the top $b$-fold commutator is a continuous
+multiderivation determined by its value on $(s,\ldots,s)$. Subtract
+that scalar times $\partial_s^b/b!$ to reduce the order. The resulting
+operator of bounded loss sends a constant input into its own line.
+
+In the \src{5375-L5422}{finite linear system argument} a solution
+tuple must be integral in $s$ in every component. Specializing before
+projecting ensures this. Projecting first could lift the desired
+coordinate with a pole in another one. Thus the forced space for a
+nonzero vector is just its span at all lower steps and zero above.
+Finite intersections and sums give the desired high jump.
+
+\textbf{Analytic qualification.}
+All arcs here are fixed. For a nonzero minor the order at zero is finite,
+giving inverse bounds $O(|s|^{-b})$ with a fixed $b$. The dormant frame is
+taken at the center. In \src{8297-L8434}{disk interpolation} the error term
+$q_0 e^{O(k)}+\sqrt{\log(2/q_0)o(1/k)}$ vanishes for $q_0=e^{-ck}$
+with $c$ large. The use of meets and joins requires constant size for
+the intermediate families. It follows there by fixed dimensions and
+complementary intervals. I have not independently derived the underlying
+energy comparison or the monodromy and limit theorems used in detection.
+
+\newpage
+\head{5. Can one prepare arithmetic tests?}
+The \src{9002-L9042}{preparation proposition} must give common algebraic
+matrix instructions before choosing the embeddings. Write
+$\rho=\log k$, $R=k\sqrt\rho$, $\lambda=(nB)^{-1/2}$ for replica
+number $n$ and block length $B$. Now $B$ is unrelated to page 2.
+Let $\lambda D\asymp b\sqrt\rho$ with amplitude $b=2^{-j}$, using
+$D$ for the Taylor order. The order of limits matters.
+
+\textbf{Frame and height.}
+Over one fixed parameter curve the \src{9077-L9121}{frame argument}
+extends the associated bundle to the regular surface by double dual.
+Triviality on the checkpoint section gives the required frame using
+the stated polynomial extension theorem. Even at a point experiment C
+can require this surface. The map $M=J_1J_0^{-1}$ uses equal jet orders,
+so the return $J_0J_1^{-1}$ is exact. The doubled triangular product
+has determinant one even for inexact short-path inverses. Exponential
+closeness is used at the checkpoint. Conjugating a small error by $M$
+could otherwise magnify it by $\exp(O(kD))$.
+
+For the \src{9273-L9418}{height estimate}, on a nonarchimedean line
+$s=u z$ with transcendental residue of $u$, a nonzero leading reduction
+cannot cancel, so the norm at each total degree is the maximum. The
+\ad{15517-L15572}{marked torsor bound} loses at most $\log_2|G|$
+factors of $|4|_v$ after the fixed level-two cover. Its central
+order-two induction uses a unit square root after shrinking by $|4|_v$.
+For $j\in e^{-1}\Z$, $\binom j l$ is integral away from $e$ and costs
+at most $2l\log|e|_v^{-1}$ at primes dividing $e$. Since $\log e=O(\log k)$
+this fits $H$. Arbitrarily large fixed frame offsets are paid only
+after multiplication by $\lambda$ at fixed $k,n$.
+
+\textbf{Leak versus distance.}
+The \ad{7229-L7264}{meromorphic transport bound} requires a fixed cover
+and auxiliary pole divisor in the inner limit. Dividing the extension by
+$(z-p)^D$ leaves the specified principal part and removes polynomial
+growth at infinity. The frame divisor is fixed for fixed data. From
+energy $\epsilon' k\rho$, the normalized leakage is
+$O(\epsilon'/b+b)$. Take $b$ tending slowly to zero.
+Small first moment alone cannot bound a second moment. A variable equal
+to $m$ with probability $m^{-2}$ and zero otherwise shows why.
+The \src{9803-L9841}{proof instead compares differences of squares},
+using tail bounds on explicit states. The twice-applied convexity
+inequality then leaves error squared at most $a^2/Z^2+o(1)$ for
+reading length $a$ and extrapolation factor $Z$. I checked the scaling
+and cancellation. Control of the phase mesh before choosing $n$ still
+relies on \src{9425-L9528}{the rank estimate} and
+\mo{7701-L7774}{joint realization}.
+
+For the rank estimate, differentiating the meromorphic extension at
+fixed normalized coordinate kills the prescribed principal part.
+Each derivative raises the pole at a moving puncture by at most its
+ramification index. Thus the first $m$ positive coefficients use
+one space of dimension $O_k(1+m)$ before register multiplicity.
+To handle colliding punctures, differentiate on the individual covers
+before pullback. Taking $m=\lfloor cD\rfloor$ makes the rank fraction
+$O_k(c)+o_B(1)$. Only then shrink the phase separation to control
+the Cauchy remainder. This ordering avoids assuming bounded derivatives
+of the full matrix as $B$ grows.
+
+\newpage
+\head{6. From one circle to a finite test}
+In C take $S=k^\beta$. Use $L$ equispaced samples and windows of length
+$m$, rounding both up to powers of two as in
+\src{10029-L10125}{Section 13.5}. Then
+\[
+ L\asymp H_0R/(\lambda S),\qquad m\asymp\theta R/(\lambda k),
+ \qquad P=L/m\asymp k/S .
+\]
+$P$ is fixed in the inner ultralimit. A Taylor power $d$ connects
+input $j$ to output $i$ only for $d+j-i\equiv0\bmod L$. Thus
+$d+j-i\ge0$, with zero giving exactly the lower triangular part.
+Window rescaling costs $O((1+C')\theta)$ and the fraction spoiled by
+wraparound is $O(1/H_0+1/P)$. Choose $\theta$ small and $H_0$ large.
+The \mo{8550-L8597}{middle-window inequality} uses opposite monotonicity
+for the two tail integrals. At least half the windows bound each
+orientation. This costs $\sqrt2$ in distance, independent of $P$.
+With preparation accuracy $\varepsilon$ the
+\src{10184-L10204}{distance error} is $(4\sqrt2+2)\varepsilon+o(1)$.
+
+\textbf{Simplification for A and B.}
+When every arc is constant, choose frames independent of $s$ on the
+punctured line and use constant disks. The arithmetic expression then
+depends only on $w$. Take just the direct sum over all root branches
+and compare it directly with the repeated reference. The root-mean-square
+array rule bounds the error by the uniform preparation error plus the
+two lattice approximation errors. No earlier or later modes are needed.
+Use $P=1$ and radial penalty $Ck$ for $w$ alone. The branch sum must
+still be retained for single-valuedness. The full construction above
+is also available for these experiments.
+
+\textbf{A finite accuracy estimate.}
+Take the relative variable $X$ in raw units divided by $R$. Clipping
+puts it in $[-a,a]$, with $a=2M$ fixed, enlarged to a rational endpoint.
+The \src{10205-L10265}{volume identity} reads a call payoff
+$C_X(t)=\E(X-t)_+$ with multiplier $R/P$. For all three experiments,
+\[
+ d_{\rm test}^2/2=\E X^2
+   =a^2-2a C_X(-a)+2\int_{-a}^{a}C_X(t)\,dt .
+\]
+A rational mesh of spacing $h$ overestimates the integral by at most
+$h^2/8$ by the trapezoid rule. For each atom only the interval containing
+the kink contributes, with area at most $h^2/8$. Thus a mesh discrepancy
+at most $\omega$ implies
+$|\Delta d_{\rm test}|\le\sqrt{12a\omega+h^2/2}$.
+Nonnegative thresholds alone miss the distinction between atoms at
+$-1$ and $-2$. A fixed finite signed mesh suffices. The scalar pivots in
+\src{10266-L10336}{the volume implementation} leave a bounded multiplier
+in passing from individual volume errors to $\omega$.
+
+Specifically, in a direct array Fourier conjugation of the coefficient
+of $s^i w^j$ produces a cyclic shift by $i$ and the branch factors
+$\xi^{ej}$ for $\xi^e=1$. No roots of unity of growing sample order
+are required in the arithmetic field. The earlier projection is
+unchanged by adding the middle reference. A separate upper bound on
+later modes makes those conditional volumes identical. The remaining
+fraction of rows is $em/(eL)=1/P$.
+
+\newpage
+\head{7. Adversarial check of the arithmetic estimate}
+\textbf{Where a dimension factor could ruin the proof.}
+For each scored tensor take powers $p$ and group coefficients by exponents
+$(i,j)$ and flag counts. If $d_*=q d_0$ is the output dimension with
+bounded block count $q$, the passage from operator to Frobenius norm
+costs $(\lambda/2)\log d_*$ per copy. It can grow as $B$ grows.
+An estimate with that error left over would be useless.
+
+I retraced \src{10359-L10520}{the concentration proof} under
+\ad{386-L415}{AD Theorem A.1} and the
+\ad{1920-L2009}{bridge inequality}. The deterministic envelope $E_h$
+at hub position $h$ is bounded by $O(R)$ on both sides.
+For the upper bound move the cloud to $(R,0)$ and use the rank bound.
+The extra term $(\lambda k)^2\log d_0/R$ is $O(R)$. For the lower bound,
+balanced pivot words give a direct sum of multinomial multiplicity,
+recovering $h\log q$ per copy in the $p$ limit. Comparing bounds charges
+$\lambda(i+|j|)/p=O(R/S)$ at a maximizing coefficient, since negative
+poles cost only $O(R)$. In the constant case replace $S$ by $Ck$ and
+omit $i$.
+
+Take a maximizer along a subsequence for the farther hub $h+2g$,
+$g=\sqrt\rho$. Moving the designated two sets of dimension $d_0^p$
+leaves only bounded flag and block dimensions per copy unshifted.
+The bridge loss per copy is bounded by
+$2(E_h-E_{h+2g})+O(g+\lambda^2\log d_0/g)+o_p(1)$.
+It restores $(\lambda/2)\log d_0$, leaving $(\lambda/2)\log q$.
+At places above two the upper bound on the local functional increases
+the left side of the bridge inequality, so the lower bound survives.
+Both the local comparison gap and the slack in bounding the norm are
+nonnegative. Average their \emph{sum} over the whole field before
+conditioning. A bad packet of mass $\delta$ with unit error and zero
+error elsewhere has mean only $\delta$ globally.
+
+\textbf{Back to the torus.}
+The \src{10524-L10587}{Fourier extraction} uses $p^2$ angles per
+coordinate after fixing $k,n,B,h,e$. The pole and selected frequencies
+are then $O(p)$, eliminating downward aliases eventually. Upward
+aliases have geometric decay. Branch permutation invariance permits
+Poisson comparison on the base with kernel lower bound
+$(\exp(1)-1)/(\exp(1)+1)$ per variable. The pole correction has
+positive cost $\lambda m_0=O(\sqrt\rho)$. Applying Fatou to nonnegative
+shortfalls and then taking $h$ large removes $E_h-E_{h+2g}$.
+After the inner $B$ limit, the retained mean absolute error divided by
+$R$, with packet conditioning, is
+$O(1/(\delta k)+H/(\delta S))$. The discarded mass fraction is
+$O(H/(\delta S))$. This step depends on the field and offsets being
+fixed in the $B$ limit.
+
+To see the scale explicitly, take the weighted sum over the retained
+places of expected absolute volume errors before conditioning. With
+$b_v$ the coefficient offsets and $n_v$ normalized place weights the
+bound is
+\[
+ O\left(\sqrt{\rho}+\lambda\sum_v n_v b_v+(R/S)H\right).
+\]
+Dividing by $\delta R$ gives the asserted estimate. Passing first to
+large $k$ would give no reason for the middle term to vanish.
+
+\newpage
+\head{8. A finite alternative to the outer selection}
+\textbf{Convert the requested tolerance.}
+For a label quotient with log size divided by $\rho$ at most $L_*$,
+write $C_*$ for a uniform bound on the distance to cold. At reading
+time $u$ the distance is at most $C_*+u\sqrt{L_*}$.
+By the \src{8871-L8918}{ray inequality}, if two distances differ by
+at most $D_*$ for each of two readings, the difference of normalized
+residue sizes is at most
+\[
+ \frac2T\left[(\sqrt{L_*}+C_*/u)D_*+C_*^2/(2u)\right],
+\]
+where $T$ is cap width. First choose $u$ large. Then page 6 permits
+$D_*=2(4\sqrt2+2)\varepsilon+\sqrt{12a\omega+h^2/2}$ arbitrarily
+small, allowing slack for vanishing errors. Choose $\varepsilon$ before
+the clipping bound $a$, then the mesh and the volume tolerance. Choose
+one sufficiently large fixed inner exponent $C'$ using the fixed flags
+and stability bounds. Only finitely many tests remain for each choice
+of exponent and amplitude.
+
+\textbf{Choose the list explicitly.}
+Put $L_0=\lfloor k^{1/8}\rfloor$. Prescribe all pairs
+\[
+ \beta_i=13/16+i/(16L_0),\qquad b_j=2^{-j},
+              \qquad 0\le i,j\le L_0 .
+\]
+By page 7 and Markov at fixed tolerance times $R/P$, single-test failure
+after the $B$ limit is $O(k^{1+1/8-2(13/16)}\log k)$.
+The finite union therefore costs $O(k^{-1/4}\log k)=o(1)$.
+For constant arcs, only amplitudes remain and the cost is
+$O(k^{-3/4}\log k)$. Constants must be uniform in the list and in
+$n$ after the inner limit. The threshold for $B$ may depend on both.
+
+Use the \src{10652-L10696}{replica selection} at fixed $k$. The limiting
+law of success bits for $n=2^i$ gives each tail union probability at
+least $1/2$, hence gives infinitely many successes probability at least
+$1/2$. A support point there has positive-probability finite prefixes.
+Impose those prefixes with the \ad{3962-L4006}{thermal conditions}
+by increasing finite lists. This gives one background with arbitrarily
+late successes. Alternating even and odd successes show why demanding
+all levels could fail. After forming grids, choose a limiting exponent
+outside their countably many exceptional values, then nearest mesh
+points. Take $b_j$ dyadic near the larger of $2^{-L_0}$ and the square
+root of the largest vanishing leakage error. It tends to zero slowly
+enough. Choose a successful replica beyond all realization thresholds.
+
+\textbf{Verdict.} This removes the outer countable selection of numerical
+tests for the sunrise application. The AD tensor comparison, the
+construction of the grid with small transport energy, and its joint
+realization by finite matrices still need independent verification.
+The accompanying exact checks in \texttt{availability.py} cover finite
+identities and failure examples. They cannot establish these hypotheses.
+\newpage
+\head{Appendix. Why the Frobenius correction survives}
+I checked \ad{1920-L2009}{AD Proposition A.12} separately because page 7
+needs its exact sign and coefficient. Write $\mathcal H$ for the geometric
+functional in \ad{386-L415}{AD Theorem A.1}, $T$ for a tensor and $T'$ for
+the result of moving designated left and right legs apart by $g$ each.
+Their products of dimensions are both $d$. Set
+$\mu=\mathcal H(T)+2g\log d-\mathcal H(T')\ge0$.
+Under A.1 and the stated translation invariance the required lower bound is
+\[
+ \sum_{v\mid 2\infty} n_v\big(\E P_v(T)-\mathcal H(T)\big)
+ +\lambda\!\!\sum_{v\nmid 2\infty} n_v\log F_v(T)
+ \ \ge\ \frac{\lambda}2\log d-2\mu
+       -\frac{\lambda^2\log 2}{2g}\log d .
+\]
+Here $v\mid 2\infty$ means the union of dyadic and infinite places.
+
+\textbf{The bit operation.}
+For matching bits $a,b$ insert a new midpoint leg with entries
+$(-1)^{c(a+b)}/2$ for $c=0,1$, retaining both old labels. The two
+entries have squared norm $1/2$. Contraction against $(-1)^{ct}$ thus
+selects exactly $t=a+b\bmod 2$. A shared bit $t$ lets both endpoints
+add it, interchanging the bits. Two half-length sign matrices suffice
+in the forward direction. The inverse operation uses a shared label
+on a line segment. Both costs in $\mathcal H$ are at most $g\log 2$.
+
+At infinity the inheritance rule saves $\lambda\log(2)/2$ per bit.
+Above two, subtracting one row and one column of the sign matrix gives
+Smith factors $1,2$. With $x=\lambda\log(2)/g$, the two half-length
+costs plus the coefficient $1/2$ give exactly
+\[
+ g\log(1+e^{-2x})+\lambda\log 2
+                    =g\log 2+g\log\cosh x .
+\]
+Thus omitting the coefficient or charging the full denominator a
+second time would spoil the linear saving. Elsewhere the maximum norm
+does not increase.
+
+\textbf{Averaging.}
+For power-of-two legs, translate copies on a growing integer box, one
+direction per paired bit. Put the left bit of the adjacent copy $g$
+to the right of the matched right bit. Swapping then implements both
+desired moves. The boundary fraction tends to zero. Recovery gives
+a lower geometric value per copy of $\mathcal H(T)+g\log d-\mu$ in
+the limit. Apply the product inequality to the transformed copies.
+Each of the two sets of places has total weight one, accounting for
+$2\mu$. The remaining loss is at most
+$g\log_2 d\log\cosh x\le (g/2)\log_2 d\,x^2$.
+For arbitrary dimensions, group $r$ copies of each leg before padding
+to powers of two. Balance the two sides by trivial bits. At fixed
+format the additional log dimension is $O(1)$ and disappears upon
+division by $r$. This checks the correction conditional on A.1.
+\end{document}
