@@ -1,0 +1,4 @@
+PASS: independently differentiated the inhomogeneous equation through r=80
+PASS: order 32 at 7 algebraic parameters, including CM, a cut point and a nonreal point
+PASS: full triangular minor, all three Taylor residuals, relation at 2 and excluded pivots
+PASS: inverse-frame derivative has full translation determinant and fixed lower rows

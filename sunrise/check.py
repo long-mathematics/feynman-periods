@@ -1,4 +1,4 @@
-"""Exact algebra checks for the equal-mass, two-dimensional sunrise draft."""
+"""Exact algebra checks for the two-dimensional equal-mass sunrise paper."""
 from sage.all import QQ, PolynomialRing, binomial, prime_range
 
 if not __debug__:

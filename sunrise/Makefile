@@ -7,6 +7,9 @@ check:
 	$(SAGEPY) -B branches.py > branches.tmp
 	diff -u branches.txt branches.tmp
 	cat branches.tmp
+	$(SAGEPY) -B jets.py > jets.tmp
+	diff -u jets.txt jets.tmp
+	cat jets.tmp
 	$(SAGEPY) -B comparison.py > comparison.tmp
 	diff -u comparison.txt comparison.tmp
 	cat comparison.tmp

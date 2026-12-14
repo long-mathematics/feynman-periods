@@ -1,10 +1,23 @@
-\documentclass[11pt]{article}
+\documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,booktabs}
-\usepackage[margin=0.96in]{geometry}
-\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,lmodern,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.05in,headheight=14pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage{xcolor,fancyhdr}
 \definecolor{ink}{HTML}{173E5B}
-\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\definecolor{sea}{HTML}{12645B}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+ pdfauthor={Christopher D. Long},
+ pdftitle={The Arithmetic of the Equal-Mass Sunrise Feynman Integral}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Christopher D. Long}
+\fancyhead[R]{\small\scshape The equal-mass sunrise Feynman integral}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=6500 \widowpenalty=6500 \displaywidowpenalty=6500
+\raggedbottom
+\numberwithin{equation}{section}
 \newcommand{\Q}{\mathbf Q}
 \newcommand{\R}{\mathbf R}
 \newcommand{\C}{\mathbf C}
@@ -25,95 +38,133 @@
 \newtheorem{prop}[thm]{Proposition}
 \newtheorem{lem}[thm]{Lemma}
 \newtheorem{cor}[thm]{Corollary}
-\title{\color{ink}Two independent periods of the sunrise graph\\[3pt]
-\large Real non-splitting at every smooth fiber and a numerical consequence}
-\author{Long Mathematics \quad$\cdot$\quad Research draft for review}
-\date{13 December 2026 $\cdot$ Revised after internal audit}
+\newcommand{\ZP}{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026}
+\title{\vspace{-3em}\bfseries\color{ink}The Arithmetic of the Equal-Mass\\[2pt] Sunrise Feynman Integral}
+\author{Christopher D. Long}
+\date{14 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For the two-dimensional equal-mass sunrise we show that the mixed
-Hodge extension of Bloch and Vanhove is non-split over the reals
-at every smooth complex parameter. The proof uses a primitive of a
-torus period with strictly signed imaginary part and a complementary
-real period. We obtain full two-dimensional translations for the
-amplitude and its derivative, also in geometric monodromy.
-Subject to the fixed-base case of OpenAI's finite-precision comparison
-theorem, both numbers are algebraically independent over the field
-of pure periods at every smooth algebraic parameter. The result
-persists over a larger field containing mixed Tate and $1$-motive
-periods and holds jointly for pairwise non-isogenous fibers.
+We determine all polynomial relations among the values of the
+two-dimensional equal-mass sunrise Feynman integral and its derivatives
+at a smooth algebraic parameter. The integral and its first derivative
+are algebraically independent over a field containing the pure, mixed
+Tate and $1$-motive periods over the algebraic numbers. The inhomogeneous
+Picard--Fuchs equation and its derivatives generate the full ideal of
+relations. The result holds jointly at parameters with pairwise
+non-isogenous elliptic curves. We prove that the underlying extension
+of real mixed Hodge structures is non-split at every smooth complex
+fiber. To pass to numbers we apply OpenAI's finite-precision comparison
+theorem at a point. We also prove functional independence over the
+field of the homogeneous elliptic solutions and their derivatives.
 \end{abstract}
 
-\section{The question and the answer}
-
-Write $U=\C\setminus\{0,1,9\}$ and use the projective normalization
-of \cite[(4.1)--(4.3)]{BV} with unit masses, without a loop-measure
-factor. Initially on $\C\setminus[9,\infty)$ put
-\[
+\section{The integral and the results}\label{intro}
+The sunrise graph has two vertices joined by three internal edges.
+Take equal nonzero masses in two space-time dimensions and let $s$
+be the external momentum squared in units of the common mass squared.
+We study the dimensionless integral in the normalization of
+Bloch and Vanhove \cite[(5.2)]{BV}. Put $U=\C\setminus\{0,1,9\}$ and
+\begin{equation}\label{integral}
  F_s=(1+x+y)(x+y+xy)-sxy,\qquad
- S(s)=\int_0^\infty\int_0^\infty\frac{\dd x\,\dd y}{F_s}.
-\]
-Let $E_s$ be the projective cubic $F_s=0$ after homogenization.
-The derivative $S'$ is taken on the same local branch. At a regular
-point of the cut use analytic continuation, not an improper integral
-through a pole. The conclusions are independent of the continuation.
+ S(s)=\int_0^\infty\!\int_0^\infty\frac{\dd x\,\dd y}{F_s}.
+\end{equation}
+Initially $s\in\C\setminus[9,\infty)$. Write $E_s$ for the projective
+cubic obtained by homogenizing $F_s=0$. It is smooth on $U$.
+At a point of $U$ choose any germ continued from $0<s<1$ and take
+all derivatives on that germ. In particular, on the cut we use analytic
+continuation. No additional loop-measure factor is included.
 
-\begin{thm}\label{main}
-At every $s\in U$ the sign part of the sunrise relative cohomology
-is a non-split extension over $\R$
-\[
- 0\longrightarrow\Q(0)\longrightarrow M_s
- \longrightarrow H^1(E_s)(-1)\longrightarrow0 .
-\]
-Its Mumford--Tate unipotent radical is a vector group of dimension
-two. As functions, $S,S'$ are algebraically independent over
-$\C(s)$ with a fundamental solution matrix of the homogeneous
-elliptic equation adjoined.
-\end{thm}
+The differential equation relates all derivatives of order at least
+two to $1,S,S'$. The arithmetic question is whether a new relation
+can arise between the first two values at an algebraic parameter,
+even after adjoining the periods of the elliptic curve. We show that it cannot.
 
-For numerical values we state our external input explicitly.
-\textbf{Comparison assumption (C)} is Theorem 7.6(ii) of OpenAI
-\cite{O} at a point, for the path-geometric systems used below,
-with a Tate summand, $g=0$ and ordinary ultrapower. We use its
-written statement. We have not verified its full proof or formalized
-the present argument. Section~\ref{comparison} isolates the comparison argument.
-
-Let $\Bfield$ be the algebraic closure in $\C$ of the field over
-$\A$ generated by period matrices of rational Nori motives over
-$\A$ of either of the following kinds, defined by their Hodge
-realizations:
+Write $\A$ for the algebraic numbers in $\C$. Define $\Bfield$
+to be the algebraic closure in $\C$ of the field over $\A$ generated
+by the entries of period matrices of rational Nori motives over $\A$
+satisfying either of the following conditions on their Hodge realizations.
 \begin{itemize}
-\item the indices of the nonzero weight gradeds span an interval of length at most two,
-\item all weight gradeds are sums of Tate structures.
+\item The weights $j$ with $\gr^W_j\ne0$ lie in an interval of length at most two.
+\item Each $\gr^W_j$ is a direct sum of Tate structures.
 \end{itemize}
-This includes pure periods, the Tate period, periods of $1$-motives
-and mixed Tate periods. All periods of $E_s$, including integrals
-of the second kind in an algebraic de Rham basis, belong to this
-field for algebraic $s$. We do not adjoin all mixed periods.
+We use rational Betti and algebraic de Rham bases. In particular
+$\Bfield$ contains all pure periods, mixed Tate periods and periods
+of $1$-motives in this setting, including the entire elliptic period
+matrix and $2\pi i$. The restriction on the coefficient field matters
+since $S(s)$ itself is a mixed period at algebraic $s$.
 
-\begin{thm}[Numerical, assuming (C)]\label{numerical}
-If $s_1,\ldots,s_m\in U\cap\A$ and the elliptic curves $E_{s_i}$
-are pairwise non-isogenous over $\C$, then
+\begin{thm}[Arithmetic independence]\label{numerical}
+Let $s_1,\ldots,s_m\in U\cap\A$. Suppose that the $E_{s_i}$ are
+pairwise non-isogenous over $\C$. Then
 \[
  \trd_{\Bfield}\Bfield\big(S(s_i),S'(s_i):1\le i\le m\big)=2m .
 \]
-In particular there is no exceptional smooth algebraic parameter
-for the two-number assertion, including at complex multiplication.
+For $m=1$ this holds at every smooth algebraic parameter, including
+those giving complex multiplication.
 \end{thm}
 
-\paragraph{The benchmark $s=2$.}
-For a basis $\gamma_1,\gamma_2$ of elliptic homology and an algebraic
-holomorphic differential $\eta\ne0$, put $\omega_i=\int_{\gamma_i}\eta$.
-Under (C) the five numbers
+\begin{thm}[All derivative relations]\label{jets}
+Set $p(s)=s(s-1)(s-9)$ and let $a\in U\cap\A$. In the polynomial
+ring $\Bfield[X_0,X_1,\ldots]$, the kernel of evaluation
+$X_r\mapsto S^{(r)}(a)$ is generated by the following affine linear
+polynomials for $r\ge0$, with $X_{-1}=0$.
+\begin{equation}\label{jet}
+\begin{aligned}
+ R_r(a;X)={}&p(a)X_{r+2}+(r+1)p'(a)X_{r+1}\\
+ &+\bigl(r(r+1)(3a-10)+a-3\bigr)X_r
+      +r^3X_{r-1}+6\delta_{r0}.
+\end{aligned}
+\end{equation}
+Here $\delta_{r0}$ is the Kronecker delta. For derivatives through
+order $N\ge1$ take just $0\le r\le N-2$.
+The quotient is a polynomial ring on $X_0,X_1$. In the setting of
+Theorem~\ref{numerical}, take one such list in separate variables for
+each parameter. Together they generate the joint ideal.
+\end{thm}
+For example, at $a=2$ the first relation is
 \[
- 2\pi i,\quad \omega_1,\quad \omega_2,\quad S(2),\quad S'(2)
+ 14S''(2)+19S'(2)+S(2)=6 .
 \]
-are algebraically independent. With the full elliptic period matrix
-and $2\pi i$ the total transcendence degree is six. See
-Section~\ref{examples} for the dimension count and an infinite family.
-The result concerns the indicated normalization in dimension two.
-It makes no assertion about a sum of graphs in a physical observable.
+Every polynomial relation among these three numbers over $\Bfield$
+is a multiple of this one. In particular the result determines the
+relations among the actual values, beyond the formal reduction of
+higher derivatives.
+
+\begin{thm}[Geometry and functions]\label{main}
+At every $s\in U$ the sign summand $M_s$ of the relative cohomology
+in Section~\ref{geometry} is an extension
+\[
+ 0\longrightarrow\Q(0)\longrightarrow M_s
+ \longrightarrow H^1(E_s)(-1)\longrightarrow0
+\]
+which remains non-split over $\R$. Its Mumford--Tate group has
+two-dimensional vector unipotent radical. As functions, $S,S'$
+are algebraically independent over $\C(s)$ with the entries of a
+fundamental matrix of the homogeneous elliptic equation adjoined.
+\end{thm}
+
+\paragraph{Context and method.}
+Laporta and Remiddi \cite{LR} treated the equal-mass differential
+equation. M\"uller-Stach, Weinzierl and Zayadeh \cite{MSW} derived
+a second-order equation for arbitrary masses. Bloch and Vanhove
+\cite{BV} expressed the equal-mass integral in terms of the elliptic
+dilogarithm and described its extension of Hodge structures.
+See also Bloch, Kerr and Vanhove \cite{BKV} for general masses and
+Tapu\v skovi\'c \cite{Tap} for the motivic coaction. The graph is
+also called the sunset graph.
+
+Our starting point is a real splitting test involving two Wronskians.
+One is a logarithmic integral on a torus with a strict sign off a real
+ray. The other detects every remaining smooth point. This gives the
+full group of translations at an individual fiber, including special
+fibers where the pure Mumford--Tate group drops. The functional
+statement uses a separate monodromy argument. For numerical values we
+invoke OpenAI's Theorem~7.6(ii) \cite{O} and verify the geometric and
+arithmetic hypotheses in Section~\ref{comparison}. We show there that
+the translations fix all allowed coefficients simultaneously.
+Section~\ref{jetproof} then proves Theorem~\ref{jets} by elimination.
+Section~\ref{examples} gives exact counts and an infinite family.
 
 \section{The relative class and the two rows}\label{geometry}
 
@@ -127,28 +178,38 @@ components of the boundary has one puncture away from its two
 nodes. For the strict transform of a coordinate line the puncture
 is the point with the other coordinates opposite. Thus $D$ has
 the cohomology of a hexagon. Its $H^1$ is $\Q(0)$ with the sign
-action of the coordinate permutation group $S_3$.
+action of $S_3$, since a transposition reverses the hexagon and a
+three-cycle preserves its orientation.
 
+The components are affine lines, so $H^2(D)=0$ as well.
+The cubic is smooth for $s\in U$ by the Weierstrass model below
+(the three coordinate vertices are smooth by their linear terms).
 The Gysin sequence gives $H^1(X)=0$ since $[E_s]\ne0$, and
 \[
  0\to H^2(P)/\Q[E_s]\to H^2(X)\to H^1(E_s)(-1)\to0 .
 \]
 The divisor part has no sign summand, being a quotient of a trivial
 line and a permutation module on three exceptional divisors.
-The projective numerator of $\Omega=\dd x\wedge\dd y/F_s$
-is alternating. Its residue is a nonzero holomorphic differential,
-so $H^1(E_s)$ is entirely sign by complex conjugation of Hodge types.
+The pullback of the projective form has just a simple pole along
+$E_s$. Indeed the cancellation in the blow-up chart above occurs
+at all three vertices by symmetry. The projective numerator of $\Omega=\dd x\wedge\dd y/F_s$
+is alternating. The residue of $\Omega$ is a nonzero holomorphic differential,
+so the sign character occurs on $H^{1,0}(E_s)$. The action on
+rational cohomology commutes with conjugation of coefficients, hence
+the same character occurs on $H^{0,1}(E_s)$.
 Taking sign in the sequence of the pair gives the extension of
 Theorem~\ref{main} with $M_s=H^2(X,D)^{\rm sgn}$. Compare the
 pullback construction in \cite[(6.20), Lemma~6.21]{BV}.
 
 For $s\in(0,1)$ the lifted positive triangle $\Delta$ has boundary a generator
-of the hexagon. It defines the dual vector above $1$ after orienting
-that generator, with sign projection understood. Its pairing with
-$\Omega$ is $S$. The form pulls back to zero on each boundary curve,
+of the hexagon. Its relative homology class, projected by the rational
+sign idempotent, lifts the oriented generator of boundary homology. Its pairing with
+$\Omega$ is $S$. Normalize the rational boundary class to pair to one with
+$\partial\Delta$. Its de Rham representative can be taken to be a
+rational cocycle on the dual hexagon, so its comparison entry is one.
+The form pulls back to zero on each boundary curve,
 so $(\Omega,0)$ represents a relative $F^2$ class in the logarithmic
-complex. The boundary generator is flat. Thus $\nabla_s\Omega\in F^1$
-by transversality, with period $S'$ against the flat triangle.
+complex. Griffiths transversality gives $\nabla_s\Omega\in F^1$, with period $S'$ against the flat triangle.
 The other two rows in a period matrix come from tubes over elliptic
 cycles. Their entries on these classes are
 \[
@@ -161,34 +222,47 @@ isomorphism. In particular they have \emph{real} Betti coefficients
 when $\gamma$ does. Local topological triviality applies to the
 smooth family of transverse divisors on $P$ over $U$.
 
-\section{Differential equations and real periods}
+\section{Differential equations and real periods}\label{pfsec}
 
-Write $p=s(s-1)(s-9)$ and $Lh=(ph')'+(s-3)h$. In these conventions
+\paragraph{The Picard--Fuchs equation.}
+For $p=s(s-1)(s-9)$ set $Lh=(ph')'+(s-3)h$. We use the equations
+in the normalization of Bloch and Vanhove \cite[(4.13), (5.1)--(5.2)]{BV},
 \begin{equation}\label{PF}
  LT_\gamma=0,\qquad LS=-6 .
 \end{equation}
-These are \cite[(4.13), (5.1)]{BV}. We include normalization checks
-because the source term and the factor $i$ in the tubes matter.
+We recall the calculation to fix the sign and scale of the
+inhomogeneous term. Both enter the splitting test.
 
 Put $a=x+y$, $t=(a+1-s)/a$, $Y=t(1-t)(x-y)/2$ and
 $P_s(t)=t^3+(s^2-6s-3)t^2/4+st$. Direct substitution gives
 $\Omega=\dd t\wedge\dd Y/(Y^2-P_s(t))$ on each fiber.
-The residue is $\pm\dd t/(2Y)$, with the sign depending on convention.
-The elliptic differential satisfies
+The inverse is $x,y=(s-1\pm2Y/t)/(2(1-t))$ on the common
+open set. The discriminant of $Y^2=P_s(t)$ is $s^2(s-1)^3(s-9)$.
+In particular this birational model has genus one on $U$, which
+also gives smoothness of the plane cubic. The residue is
+$\pm\dd t/(2Y)$, with the sign depending on convention.
+For differentiation in the next identity hold $t$ fixed. The
+elliptic differential satisfies
 \[
  L_s(\dd t/Y)=\dd_t(B/Y^3),\qquad
  2B=(s^2-2s+9)t^2-(s^2-6s+21)t^3-4(s-3)t^4 .
 \]
-This can be checked by multiplying by $Y^5$ and differentiating
-at fixed $t$. Integration over closed cycles gives the first equation.
+Multiplication by $Y^5$ reduces the equality to a polynomial
+identity. One may represent cycles away from the branch points and
+lift fixed paths in the $t$-line locally in $s$. Integration gives
+the first equation.
 
-For the second, write $K=K_0(z)$, $D_z=z\,\dd/\dd z$,
+For the second, write $K=K_0(z)$ for the modified Bessel function,
+$D_z=z\,\dd/\dd z$ and
 $M_n=\int_0^\infty z^{2n+1}K^3\,\dd z$. Expanding at zero gives
 $c_n=[s^n]S=4M_n/(4^n n!^2)$ as in \cite[(5.4)]{BV}.
 Indeed use the two Laplace variables $u,v$ for the inverse powers of
 $1+x+y$ and $1+1/x+1/y$ in the logarithmic measure.
 Integrating in $x,y$ gives $(2K_0(2\sqrt{uv}))^2$, and changing
 to $z=2\sqrt{uv}$ leaves a third Bessel factor from the ratio.
+Explicitly, with $u=ze^w/2$, $v=ze^{-w}/2$, the Jacobian is $z/2$
+and $\int_{\R} e^{-z\cosh w}\dd w=2K_0(z)$.
+All integrands in this coefficient calculation are nonnegative.
 For $G=K^3$ the equation $D_z^2K=z^2K$ gives
 \[
  D_z^4 G=z^2(10D_z^2+20D_z+12)G-9z^4G.
@@ -261,8 +335,9 @@ $p(uf'-u'f)=-6\sqrt3/\pi$ by constancy and the limit at zero.
 
 For \eqref{torus}, $h(w)=\int_{\T^2}(T-w)^{-1}\dd\mu$ at $|w|>9$
 is a constant multiple of an absolute period of $\Omega$ on
-$|x|=|y|=1$, since $F_w/(xy)=T-w$ there. The sign projection
-and the Gysin sequence above give $L_wh=0$.
+$|x|=|y|=1$, since $F_w/(xy)=T-w$ there. Since $\Omega$ is alternating, its torus integral sees only the
+sign projection of the torus class. The residue isomorphism therefore
+gives $L_wh=0$.
 A direct change of variables gives
 $L_s[-9h(9/s)/s]=(-9/s)(L_wh)(9/s)$. The transformed solution
 is regular with value one at zero, proving the formula.
@@ -279,8 +354,10 @@ In a real Betti frame the period matrix, with forms in columns, is
 \begin{equation}\label{matrix}
  \begin{pmatrix}1&S&S'\\0&iu&iu'\\0&f&f'\end{pmatrix}.
 \end{equation}
-The use of a real frame here tests splitting only. In arithmetic
-arguments we return to rational cycles.
+The rows correspond to Betti homology and the columns to de Rham
+classes. The real rescalings of the two tube cycles are used only
+in testing splitting. For arithmetic statements we restore rational
+cycles and keep the first row unchanged.
 
 A real splitting would give a real retraction onto the first line
 killing $F^1$. At the point in question it would force
@@ -344,9 +421,9 @@ On $(0,1)$ this gives $[f,S](x)=6\int_x^1 f(t)\dd t>0$.
 Continue over a small upper semicircle about zero.
 For $t<0$, $u(t)>0$ by \eqref{torus}. The two tube periods
 $iu(t),f(t)$ remain real-linearly independent by the period lattice
-of $E_t$, whence $\Re f(t)\ne0$. Its sign is positive near $0^-$:
-by reduction of order $f$ has a nonzero real logarithmic coefficient
-at zero, since $[u,f]\ne0$, and $\Re\log t=\log|t|$ on both sides.
+of $E_t$, whence $\Re f(t)\ne0$. Its sign is positive near $0^-$ by the negative coefficient
+of $\log s$ computed in Lemma~\ref{real}, since $\Re\log t=\log|t|$
+on both sides.
 The sign therefore remains positive throughout $(-\infty,0)$.
 The small semicircle contributes $O(\epsilon|\log\epsilon|)$ to
 the integral of $f$. Thus
@@ -357,14 +434,13 @@ the integral of $f$. Thus
 contradicting the second condition. This covers $U$.
 \end{proof}
 
-In particular, at the requested point the first discrepancy on the
-upper continuation is exactly
+For example, at $s=2$ the first discrepancy on the upper continuation is
 \[
  \Im[u,S](2)=-6\pi\int_{T>9/2}\frac{9}{T}\,\dd\mu\le-3\pi/8 .
 \]
-Indeed $|\theta|,|\phi|\le\pi/4$ gives $T\ge(1+\sqrt2)^2>9/2$ on a set of mass $1/16$, and $9/T\ge1$. The splitting of
-the divisor contribution in \cite[\S6]{BV} concerns a different
-extension from the boundary extension measured here.
+Indeed $|\theta|,|\phi|\le\pi/4$ gives $T\ge(1+\sqrt2)^2>9/2$ on a set of mass $1/16$, and $9/T\ge1$. Bloch and Vanhove \cite[Lemma~6.16]{BV} split the divisor
+contribution in absolute cohomology. The extension tested here
+comes from the boundary in relative cohomology.
 
 \section{Translation groups and functional independence}
 
@@ -378,8 +454,9 @@ $\Hom(V_s,\Q(0))=V_s^\vee$. It cannot vanish, since a reductive group
 would split the sequence rationally and therefore over $\R$, contrary
 to Proposition~\ref{nosplit}. The rational Hodge structure $V_s$ is
 simple even in the CM case. A one-dimensional rational substructure
-of odd weight is impossible by Hodge symmetry. Hence the whole
-two-dimensional vector group occurs.
+of odd weight is impossible by Hodge symmetry. Conjugation by the pure quotient makes the radical a Hodge
+subobject of $V_s^\vee$. Hence the whole two-dimensional vector
+group occurs.
 
 Concretely let $B_s$ denote the $2\times2$ lower right block of
 \eqref{matrix}, now in a rational tube basis. A translation changes
@@ -388,16 +465,16 @@ the first period row by
  (S,S')\longmapsto(S,S')+\lambda B_s,\qquad
  \lambda\in\C^{1\times2}
 \end{equation}
-after complexification, up to a harmless sign from inverting
-comparison. Since $\det B_s\ne0$, the stabilizer inside translations
+after complexification. We let $\lambda$ parametrize the
+upper right block acting on the matrix of integrals. Inversion
+of a translation replaces $\lambda$ by $-\lambda$. Since $\det B_s\ne0$, the stabilizer inside translations
 is trivial for both entries and one-dimensional for $S$ alone.
 Fixing the full pure period matrix and Tate period leaves exactly
 these translations in the joint group of the sunrise and its pure data.
 
 \paragraph{The varying parameter.}
-The analytic continuation group of the affine equation $Lh=-6$
-acts on its solution space by affine transformations. Its linear
-part is the homogeneous monodromy in $\SL_2$ by the constant
+Analytic continuation around loops acts on the affine space of
+solutions of $Lh=-6$. Its linear part is the homogeneous monodromy in $\SL_2$ by the constant
 Wronskian. At zero and one the two nontrivial logarithmic
 unipotents have distinct fixed lines by Lemma~\ref{real}.
 Their powers are Zariski dense in the respective one-parameter
@@ -408,9 +485,10 @@ linear part either zero or all translations by irreducibility.
 A zero kernel would give a reductive group and a fixed point
 (split the linear representation obtained by adding a constant
 coordinate). There would be a single-valued solution $h$ of
-$Lh=-6$ on $U$. It is meromorphic on the sphere: the regular
+$Lh=-6$ on $U$. It is meromorphic on the sphere. Indeed the regular
 singular homogeneous equation has local solutions of at most
-power-log growth also at infinity, and variation of constants
+power-log growth also at infinity (the two coefficients after
+normalization are $O(s^{-1})$ and $O(s^{-2})$), and variation of constants
 using \eqref{key} gives the same growth for a particular solution
 on finite sectors. Single-valuedness then gives poles at worst.
 At a finite simple zero $a$ of $p$, a term $c(s-a)^{-m}$ with
@@ -428,29 +506,35 @@ the entire plane of value and derivative, a contradiction. This
 finishes Theorem~\ref{main}. Functional independence alone does
 not settle specializations.
 
+\newpage
 \section{From comparison at a point to numbers}\label{comparison}
 
-We give the deduction directly from (C), following the point
-argument of \cite[Thm.~5.2]{Goel} and the geometric presentations of
-\cite[Lemma~4.1]{Long}. Only the fixed-base lower direction is needed.
-The relative bound over a field already containing every ordinary
-period would contribute zero at an algebraic parameter.
+We need the following consequence of the finite-precision
+comparison theorem of OpenAI \cite[Thm.~7.6(ii)]{O}. We spell out
+the specialization to a point, following the argument of Goel
+\cite[Thm.~5.2]{Goel}. We also use the geometric presentation
+lemma of Long and Le Blanc \cite[Lemma~4.1]{Long}. A bound relative
+to the field of all ordinary periods would be vacuous here.
 
-\begin{lem}[Pointwise tangent implication of (C)]\label{tangent}
-For a finite direct sum of the geometric systems below over $\A$,
+\begin{lem}[Comparison at a point]\label{tangent}
+For a finite direct sum of compatibly presented path-geometric
+systems on $\operatorname{Spec}\A$, including a Tate line,
 write $c$ for comparison from Betti to de Rham and $G$ for the
 Mumford--Tate group. Every polynomial over $\A$ in the comparison
 entries and inverse entries vanishing at $c$ has differential zero
-along $c\Lie(G)_\C$.
+along $c\Lie(G)_\C$. In fact such a relation holds on $cG(\C)$,
+with the inverse entries evaluated by inversion.
 \end{lem}
 \begin{proof}
-Use \cite[Def.~6.7, Thm.~7.6(ii)]{O} with base $\operatorname{Spec}\A$,
-no free coordinates, a fixed marking and a Tate slot. In the ordinary
+Use \cite[Def.~6.7, Thm.~7.6(ii)]{O} with no free coordinates and
+a fixed marking. Write $c$ as a tuple of forward matrices, one for
+each summand, keeping the Tate slot separate. In the ordinary
 ultrapower (regime U) with infinite scale and $g=0$, the constant
 tuple of matrices and inverses is moderate, since all its entries
-are standard finite numbers. The graph is a singleton in this marking.
+are standard finite numbers. The comparison graph is a singleton in this marking.
 The \emph{last sentence} of (ii) gives a representative with gap on
-the graph. Hence that representative is $c$ itself. Moderateness
+the graph. Here gap means that a low polynomial taking a negligible
+value at the representative must vanish there. Hence that representative is $c$ itself. Moderateness
 alone would not give gap. The base locus is the point, so the
 generic group $M_X$ is the joint fiber group $G$, even at a CM point.
 
@@ -471,22 +555,37 @@ $(cX,-Xc^{-1})$. This is an ordinary complex equality. In particular
 the period matrix of integrals is the \emph{inverse} comparison
 in rational Betti and algebraic de Rham bases. The real normalizations
 of Lemma~\ref{real} have no role in the algebraic equations.
+
+For the last assertion, let $I$ be the ideal over $\A$ of relations
+at $c$ in the coordinate ring of the product of general linear
+groups. For $X$ in a rational basis of $\Lie G$ the vector field
+$\sigma\mapsto\sigma X$ is algebraic over $\A$. The preceding
+differential statement says its derivation preserves $I$.
+All iterated derivatives of each relation along these fields vanish
+at $c$. Taylor expansion on products of exponentials, then connectedness
+of the Mumford--Tate group, gives vanishing on $cG(\C)$.
+In inverse coordinates the orbit is $G(\C)c^{-1}$.
 \end{proof}
 
 \paragraph{Verification of the geometric input.}
 All fibers used for numerical statements are algebraic.
-The surface $X$ is affine since $E_s$ is anticanonical on the blow-up
+The surface $X$ of Section~\ref{geometry} is affine since $E_s$ is anticanonical on the blow-up
 of three noncollinear points, a degree-six del Pezzo surface.
 Its six boundary components are simple normal crossings.
-For clarity, the suspension of \cite[Lemma~4.1]{Long} realizes
+Definition~6.7 of \cite{O} requires subquotients of finite sums
+of twisted top cohomologies of smooth affine varieties with compatible
+Betti, de Rham and dyadic realizations. Here we can take constant
+coefficients. In particular the suspension of \cite[Lemma~4.1]{Long} realizes
 $H^2(X,D)(-6)$ as a summand of $H^8(Z)$ of a smooth affine
 eightfold. Over $X$ introduce six equations
 $u_i v_i=s_i$ with $s_i$ the section defining $D_i$,
-$u_i$ scalar and $v_i$ in $\mathcal O_X(D_i)$. Transversality gives
-smoothness. The product of $1-\tau_i^*$, where $\tau_i$ replaces
+$u_i$ scalar and $v_i$ in $\mathcal O_X(D_i)$. The result is affine as a closed subvariety of a vector
+bundle over $X$. Each equation with $(u_i,v_i)\ne(0,0)$ has a
+nonzero derivative in its own fiber variables. The remaining
+equations have independent base differentials by transversality. The product of $1-\tau_i^*$, where $\tau_i$ replaces
 $(u_i,v_i)$ by $(1,s_i)$, selects the summand. On the open with all $u_i\ne0$ the pair is
 $(X,D)\times\mathbf G_m^6$, and the projector selects the six
-degree-one torus factors. With $Z_D$ over $D$ and
+degree-one torus factors. With $Z_D$ the inverse image of $D$ and
 $Z^\circ$ the open just described, first compare $(Z,Z_D)$ to $Z$.
 On any intersection of preimages over $D_i$, a corresponding
 factor $u_iv_i=0$ contracts to $(0,0)$ and then moves to $(1,0)$,
@@ -506,10 +605,16 @@ K\"unneth. The topological argument checks the Betti maps, so
 compatibility transfers the result to the other two realizations.
 Thus $H^2(X,D)(-6)\simeq\epsilon H^8(Z)$, with $\epsilon$ the
 product projector. Take sign on the relative object and undo the twist.
-The same lemma supplies a finite presentation for each auxiliary Nori motive. These are
-ordinary-coefficient generators with constant anchor, with smooth
-normal-crossing compactifications by resolution, finite data over
-number fields and integral Betti lattices modulo torsion.
+
+For the auxiliary motives, \cite[Lemma~4.1]{Long} supplies finite
+presentations by twisted top cohomologies in the category of rational
+Nori motives. The three realizations preserve these subquotients.
+In particular this use of the lemma does not require an arbitrary
+Hodge subobject to be motivic. Resolution supplies smooth projective
+compactifications with simple normal crossings boundary for the
+affine generators. All finite algebraic data descend to a number field.
+Choose integral Betti lattices modulo torsion and induced full lattices
+on rational subquotients.
 The geometric lattice modulo four is constant on a point.
 A finite extension of the number field stabilizes the chosen dyadic
 lattices since each stabilizer is open. The unit on a point is an
@@ -519,8 +624,9 @@ elliptic field alone the explicit eightfold and Tate twists suffice,
 since $H^1(E_s)$ is obtained from the quotient by untwisting.
 
 \begin{proof}[Proof of Theorem~\ref{numerical}]
-Adjoin any finite list of auxiliary objects in the definition of
-$\Bfield$, the pure elliptic objects and a Tate line. Write $G$
+Take the direct sum of all $M_{s_i}$, any finite list of auxiliary
+objects in the definition of $\Bfield$, the pure elliptic objects
+and a Tate line. Write $G$
 for the joint Mumford--Tate group including weights, and $N$ for its unipotent radical.
 The projections to the individual Mumford--Tate groups are
 surjective by Tannakian duality. The radical maps onto each
@@ -532,8 +638,9 @@ of the endomorphism structures of the individual summands. This is
 a Hodge substructure by the adjoint action, and projection maps
 are strict. The target for each sunrise radical is $V_{s_i}^\vee$,
 pure of weight $-3$. They are pairwise nonisomorphic simple Hodge
-structures, since a rational Hodge isomorphism on $H^1$ of elliptic
-curves gives an isogeny up to denominators. Thus
+structures. Indeed, after clearing denominators on homology,
+a rational Hodge isomorphism gives a complex linear map of the
+universal covers respecting the lattices, hence an isogeny. Thus
 $\gr^W_{-3}\Lie N$ maps onto their direct sum by semisimplicity.
 There are no contributions on the auxiliary objects at weight $-3$.
 For weight range at most two the endomorphism weights are between
@@ -549,68 +656,74 @@ component on every auxiliary summand, and act on the sunrise
 blocks by arbitrary independent translations. Exponentiating gives
 the corresponding vector subgroup over $\C$.
 
-Suppose a nonzero polynomial relation holds among the $2m$ values
-over the field generated by the finite list of auxiliary matrices.
-Take one of least total degree and clear coefficient denominators
-that are nonzero at the comparison point. The resulting relation
-uses only algebraic coefficients and comparison entries, since the
-forms and their Gauss--Manin derivatives are algebraic at the given
-parameters and the cycles are rational. Apply Lemma~\ref{tangent}
-to its expression in the inverse comparison matrix. The auxiliary
-coefficients do not move. By \eqref{translation} all the ordinary
-partial derivatives in the $2m$ selected entries must vanish at
-the tuple. In characteristic zero at least one is a nonzero
-polynomial of smaller degree, impossible. Taking the union of the
-finite coefficient fields and then algebraic closure preserves
-algebraic independence.
+Write $K_0$ for the field over $\A$ generated by the finitely
+many auxiliary comparison matrices. The selected entries $S(s_i),S'(s_i)$
+are entries of inverse comparison in the bases of Section~\ref{geometry}.
+Indeed the algebraic Gauss--Manin connection on the family makes
+$\nabla_s\Omega$ an algebraic de Rham class at $s_i$, and the
+continued chains give rational Betti functionals. The rational sign
+projector does not change their pairings with sign classes.
+
+A polynomial relation over $K_0$ gives, by clearing denominators
+nonzero at the comparison point, a polynomial relation over $\A$
+on the joint frame. By Lemma~\ref{tangent} it persists on the whole
+orbit. On the translation subgroup the cleared denominators and
+coefficients are constant, whereas \eqref{translation} and the
+invertibility of each tube block allow arbitrary values in $\C^{2m}$.
+Consequently every coefficient of the proposed relation vanishes.
+Taking the directed union over finite auxiliary lists preserves
+independence. Passing to its algebraic closure does too, by invariance
+of transcendence degree under algebraic base extension.
 \end{proof}
 
-\subsection*{A projection criterion for other graph integrals}
-
-Here is the extent of the same argument for more general graphs.
-Suppose a finite list of convergent integrals and auxiliary periods
-at algebraic kinematics has been realized as algebraic rational
-functions $A(c)$ of a joint comparison matrix, regular at $c$.
-This includes integrations against relative cycles with algebraic
-de Rham frames. Linear combinations in an observable can be included
-as single coordinates. Write $G$ for the joint Mumford--Tate group
-and $Z$ for the $\A$-Zariski closure of $c$ in the frame variety.
-
-\begin{prop}\label{projection}
-Assumption (C) gives
+\paragraph{A useful distinction.}
+For a list $A$ of rational functions defined over $\A$ and regular
+at the joint comparison $c$, Lemma~\ref{tangent} gives
 \[
- \dim\overline{A(cG_\C)}
- \ \le\ \trd_{\A}\A(A(c)).
+ \dim\overline{A(cG(\C))}\ \le\
+       \trd_{\A}\A(A(c)).
 \]
-If the comparison torsor $cG_\C$ is also defined over $\A$, equality
-holds and the polynomial relations over $\A$ are precisely the
-identities on that orbit after projection. In the equality case the
-relative count for extra coordinates $B$ over $\A(A(c))$ is
+Here the orbit is restricted to the domain of $A$. Indeed its image
+lies in the complexification of the $\A$-Zariski closure of $A(c)$
+by clearing denominators. Equality follows if the orbit itself
+descends to $\A$, since then $c$ lies in that descended variety.
+For the sunrise entries the full translation image already gives
+the required lower bound. The dimension of the group before projection
+by itself would not suffice.
+
+\section{Relations among derivatives}\label{jetproof}
+
+\begin{proof}[Proof of Theorem~\ref{jets}]
+Differentiate $LS=-6$ in \eqref{PF} $r$ times \emph{before}
+specializing. The product rule for $(pS')^{(r+1)}$ gives the
+coefficients of $S^{(r+2)}$ and $S^{(r+1)}$ in \eqref{jet}.
+For the two remaining derivatives use
 \[
- \dim\overline{(A,B)(cG_\C)}-\dim\overline{A(cG_\C)} .
+ \binom{r+1}{2}p''=r(r+1)(3s-10),\qquad
+ \binom{r+1}{3}p'''+r=r^3.
 \]
-\end{prop}
-\begin{proof}
-For $X$ in a rational basis of $\Lie G$, the vector field
-$\sigma\mapsto\sigma X$ is defined over $\A$.
-If $P\in I(Z)$, its derivative along this field vanishes at $c$
-by Lemma~\ref{tangent}, so belongs to $I(Z)$ as well. Iteration
-and the Taylor expansions along products of exponentials show
-$cG_\C\subset Z_\C$ since $G$ is connected. Equivalently one can
-use the subgroup preserving the ideal. Taking the rational image
-on the regular open gives the inequality because $c$ is generic
-over $\A$ in $Z$. Descent of the closed orbit gives the reverse
-inclusion by minimality of $Z$. The last assertion follows by
-subtracting transcendence degrees.
+The constant source contributes only for $r=0$. This proves the
+vanishing of each $R_r(a;X)$.
+
+For $N\ge2$ quotient $\Bfield[X_0,\ldots,X_N]$ by
+$R_0,\ldots,R_{N-2}$. Each equation has leading coefficient
+$p(a)\ne0$ in its newest variable. Successive substitution defines
+an inverse to the natural map from $\Bfield[X_0,X_1]$ to this
+quotient. By Theorem~\ref{numerical} evaluation on the latter two
+variables is injective. Thus the displayed generators give the
+entire kernel, including all nonlinear consequences. The same
+triangular elimination at the $m$ points leaves a polynomial ring
+on $2m$ generators, again with injective evaluation. Every polynomial
+uses only finitely many variables, proving the infinite assertion.
 \end{proof}
 
-For the additional descent premise one can invoke the fixed-point
-case of \cite[Thm.~7.6(i)]{O} with its presentation hypotheses, or
-the orbit statement of \cite[Thm.~1.5(2)]{Goel} for algebraic pairs.
-This additional input is unnecessary for Theorem~\ref{numerical}.
-The criterion leaves the computation of $G$, the actual framing
-and any cancellations to each graph. A dimension of the full group
-alone need not be the dimension of its projected image.
+This also gives the relation ideal over $\A$ by the identical
+argument, since the generators have coefficients in $\A$. As functions
+of $s$, the same relations with $a$ replaced by $s$ generate the ideal
+over the field in Theorem~\ref{main}. At the excluded parameters
+$p(a)=0$ this elimination fails, even when a particular branch is
+regular there.
+
 \section{Counts and an infinite family}\label{examples}
 
 The Weierstrass equation above has
@@ -619,25 +732,26 @@ The Weierstrass equation above has
 \end{equation}
 For non-CM elliptic curves the Mumford--Tate group on $H^1$ is
 $\GL_2$ and its determinant gives the Tate character up to inversion.
-For example the derived Hodge group is $\SL_2$ since the connected
-reductive group in dimension two cannot be a torus with endomorphism
-algebra $\Q$. For CM the group is the two-dimensional CM torus.
+Indeed the endomorphism algebra is $\Q$ in the non-CM case,
+ruling out a torus acting irreducibly in dimension two. The derived
+group is then $\SL_2$, and the weight homotheties give $\GL_2$.
+For CM the action commutes with the imaginary quadratic field,
+and the Hodge cocharacter and its conjugate generate both factors
+of the resulting torus over $\C$.
 
-Under (C), the full elliptic period matrix therefore has
-transcendence degree four in the non-CM case. Indeed the four
-entries move freely to first order by Lemma~\ref{tangent}, and
-one uses the minimal-degree argument again. The determinant is a
+For the non-CM case, the full elliptic period matrix therefore has
+transcendence degree four by Lemma~\ref{tangent}. Indeed its orbit
+is the variety of invertible two-by-two matrices. The determinant is a
 nonzero algebraic multiple of $2\pi i$ by the cup product.
 The first-kind period vector together with that determinant has
-three independent coordinates: a nonzero row and determinant can
-be varied freely, since a second row completing the matrix exists
-for every nonzero determinant. In the CM case choose eigenbases
+three independent coordinates. Any nonzero first column can be
+completed to a matrix with any prescribed nonzero determinant. In the CM case choose eigenbases
 over $\A$ for an algebraic CM endomorphism on both sides. The
 comparison is diagonal in compatible order. Its two diagonal
 entries move independently under the torus, while a first-kind
 period and the determinant already recover both up to algebraic
 factors. In each case the two sunrise entries add exactly two.
-Thus the numerical counts over $\A$, assuming (C), are
+This yields the following transcendence degrees over $\A$.
 \[
 \begin{array}{lcc}
 \toprule
@@ -650,13 +764,16 @@ Thus the numerical counts over $\A$, assuming (C), are
 \end{array}
 \]
 At $s=2$, $j=-15625/28$ is nonintegral, excluding CM by integrality
-of singular moduli. At $s=3$, $j=0$. At $s=4$, $j=357911/2160$
+of singular moduli. Thus $2\pi i,\omega_1,\omega_2,S(2),S'(2)$
+are algebraically independent over $\A$, where $\omega_1,\omega_2$
+are the periods of a nonzero algebraic holomorphic differential on a
+rational homology basis. At $s=3$, $j=0$. At $s=4$, $j=357911/2160$
 is integral at seven, unlike $j(E_2)$, so $E_2,E_4$ are not isogenous.
 Here we use that integrality of $j$ at a given finite place is
 isogeny invariant, for example by monicity of the modular polynomial
 in both variables and factorization of isogenies into cyclic ones.
 
-\begin{cor}[Assuming (C)]
+\begin{cor}
 The entire collection
 \[
  \big\{S(s),S'(s):\,s\in\{2,3,4\}\cup
@@ -673,10 +790,10 @@ The curves are pairwise non-isogenous. Apply the theorem to every
 finite subcollection.
 \end{proof}
 
-\section{Rational checks at two}
+\subsection*{A numerical example with rational bounds}
 
-For a check independent of the comparison theorem, the following
-are lower endpoints of intervals of width $10^{-45}$:
+The following lower endpoints give enclosures of width $10^{-45}$
+independent of the comparison theorem.
 \[
 \begin{aligned}
  S(2)&\colon\quad 2.612149086665525718110138001958250970398258547,\\
@@ -693,7 +810,7 @@ $\sum_{j=1}^M(1-(1-x)^j)/(j2^j)$. Both are polynomial lower sums.
 The total error is at most $6(2/3)^{M+1}+4\cdot2^{-M}$.
 Use $\int_0^1-x^j\log x\,\dd x=1/(j+1)^2$ and $M=470$.
 Propagate the two rational endpoints through the recurrence
-in Section~3 to $N=80$. Each coefficient increases with $c_0$
+in Section~\ref{pfsec} to $N=80$. Each coefficient increases with $c_0$
 because its slope is $[s^n]u>0$ by \eqref{torus}.
 Finally $0<c_n\le c_0/9^n$ follows from the positive integral.
 With $r=2/9$ the two tails are bounded respectively by
@@ -701,37 +818,56 @@ With $r=2/9$ the two tails are bounded respectively by
  \frac{6r^{N+1}}{1-r},\qquad
  \frac{6r^N}{9}\left(\frac{N+1}{1-r}+\frac{r}{(1-r)^2}\right).
 \]
-The script uses exact rational arithmetic throughout, including
-the cancellations in the inhomogeneous recurrence.
-\paragraph{Scope and checks.}
-The extension and functional arguments do not use (C). The arithmetic
-conclusions do. We have not evaluated the separate dependence problem
-for multiple isogenous fibers, unequal masses, higher loops or
-gravitational amplitudes. The separate audit includes interval checks of continuation along
-specified paths and of the loop matrices. The accompanying SageMath script
-\texttt{check.py} checks the rational differential identities,
-the source term, the first eighty coefficients of the Wronskian
-identity and sample denominator tests. These computations check
-algebra and normalizations, without verifying the Hodge arguments
-or the external comparison theorem.
+These estimates allow all cancellations in the inhomogeneous
+recurrence to be handled by rational arithmetic.
+
+\paragraph{Scope.}
+For isogenous curves the simple Hodge structures in the joint
+argument can repeat. Surjectivity to each factor then allows a
+diagonal subgroup, so the argument does not by itself determine
+joint relations in that case. Unequal masses and other dimensions
+also require separate arguments.
+
+\paragraph{Use of computational tools.}
+OpenAI Codex was used extensively in developing the arguments,
+drafting the manuscript, testing the deductions and writing the
+checks. SageMath was used for exact identities, rational bounds and
+independent numerical checks of analytic continuation. The proofs
+above do not depend on numerical evidence.
 
 \begingroup\raggedright\small
 \begin{thebibliography}{99}
-\bibitem{BV} S. Bloch and P. Vanhove,
+\bibitem{And} Y.~Andr\'e,
+\href{https://www.numdam.org/item/CM_1992__82_1_1_0/}{\emph{Mumford--Tate groups of mixed Hodge structures and the theorem of the fixed part}},
+Compositio Math. \textbf{82} (1992), 1--24.
+\bibitem{BKV} S.~Bloch, M.~Kerr and P.~Vanhove,
+\href{https://arxiv.org/abs/1601.08181}{\emph{Local mirror symmetry and the sunset Feynman integral}},
+arXiv:1601.08181.
+\bibitem{BV} S.~Bloch and P.~Vanhove,
 \href{https://arxiv.org/abs/1309.5865}{\emph{The elliptic dilogarithm for the sunset graph}},
-J. Number Theory 148 (2015), 328--364, especially \S\S4--6.
+J. Number Theory \textbf{148} (2015), 328--364. We use the
+\href{https://arxiv.org/pdf/1309.5865\#page=13}{preprint numbering}.
+\bibitem{Goel} D.~Goel,
+\href{https://hexagonmath.org/2612.01785v1}{\emph{Kontsevich and Zagier's (2001) Problem 1 Solved: All Algebraic Relations Among Periods Are Decidable}},
+Hexagon 2612.01785v1 (2026), Theorem~5.2.
+\bibitem{LR} S.~Laporta and E.~Remiddi,
+\href{https://arxiv.org/abs/hep-ph/0406160}{\emph{Analytic treatment of the two loop equal mass sunrise graph}},
+Nucl. Phys. B \textbf{704} (2005), 349--386.
+\bibitem{Long} C.~D.~Long and A.-A.~Le Blanc,
+\href{https://hexagonmath.org/2612.01663v1}{\emph{A relative Grothendieck--Andr\'e period theorem for arbitrary mixed Nori motives}},
+Hexagon 2612.01663v1 (2026), Lemma~4.1.
+\bibitem{MSW} S.~M\"uller-Stach, S.~Weinzierl and R.~Zayadeh,
+\href{https://arxiv.org/abs/1112.4360}{\emph{A second-order differential equation for the two-loop sunrise graph with arbitrary masses}},
+arXiv:1112.4360.
 \bibitem{O} OpenAI,
-\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex\#L2792-L2862}{\emph{Effective Zilber--Pink for mixed Shimura varieties}},
-11 December 2026, Definition 6.7 and Theorem 7.6(ii).
-\bibitem{Long} C. D. Long and A.-A. Le Blanc,
-\href{https://hexagonmath.org/pdf/2612.01663v1}{\emph{A relative Grothendieck--Andr\'e period theorem for arbitrary mixed Nori motives}},
-Hexagon 2612.01663v1, especially \S\S2,4.
-\bibitem{Goel} D. Goel,
-\href{https://hexagonmath.org/pdf/2612.01785v1}{\emph{Kontsevich and Zagier's (2001) Problem 1 Solved: All Algebraic Relations Among Periods Are Decidable}},
-Hexagon 2612.01785v1, Theorems 1.5 and 5.2.
-\bibitem{And} Y. Andr\'e,
-\href{https://www.numdam.org/article/CM_1992__82_1_1_0.pdf}{\emph{Mumford--Tate groups of mixed Hodge structures and the theorem of the fixed part}},
-Compositio Math. 82 (1992), 1--24.
+\href{\ZP/paper.pdf}{\emph{Effective Zilber--Pink for mixed Shimura varieties}},
+OpenAI Math Release, 11 December 2026,
+\href{\ZP/build/main.tex\#L1667-L1778}{Definitions~6.4--6.7},
+\href{\ZP/build/main.tex\#L2674-L2754}{\S7.5} and
+\href{\ZP/build/main.tex\#L2792-L2862}{Theorem~7.6(ii)}.
+\bibitem{Tap} M.~Tapu\v skovi\'c,
+\href{https://arxiv.org/abs/2303.17534}{\emph{The cosmic Galois group, the sunrise Feynman integral, and the relative completion of $\Gamma_1(6)$}},
+arXiv:2303.17534.
 \end{thebibliography}
 \endgroup
 \end{document}
