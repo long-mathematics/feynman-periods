@@ -1,0 +1,5 @@
+batches 1024 draws per batch 1000000 first seed 20261214
+parallel 324547.309651 SE 76.2697
+swapped 324546.958524 SE 76.2805
+difference 0.351127201458 SE 0.250404
+plain parallel 324555.710632 SE 80.1195

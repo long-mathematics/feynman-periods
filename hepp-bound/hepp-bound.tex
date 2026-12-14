@@ -8,7 +8,7 @@
 \definecolor{ink}{HTML}{182E47}
 \definecolor{sea}{HTML}{006862}
 \definecolor{rust}{HTML}{934124}
-\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=sea,pdftitle={An irreducible counterexample to the Hepp-bound conjecture}}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,citecolor=sea,pdfauthor={Christopher D. Long},pdftitle={An irreducible counterexample to the Hepp-bound conjecture}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\itshape\color{ink}An irreducible counterexample to the Hepp-bound conjecture}
 \fancyhead[R]{\small\thepage}
@@ -33,17 +33,18 @@
 \newcommand{\op}{\operatorname}
 \newcommand{\dd}{\,d}
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
-\newcommand{\paperbyline}{} % Insert the approved author names here.
+\newcommand{\paperbyline}{Christopher D. Long}
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
 {\LARGE\bfseries\color{ink}An irreducible counterexample to the\\[3pt] Hepp-bound conjecture\par}
-\ifx\paperbyline\empty\else\medskip{\large\paperbyline\par}\fi
-\medskip{\small 14 December 2026}
+\medskip{\large Contributed by \paperbyline\par}
+\smallskip{\small 14 December 2026\par}
+\smallskip{\small\itshape Primarily AI-generated. No part has been checked and understood by a human.\par}
 \end{center}
 
 \begin{abstract}
-We construct two primitive four-dimensional $\phi^4$ graphs with the same Hepp bound and strictly different periods. Their completions are four-vertex-connected and have loop order eighteen. A three-terminal rotation after decompletion pairs the edge orders with identical sequences of graphic ranks. In position space the period difference is a squared norm. We prove that the norm is nonzero by computing a single Laurent coefficient of two angular Mellin transforms, using eight weighted orders in each case. The argument classifies all twenty-four labeled gluings of the block by the parity of the gluing permutation. It gives arbitrarily many distinct periods at a common Hepp bound by the product identity. A separate appendix gives a 107-loop construction whose period separation is conditional on an arithmetic comparison hypothesis.
+We construct two primitive four-dimensional $\phi^4$ graphs with the same Hepp bound and strictly different periods. Their completions are four-vertex-connected and have loop order eighteen. A three-terminal rotation after decompletion pairs the edge orders with identical sequences of graphic ranks. In position space the period difference is a squared norm. We prove that the norm is nonzero by computing a single Laurent coefficient of two angular Mellin transforms, using eight weighted orders in each case. The argument classifies all twenty-four labeled gluings of the block by the parity of the gluing permutation. The ordinary Martin polynomial divides the same family according to whether the permutation fixes one specified terminal. Together these two tests distinguish exactly four isomorphism classes. The example gives arbitrarily many distinct periods at a common Hepp bound by the product identity. A separate appendix gives a 107-loop construction whose period separation is conditional on an arithmetic comparison hypothesis.
 \end{abstract}
 
 \section{Introduction}
@@ -58,9 +59,11 @@ There are simple four-regular completed primitive graphs $\Ga,\Gb$ of vertex con
 The two specified vertex deletions have identical multisets of rank sequences. The completions have the same ordinary Martin polynomial.
 \end{maintheorem}
 
-We use $P$ and $\HH$ on a completion for the values on a vertex deletion. The common rational number is evaluated separately in Appendix~\ref{sec:num}. Neither its evaluation nor the conjectural relationship between periods and arithmetic invariants is needed for the separation. We leave open whether equality of periods implies equality of Hepp bounds.
+On a completion, $P$ and $\HH$ denote the values for a vertex deletion. Panzer's reversal of strict inequalities \cite[Rem.~5.1]{panarx} leaves the equality question open. Our proof of separation is independent of the rational evaluation in Appendix~\ref{sec:num} and of any conjecture on arithmetic invariants. We leave the implication from equal periods to equal bounds open.
 
-The graph operation behind the example is Tutte's rotor construction of order three \cite{tutte,clp}. A rotation can match every intermediate connectivity partition on three terminals in a growing edge set. The analogous four-point integral retains information about the orientation of the gluing. To detect it, we integrate against the first spherical harmonic near a collision of external points. Only a finite set of radial orders contributes to the highest possible pole at the chosen Mellin parameter.
+Borinsky and Schnetz \cite[\S1.6]{cubic} found a five-loop counterexample in six-dimensional cubic theory. For $\phi^4$ periods Schnetz recently proved a five-twist identity \cite{five}. We use the ordinary four-vertex twist in Section~\ref{sec:class}.
+
+Our construction uses Tutte's rotor of order three \cite{tutte,clp}. The period is a matroid invariant by \eqref{eq:param}. We preserve the distribution of rank sequences by an order-dependent rotation, without identifying the matroids. The four-point integral retains the orientation of the gluing. We detect it via the first spherical harmonic near a collision of external points. Only finitely many radial orders contribute to the leading Mellin coefficient.
 
 \section{Graphs and normalizations}\label{sec:graphs}
 For a connected graph $G$ with $N$ edges let $r(F)$ denote the rank of the graphic matroid on an edge set $F$, equivalently the number of vertices minus the number of connected components including isolates. Write $\ell=N-r(E)$ for the loop number. We use $N=2\ell$ and require
@@ -143,7 +146,8 @@ $d(S\cup T),\ |T|=2$ &4&6&6&6&6&6&6&6&4\\
 \end{center}
 For a direct finite verification run $S$ through the 256 subsets, count the union of its neighbor sets minus $S$, then for each $T$ of size at most two record the minimum of $4k+2|T|-2e(S\cup T)$. The two block cuts add. By complementing we can take at most two terminals on the chosen side. With zero terminals only a singleton can produce a cut of four. With one, both block cuts must have size two to produce four, again isolating a singleton. With two the sum is at least eight.
 
-After removal of at most three vertices, one block loses at most one internal vertex. The cycle $4,9,7,6,8,A,5,B,4$ connects all its surviving internal vertices by a path or cycle. Each surviving terminal has a neighbor there. Any component of the surviving interior of the other block with no remaining terminal neighbor would contradict $b(S)\ge4$. Removing the four terminals disconnects the two interiors.
+Let $R$ be a set of at most three vertices. The two interiors are disjoint, so we can name the blocks left and right so that the left interior loses at most one vertex. Its cycle $4,9,7,6,8,A,5,B,4$ remains connected after this deletion. Every surviving terminal has two distinct neighbors in the original left interior, hence at least one still present. Thus all surviving terminals and the surviving left interior belong to one component. Let $S$ be any component of the right interior after deletion. By the first row of the table, $S$ originally had at least four exterior neighbors in the right block. At least one survives. Such a neighbor must be a terminal, since any surviving interior neighbor would belong to $S$. This proves connectivity after deletion of $R$. Removing the four terminals separates the two interiors.
+
 \end{proof}
 
 \subsection{A bijection on edge orders}
@@ -223,16 +227,43 @@ Indeed $\rho$ is the product of the middle ratios, each internal radius below th
 \subsection{Why angular collisions do not create extra poles}
 Fix $0<\delta<1/2$ and split each middle ratio at $\delta$. When all are at least $\delta$, one has $\rho\ge\delta^9$ and the contribution is entire by absolute convergence at a fixed real $s_0>2$. Otherwise the cutoff $\rho<1/2$ is automatic. Let $J$ be the nonempty set of small middle gaps in the given piece.
 
-Expand just the finite positive-radius kernels crossing a gap of $J$. For each of them $t\le\delta$, so \eqref{eq:kernel} converges absolutely and uniformly. Every unexpanded kernel is independent of the ratios in $J$. To justify integration at simultaneous angular collisions, omit the bounded projector and restrict those small ratios to $[\delta/2,\delta]$. Each kernel being expanded is bounded below by $1/4$. Each pure power of a restricted ratio at $s_0$ is bounded below by a positive constant. Positivity and the convergence of \eqref{eq:M} with multiplier one now show that the remaining weight is integrable over the other ratios and all directions. This argument uses no estimate of an individual unexpanded kernel near coincidence. On the remaining variables, changing $s$ in a compact set changes the absolute bound by at most a constant factor.
+Expand just the finite positive-radius kernels crossing a gap of $J$. Write $E_J$ for this set of edges. Each has $t\le\delta$, so the product of the expansions in \eqref{eq:kernel} has the uniform absolute majorant
+\[
+ \prod_{e\in E_J}\sum_{n\ge0}(n+1)\delta^n=(1-\delta)^{-2|E_J|}.
+\]
+Every unexpanded kernel is independent of the ratios in $J$.
+
+\paragraph{An integrable bound for the remaining variables.}
+Write $y$ for the directions and all ratios outside $J$. Discard the projector for the moment. At $s=s_0$ the positive density, relative to logarithmic radial measures and probability angular measures, has the form
+\[
+ B(y)\prod_{q\in J}q^{s_0+2w(S_q)}\prod_{e\in E_J}K(t_e;u_e,v_e),
+\]
+where $S_q$ is the internal prefix at $q$. The cutoff is automatic on this piece, so the domain of $y$ is independent of the values of the small ratios. To justify integration at simultaneous angular collisions, omit the bounded projector and restrict those small ratios to $[\delta/2,\delta]$. Each kernel being expanded is bounded below by $1/4$. Each pure power of a restricted ratio at $s_0$ is bounded below by a positive constant. The restricted box has positive logarithmic volume $(\log 2)^{|J|}$. Integrating first over it bounds a positive constant times $\int B(y)\,dy$ by the absolute integral in \eqref{eq:M} with multiplier one. Thus $B$ is integrable. This argument uses no estimate of an individual unexpanded kernel near coincidence. Restoring the projector costs a factor of at most two. The other middle ratios belong to $[\delta,1]$, so varying $s$ in a compact set only changes the bound on the remaining variables by a fixed factor. The ratios below $\rho$ or above 1 carry no Mellin power.
+
+\paragraph{Termwise continuation.}
+For $\Re s>2$ the majorant and this estimate justify termwise integration.
 
 For a term of this expansion let $n_q$ be the sum of the degrees on the edges crossing $q\in J$. Integration of the small ratios gives the product of factors
 \begin{equation}\label{eq:factor}
  \frac{\delta^{s+2w(S)+n_q}}{s+2w(S)+n_q}.
 \end{equation}
-On any compact set clear the possible poles by multiplying by $(s+j)^9$ for the finitely many relevant nonnegative integers $j$. The resulting series converges normally. Indeed $\sum_{q\in J} n_q$ counts each expanded edge degree at least once, so the exponential decay in \eqref{eq:factor} dominates the product of the polynomial bounds in \eqref{eq:kernel}. The unintegrated ratios in the expanded kernels contribute powers bounded by one. The remaining integrals are holomorphic by the preceding domination. This proves meromorphic continuation and permits computing a Laurent coefficient term by term.
+Here the integral is first evaluated in the half-plane of convergence. On a compact set $K\subset\C$ choose $R>\sup_{s\in K}|s|+1$ and multiply by
+\[
+ Q_K(s)=\prod_{j=0}^{\lceil R\rceil}(s+j)^9 .
+\]
+There are at most nine factors \eqref{eq:factor}. Each denominator with shift at most $R$ cancels against a factor of $Q_K$, and every denominator with larger shift has modulus greater than one. In a term with degrees $(n_e)_{e\in E_J}$ we have
+\[
+ \sum_{q\in J} n_q=\sum_{e\in E_J}n_e\,\#\{q\in J:e\text{ crosses }q\}
+ \ \ge\ \sum_{e\in E_J}n_e .
+\]
+All unintegrated ratio powers from the expansion have absolute value at most one. Consequently the cleared term, before the $y$-integration, is bounded uniformly on $K$ by
+\[
+ C_K B(y)\prod_{e\in E_J}(n_e+1)\delta^{n_e}.
+\]
+The right side is integrable in $y$ and summable over the degrees. Holomorphic dependence under the remaining integral and normal convergence now give the meromorphic continuation. In particular, a Laurent coefficient can be extracted termwise by integration around a small circle containing no other possible pole. A ratio outside $J$ cannot supply a pole, even when its formal exponent would vanish at the point in question.
 
 \subsection{Excluding other seventh-order contributions}
-Call a gap resonant if its denominator in \eqref{eq:factor} vanishes at $s=-3$. The labels $0,8$ require total degree three. Labels $1,\ldots,7$ require $w=1$ and total degree one. An order sector may have fewer than nine middle gaps. In particular each label occurs at most once.
+We call only gaps $q\in J$ candidates for resonance. Such a gap is resonant if its denominator in \eqref{eq:factor} vanishes at $s=-3$. The labels $0,8$ require total degree three. Labels $1,\ldots,7$ require $w=1$ and total degree one. An order sector may have fewer than nine middle gaps. In particular each label occurs at most once.
 
 \begin{lemma}\label{lem:res}
 A term with nonzero angular integral cannot have either of the pairs of resonant labels $(0,1)$ or $(0,2)$, nor either of $(7,8)$ or $(6,8)$. Consequently the pole order is at most seven. A contribution to order seven must have precisely the resonant labels $1,\ldots,7$.
@@ -240,12 +271,16 @@ A term with nonzero angular integral cannot have either of the pairs of resonant
 \begin{proof}
 Suppose 0 and $k\in\{1,2\}$ resonate. Consider the first $k$ internal vertices, which lie between those gaps. At most one edge from the moving terminal reaches this group. For $k=2$ this uses the fact that its two neighbors are nonadjacent and neither touches the origin. Taking both would give $w=2$. Edges from the origin have no angular degree.
 
-Lines bypassing the group contribute equally to both degree totals. At most one unit can bypass. The degree entering the group must therefore be at least two on a single line. At most one unit exits. For a single vertex this vanishes by orthogonality. For two vertices the possible kernel between them depends only on their relative angle. Integrating out the vertex away from the incoming line sends a constant to a constant and a linear function to a linear function of the other direction by rotational invariance. This holds for a Taylor coefficient as well as the full kernel at almost every fixed ratio. The same orthogonality applies. The external projector does not involve the internal directions.
+Lines bypassing the group contribute equally to both degree totals. At most one unit can bypass. The degree entering the group must therefore be at least two on a single line. At most one unit exits. For a single vertex this vanishes by orthogonality. For two vertices the possible kernel between them depends only on their relative angle. Integrating out the vertex away from the incoming line sends a constant to a constant and a linear function to a linear function of the other direction by rotational invariance. This holds for a Taylor coefficient as well as the full kernel at almost every fixed ratio. The same orthogonality applies. More explicitly, for a rotationally invariant kernel $K_0(x\cdot y)$ the two integrals in question have the form
+\[
+ \int_{S^3} K_0(x\cdot y)\,d\sigma(y)=c_0,\qquad
+ \int_{S^3} K_0(x\cdot y)\,(y\cdot v)\,d\sigma(y)=c_1(x\cdot v).
+\]
+The second identity follows because the vector integral with $y$ in place of $y\cdot v$ is fixed by every rotation fixing $x$. Thus after integrating the second vertex, the multiplier of the incoming harmonic at the first has degree at most one. If the outgoing line is already incident to the first vertex, use only the constant identity. Both cases give zero against degree at least two. The external projector does not involve these internal directions.
 
 Reading the cuts from the outside gives the same argument for the last one or two vertices. Only terminal 3 can carry a nonconstant line from that side, since terminal 0 is omitted. Its neighbors $7,A$ are nonadjacent and neither touches 0. Thus the two upper pairs are also excluded. If label 0 occurs, both 1 and 2 are absent, and at least one of 7 and 8 is absent. There can be at most six resonances. Likewise if 8 occurs. Otherwise the only seven available labels are $1,\ldots,7$.
 \end{proof}
-The exclusions vanish identically in $s$ after angular integration. Clearing the remaining poles as above now needs only the actual maximal multiplicity at $-3$. Thus summing infinitely many terms of order at most six cannot affect the requested coefficient.
-
+At fixed strictly ordered radii the angular cancellations used in this proof are identities before any continuation in $s$. They therefore remove the corresponding terms as meromorphic functions. For the remaining terms the coefficient argument on a circle in Section~\ref{sec:gaps} applies at $-3$. Terms of pole order at most six contribute zero to the seventh-order coefficient even when there are infinitely many such terms.
 
 \section{The seventh-order coefficient}\label{sec:path}
 Write $v_1,\ldots,v_8$ for the increasing internal order. For each $1\le j\le7$ the first $j$ vertices, together with terminals 1 and 2, must induce $2j-1$ edges. Taking differences shows that $v_1$ has one small terminal neighbor, $v_2,\ldots,v_7$ each have two earlier neighbors counting the small terminals, and $v_8$ has one large terminal neighbor by complementation. The seven resonant gaps separate the groups
@@ -262,7 +297,22 @@ Each bar carries one unit of harmonic degree. If a line skips a vertex it suppli
 follows from $\int x_jx_k\dd\sigma=\delta_{jk}/4$.
 
 \subsection{Endpoint contributions}
-First work in $\Re s>2$, on the region where the seven indicated gaps are small. Select total degree one at each of these gaps by expanding only lines crossing at least one bar. Each bar gives $\delta^{s+3}/(s+3)$. The endpoint ratios range independently over $(0,1)$ since the seven small gaps enforce the cutoff. If an endpoint gap is itself a small middle gap, this selection sums its two ranges and undoes any expansion confined to the endpoint. For $\Re s>2$ this is justified by absolute convergence. By Lemma~\ref{lem:res}, all terms excluded by the selection have pole order at most six after continuation. We can therefore continue the selected expression separately. The endpoint factors below are regular at $-3$.
+Fix an internal order satisfying the seven cut conditions and one of the four placements of its two endpoint radii. Denote the seven gaps at the bars by $J_*$. A piece that has any one of these gaps outside $J$ contributes zero to the seventh-order coefficient, by Lemma~\ref{lem:res}. We can therefore work on the region where all seven ratios are below $\delta$. Their product already forces $\rho<1/2$. Both endpoint ratios are free to range over $(0,1)$.
+
+Expand only kernels crossing at least one bar. Keep precisely the terms of total degree one at each bar. For the fixed order each selected term has the same seven radial factors, since $w=1$ at all seven cuts. Let $A(s)$ be the remaining integral of the selected sum over angles and the two endpoint ratios. In $\Re s>2$ the selected part is
+\begin{equation}\label{eq:selection}
+ \left(\frac{\delta^{s+3}}{s+3}\right)^7 A(s).
+\end{equation}
+There are only finitely many choices of degrees on these crossing edges. A kernel confined to an end group is still kept exact.
+
+\paragraph{Recombination of the endpoint ranges.}
+For an endpoint ratio that lies between $\rho$ and 1, the previous sector decomposition also split this ratio at $\delta$. Let $A_J(s)$ denote the remaining selected integral on that piece, after the same seven factors have been taken out. An edge confined to an endpoint crosses no bar. Expanding it on its small range consequently cannot change the degree test at any bar. The bounds in Section~\ref{sec:gaps} permit summing that expansion back to its kernel on the small range. Adding the large range then gives
+\[
+ A(s)=\sum_{J\supseteq J_*} A_J(s)\qquad(\Re s>2),
+\]
+where only pieces for this fixed placement are included. An exterior endpoint requires no such split. The right side continues meromorphically by the degree estimates above. The explicit integrals below continue the left side, so this equality is an identity of meromorphic functions. In particular the endpoint recombination takes place before evaluation at $s=-3$.
+
+The discarded terms on these pieces lack at least one of the seven required resonances. By Lemma~\ref{lem:res} and the termwise coefficient argument their contribution has order at most six. The endpoint formulas below are regular at $-3$. Thus \eqref{eq:selection} contributes exactly $A(-3)$ to the leading coefficient, independently of $\delta$.
 
 At the lower end let $r=|x_{v_1}|$, $q=\min(r,\rho)/\max(r,\rho)$. At the upper end use $r=|x_{v_8}|$, $q=\min(r,1)/\max(r,1)$. Call the lower case $r<\rho$ and the upper case $r>1$ exterior, the others interior. The active terminal is $i$ below and 3 above. The other terminal is called passive. The following powers are relative to $dq/q$.
 \begin{itemize}
@@ -270,6 +320,14 @@ At the lower end let $r=|x_{v_1}|$, $q=\min(r,\rho)/\max(r,\rho)$. At the upper 
 \item At the upper exterior end the measure contributes $q^{-4}$. When attached to 3 the last vertex has four finite edges going inward and these give $q^8$. When attached to infinity only three remain and give $q^6$. Hence here too the exponent is four for an active attachment and two for a passive one.
 \item An interior endpoint gap has label 0 or 8, hence power $q^s$ before harmonics by \eqref{eq:exponent}.
 \end{itemize}
+For clarity, with $u$ the active terminal direction and $v$ the direction at the far end of a line, orthogonality in \eqref{eq:kernel} gives
+\[
+ \int_{S^3}K(q;u,x)\,d\sigma(x)=1,\qquad
+ \int_{S^3}K(q;u,x)(2x\cdot v)\,d\sigma(x)
+       =\frac q2(2u\cdot v).
+\]
+Only degree zero survives in the first integral and degree one in the second, by \eqref{eq:contract}. For a passive attachment the angular kernel is constant, so the second integral vanishes. These projections are taken at fixed $0<q<1$ before evaluating the radial integrals.
+
 For a path bypassing the end vertex the endpoint kernel has mean one, and the line from the active terminal crosses the endpoint ratio only in the interior case. For a path through the vertex there must be an active attachment. Its kernel contributes $q/2$ upon projection by \eqref{eq:contract}. The incident line toward the middle contributes an additional $q$ exactly in the exterior case. Thus the two ends have identical integrated factors.
 \begin{center}
 \renewcommand{\arraystretch}{1.24}
@@ -283,7 +341,7 @@ active&through&$1/12$&$1/(2(s+1))$&$-1/6$\\
 \bottomrule
 \end{tabular}
 \end{center}
-For instance the last exterior entry is $\tfrac12\int_0^1 q^6\,dq/q$. Values at $-3$ refer to the rational continuations of the sums. Direct integration at $-3$ would diverge.
+For instance a path through an actively attached vertex in the exterior has the radial power four, one power from the projection and one from the line toward the middle. This gives $\tfrac12\int_0^1 q^6\,dq/q=1/12$. In the interior only the projection contributes an extra power, giving $\tfrac12\int_0^1q^{s+1}\,dq/q=1/(2(s+1))$ in the initial half-plane. At $-3$ the sum is $1/12-1/4=-1/6$. Values at $-3$ refer to the rational continuations of the sums. Direct integration at $-3$ would diverge.
 
 \subsection{Counting the remaining orders}
 Both endpoints must be active. Factor out $(-1/4)^2$. Each end vertex on the path now costs $2/3$, each visited middle vertex $1/2$. Set $z_i=1$, $z_{3-i}=0$. For each vertex in order let
@@ -291,11 +349,11 @@ Both endpoints must be active. Factor out $(-1/4)^2$. Each end vertex on the pat
  z_{v_j}=\alpha_j\sum_{u\in N(v_j)\cap\{1,2,v_1,\ldots,v_{j-1}\}}z_u,\qquad
  \alpha_j=\begin{cases}2/3&j=1,8,\\1/2&2\le j\le7.\end{cases}
 \end{equation}
-Grouping paths by their last edge shows that the required sum is $z_7+z_A$. The transmitted factor is $2a\cdot b$ and the final average against the projector is one.
+Inductively $z_{v_j}$ is the weight of all increasing paths from $i$ to $v_j$, including the factor at $v_j$. The last edge to terminal 3 must come from 7 or $A$, its two neighbors, so the required sum is $z_7+z_A$. This last-edge decomposition does not assume that a path visits $v_8$. The transmitted factor is $2a\cdot b$ and the final average against the projector is one.
 
-For completeness the enumeration before the endpoint cancellations has 32 orders. Start with any of $6,9,8,B$, then repeatedly append any unused vertex with exactly two neighbors in the current prefix enlarged by $\{1,2\}$. Stop at length seven and append the remaining vertex. More explicitly, the possible first two places are $68,86,6B,B6$: the first two must form an edge between two neighbors of the small terminals, as the second needs two earlier neighbors. From $68$ or $86$ the next choice is $7$ or $B$. Choosing $7$ leaves $9,B$ in either order, and choosing $B$ forces $7,9$. From $6B$ or $B6$ the next three are $8,7,9$. At this point $4,5$ may be appended in either order, and after one of them $A$ is also available. Thus each of the eight prefixes has suffix $45A,54A,4A5$ or $5A4$.
+For completeness the enumeration before the endpoint cancellations has 32 orders. The first cut permits $6,9,8,B$ as first vertex. The second vertex needs two earlier neighbors, so the first two vertices must be adjacent and both must touch the small terminals. Among the four candidates the only edges are $68$ and $6B$. In particular 9 cannot start a complete order. The possible initial pairs are $68,86,6B,B6$. At each subsequent step up to position seven append an unused vertex with two neighbors among the earlier vertices and $\{1,2\}$. Append the remaining vertex last. From $68$ or $86$ the next choice is $7$ or $B$. Choosing $7$ leaves $9,B$ in either order, and choosing $B$ forces $7,9$. From $6B$ or $B6$ the next three are $8,7,9$. At this point $4,5$ may be appended in either order, and after one of them $A$ is also available. Thus each of the eight prefixes has suffix $45A,54A,4A5$ or $5A4$.
 
-The last vertex must touch 3, retaining only $45A,54A$. The first must touch $i$, retaining four prefixes for either choice. Formula~\eqref{eq:path} gives the following values for each of the eight surviving orders in its row.
+After the endpoint cancellations the last vertex must touch 3. Only $45A,54A$ remain, so every surviving order ends in $A$. The first must touch $i$, retaining four prefixes for either choice. Formula~\eqref{eq:path} gives the following values for each of the eight surviving orders in its row.
 \begin{center}
 \begin{tabular}{@{}crrrrrrrrc@{}}
 \toprule
@@ -348,15 +406,39 @@ For every $r\ge1$ there are at least $r+1$ distinct periods at one Hepp bound at
 Identify triangles in two completions and delete all three common edges. This product operation multiplies $P$ and $\HH/2$, and adds $\ell-1$ \cite[Thms.~5.2--5.3]{ps}, \cite[Prop.~4.10 and Ex.~4.11]{panarx}. Each copy of $D$ has the triangle $678$, giving two disjoint choices per completion. Form a chain of $r$ completions with $k$ even gluings. The periods $\Pa^k\Pb^{r-k}$ increase strictly with $k$. These products are reducible when $r>1$.
 \end{proof}
 
+\subsection{Four isomorphism classes}
+Panzer and Yeats \cite[\S7, example of $P_{7,4}$ and $P_{7,7}$]{py} already gave two seven-loop graphs related by a twist with different ordinary Martin polynomials. Here both ways in which the ordinary polynomial can fail as a test for equal periods occur within one family.
+
+\begin{proposition}\label{prop:four}
+The gluings $\Gamma_\pi$ fall into exactly four isomorphism classes. The period distinguishes parity, and the ordinary Martin polynomial $m(\Gamma_\pi,x)$ distinguishes whether $\pi$ fixes 0. Their joint values classify the gluings up to isomorphism.
+\end{proposition}
+\begin{proof}
+Let $C$ be the subgroup generated by $(1\,2\,3)$. Rotating the two blocks independently shows that the gluing is constant up to isomorphism on each double coset $C\pi C$. If $\pi$ fixes 0, it normalizes $C$ and the double coset has three elements. Otherwise $C$ and $\pi C\pi^{-1}$ have distinct fixed terminals and intersect trivially, so the double coset has nine elements. These sizes exhaust the permutations of each parity in the respective cases.
+
+The trail distribution in Section~\ref{sec:class} is invariant under every permutation fixing 0, including the odd ones. Its contribution to the ordinary Martin polynomial is therefore constant on double cosets of the full stabilizer of 0. There are just two such cosets, according as the fixed terminal stays at 0 or moves. To distinguish the two polynomials it suffices to count single-circuit transitions. In the convention of \cite[Def.~2.2]{py} these count $m(\Gamma_\pi,2)$, the constant coefficient in powers of $x-2$. The results are
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Condition & Even gluings & Odd gluings & $m(\Gamma_\pi,2)$\\\midrule
+$\pi(0)=0$ & 3 & 3 & $1\,056\,072\,768$\\
+$\pi(0)\ne0$ & 9 & 9 & $1\,057\,055\,808$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a finite verification, enumerate the $3^8$ choices of internal pairings in one block, dropping any that close a circuit internally. Record the remaining trails by their terminal multigraph. For each labeled multigraph the multiplicity is 30 for four loops, 226 for two double edges, and 984 for a four-cycle. For a triangle with a loop it is 540 if the loop is at 0 and 380 otherwise. For a double edge with two loops it is 102 if 0 has a loop and 66 otherwise. For each ordered pair of these multigraphs, relabel the second by $\pi$, and count the $3^4$ terminal pairings that leave exactly one circuit, weighting by the product of the two multiplicities. Summing for $\pi=\mathrm{id},(0\,1)$ gives the displayed entries. The supplement retains all internal circuit counts as an additional check.
+
+The two rows therefore cannot be isomorphic to each other. The two columns have distinct periods by Corollary~\ref{cor:parity}, completing the proof.
+\end{proof}
+
 \subsection{A test on other blocks}
 The following version isolates the combinatorial part of the method. For a block with $m$ internal vertices put $w(S)=2|S|-e(S\cup\{1,2\})$ as before.
 \begin{proposition}\label{prop:general}
-Suppose a simple connected block has four terminals of degree two with eight distinct internal neighbors, and all internal vertices have degree four. Assume that the two neighbors of each terminal are nonadjacent, an automorphism cycles $1,2,3$ fixing 0, and deletion of 0 leaves a connected block. Suppose all self-gluings are completed primitive of vertex connectivity four and $w(S)\ge1$ for nonempty proper $S$ in the interior.
+Suppose a simple connected block with $m\ge8$ internal vertices has four terminals of degree two with eight distinct internal neighbors, and all internal vertices have degree four. Assume that the two neighbors of each terminal are nonadjacent, an automorphism cycles $1,2,3$ fixing 0, and deletion of 0 leaves a connected block. Suppose all self-gluings are completed primitive of vertex connectivity four and $w(S)\ge1$ for nonempty proper $S$ in the interior.
 
 For each $i=1,2$ sum the path weights \eqref{eq:path} over orders with first vertex adjacent to $i$, last adjacent to 3 and exactly two earlier neighbors at each intermediate vertex, counting the two small terminals as earlier. Use endpoint weight $2/3$ at positions $1,m$ and sum the two neighbor values at 3. Call the resulting total $L_i$. If $L_1\ne L_2$, the periods of the gluings form precisely two classes by parity, at a single Hepp bound.
 \end{proposition}
 \begin{proof}
-The rank argument and twist reduction are unchanged. There are now $m+1$ possible middle labels. The exclusions of Lemma~\ref{lem:res} apply to $0$ with $1,2$ and to $m$ with $m-1,m-2$. Only labels $1,\ldots,m-1$ can contribute to order $m-1$. The endpoint degrees and radius powers are unchanged. Thus $\lim_{s\to-3}(s+3)^{m-1}M_i(s)=L_i/16$, and the factor in \eqref{eq:square} is $2^{2m}$. Different totals force strictness.
+The rank argument and twist reduction are unchanged. The eight distinct neighbors already force $m\ge8$, so the two triples of endpoint labels below are disjoint. The completed gluing has $2m+4$ vertices and loop order $2m+2\ge18$. This lower bound applies only to this criterion. There are now $m+1$ possible middle labels. The exclusions of Lemma~\ref{lem:res} apply to $0$ with $1,2$ and to $m$ with $m-1,m-2$. If 0 resonates then 1 and 2 do not, and at least one of $m-1,m$ does not. Thus at most $m-2$ labels resonate, and the same holds with the roles of the ends reversed. Only labels $1,\ldots,m-1$ can contribute to order $m-1$. The endpoint degrees and radius powers are unchanged. Thus $\lim_{s\to-3}(s+3)^{m-1}M_i(s)=L_i/16$, and the factor in \eqref{eq:square} is $2^{2m}$. Different totals force strictness.
 \end{proof}
 
 
@@ -371,7 +453,49 @@ $G_b$ & $5237427787193/1944$ & $71604$ & 0\\
 \bottomrule
 \end{tabular}
 \end{center}
-If the periods agree, the implications from equal periods to equal Martin sequences and to equal $c_2$ both fail \cite[Conjs.~1.10 and 6.5]{py}. If they differ, this pair itself refutes the Hepp implication. The table alone does not distinguish those possibilities. Theorem~\ref{thm} proves a strict period inequality at eighteen loops. We leave the three thirteen-loop comparisons open.
+For pair 3, equality of periods would contradict both the Martin sequence conjecture of Panzer and Yeats \cite[Conj.~1.10]{py} and the $c_2$ conjecture of Brown and Schnetz \cite[Conj.~5]{kthree}. A third obstruction comes from Crump's conjecture that equal periods imply equal extended graph permanents \cite[Conj.~1]{crump}.
+
+\paragraph{An extended graph permanent test.}
+For an odd prime $p$ put $r=(p-1)/2$. Write $E_p$ for the graph permanent of $\Gamma^{[r]}$ modulo $p$. Squaring removes the sign ambiguity. By \cite[\S1.2, Thm.~1.6]{py},
+\[
+ E_p^2\equiv (-1)^{|V(\Gamma)|-1} M_r\pmod p .
+\]
+Thus $E_7^2$ tests $M_3$ modulo 7, whereas $c_2^{(3)}$ tests $M_2/9$ modulo 3 by \eqref{eq:c2}. Both tests are consequences of equality of the full Martin sequences for graphs of the same order.
+
+For reproducibility, here are the labels from \cite{lead,data}. Each slash starts the list of higher neighbors of the next vertex, beginning at 0, in hexadecimal.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+1a & \texttt{/bcde/2379/35a/56/67ae/9c/8b/8b/cd/be/cd///e//}\\
+1b & \texttt{/bcde/4567/56ae/79ae/56c/d/b/8b/9cd/be/cd/////}\\
+2a & \texttt{/bcde/2345/68a/45c/8c/7b/79b/de/de/abc/de/////}\\
+2b & \texttt{/bcde/3578/345a/45/6e/c/78d/9b/9b/ce/bcd///e//}\\
+3a & \texttt{/bcde/2469/89a/4578/57/6e/ab/ce/bd/cd/bc///e//}\\
+3b & \texttt{/bcde/489a/3567/578/569/e/ab/ce/bd/cd/bc///e//}\\
+\end{tabular}
+\end{center}
+Delete vertex 0 and set $x_1=0$. Write $W=V(\Gamma)\setminus\{0,1\}$, $h=|W|$, and
+\[
+ Q_p=\prod_{\substack{uv\in E(\Gamma\setminus 0)\\u<v}} (x_u-x_v)^r,
+ \qquad C_p=\left[\prod_{u\in W}x_u^{p-1}\right]Q_p .
+\]
+Each edge gives $r$ columns of the reduced incidence matrix. In the permanent, the $p-1$ copies of each row can be assigned in $(p-1)!$ ways. Hence $E_p\equiv ((p-1)!)^h C_p\equiv(-1)^h C_p\pmod p$ for this orientation. Independently, summing $Q_p$ over $\mathbb F_p^W$ gives the same residue. Only positive multiples of $p-1$ in each variable survive summation, and the total degree is $h(p-1)$.
+
+The two computations give the following results in order $a,b$ or parallel, swapped. The signed coefficients use the labels above and the original labels of the two blocks.
+\begin{center}\small
+\begin{tabular}{@{}lrrccc@{}}
+\toprule
+Pair & First $C_7$ & Second $C_7$ & $E_3^2$ & $E_5^2$ & $E_7^2$\\\midrule
+1 & $-3654923722$ & $-10877314297$ & $(1,1)$ & $(4,4)$ & $(4,2)$\\
+2 & $4115892764$ & $-1669383592$ & $(1,1)$ & $(0,0)$ & $(2,4)$\\
+3 & $-1073467734$ & $-2668447959$ & $(0,0)$ & $(1,1)$ & $(2,4)$\\
+18 loops & $148486683949248$ & $274631160883620$ & $(0,0)$ & $(1,1)$ & $(1,4)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the eighteen-loop family, the argument for $M_n$ in Corollary~\ref{cor:parity} applies to $M_3$. Thus $E_7^2$ equals 1 on all even gluings and 4 on all odd gluings. This one residue classifies the periods in that family unconditionally.
+
+At thirteen loops, 7 is the first odd prime separating each pair by this test. Crump's conjecture would therefore imply unequal periods in all three pairs. Any such inequality would refute the equal-bound implication at thirteen loops. Baraiya's reported Monte Carlo difference $0.18\pm1.42$ for pair 3 \cite{lead} does not resolve the sign. We leave all three period comparisons open.
 
 \subsection{An exact signed comparison}
 Label vertices in hexadecimal, using $A,\ldots,E$ for 10 through 14. The edges of $G_a$ are
@@ -423,7 +547,7 @@ For justification, a maximal chain of graphic flats successively merges two conn
 \]
 with negative subscripts giving zero. Thus $W_{ij}=1/(\prod_{a=1}^i x_a\prod_{b=1}^j y_b)$ by induction. This proves \eqref{eq:flat}.
 
-For both 19-vertex deletions the result in lowest terms is $11453861079557697988/1771875$. The C++ implementation stores $f(S)$ multiplied at rank $k=|S|-1$ by the cumulative product of $\op{lcm}(1,\ldots,j)$ for $1\le j\le k$, omitting the last factor at the full set. Indeed $1\le 2k-e(S)\le k$ for a proper nonsingleton connected set. The code checks exact divisibility of the interleaving scale factors and uses arbitrary-precision integers. This completes the numerical part of Theorem~\ref{thm}.
+For both 19-vertex deletions the result in lowest terms is $11453861079557697988/1771875$. The C++ implementation stores $f(S)$ multiplied at rank $k=|S|-1$ by the cumulative product of $\op{lcm}(1,\ldots,j)$ for $1\le j\le k$, omitting the last factor at the full set. Indeed $1\le 2k-e(S)\le k$ for a proper nonsingleton connected set. The code checks exact divisibility of the interleaving scale factors and uses arbitrary-precision integers. As a check on the choice of deletion, the same integer recurrence after deleting vertex 4 of each completion gives exactly the same fraction. This completes the numerical part of Theorem~\ref{thm}.
 
 \subsection{Boundary matchings}
 For $M_n$ eliminate the eight internal vertices in the order $4,5,9,A,B,6,7,8$, separately in each block. A matching of the stubs can be enumerated recursively by taking the first stub, trying each other stub with different opposite endpoint, and pairing the rest. Identical multigraphs are collected with multiplicity. The terminal multigraph is specified by its multiplicities $(a,b,c)$ at $01,02,03$ with $a+b+c=2n$. Combine the two lists using the indicated permutation, multiply their counts, and sum over pairings at terminal 0. Each surviving branch contributes one. As a check, when $n=1$ the counts are 178 per permutation of $(2,0,0)$ and 740 per permutation of $(1,1,0)$. When $n=2$ the counts for $(3,1,0)$ and $(3,0,1)$ are $2432107020288$ and $2412147376128$ respectively. Formula~\eqref{eq:c2} uses $M_4$ modulo 75 for $p=5$.
@@ -442,22 +566,40 @@ $i$ & interior/interior & interior/exterior & exterior/interior & exterior/exter
 This check reconstructs the radial weights without using the endpoint table or the relative factor $2/3$. For each $i$, 24 of the 32 orders give zero after the four columns are combined.
 
 
+\subsection{A numerical check independent of the Mellin calculation}
+We used tropical sampling \cite{bor} on the parallel graph and averaged over the six permutations of the three surviving terminals. The supplement gives the sampling law, the paired estimator and a direct check of its weights. The $1\,024$ batches of $10^6$ draws each gave the following means and estimated standard errors:
+\[
+ \widehat P_{\parallel}=324547.31\pm76.27,\qquad
+ \widehat P_{\times}=324546.96\pm76.28 .
+\]
+Computing the difference within each draw before forming the batch means gives $0.351\pm0.250$. Its much smaller error reflects the strong correlation of the two estimates. The difference lies only $1.40$ estimated standard errors above zero. This check does not establish a sign and plays no role in the proof.
+
 \section{A 107-loop pair and a conditional square obstruction}\label{sec:107}
 Here equality of Hepp bounds is unconditional, and the period comparison uses an additional arithmetic hypothesis. These graphs are reducible. Nothing in the preceding sections relies on this appendix.
 
 \subsection{The product certificate}
-Use the completions $P_{\ell,j}$ of the ancillary file \texttt{Periods} of \cite{ps}, writing $(\ell,j)$ for short. Put $h=\HH/2$ and extend $h,P$ multiplicatively to lists. Take the following lists $\mathcal A,\mathcal B$ in the indicated order, including the repeated block.
+We use the labels $(\ell,j)$ of Panzer and Schnetz \cite{ps}. Put $h=\HH/2$ and extend $h,P$ multiplicatively to lists. The following table specifies all fourteen completed graphs. Read the $A$ and $B$ rows from top to bottom for $\mathcal A$ and $\mathcal B$, taking the starred row twice in succession. The row $S$ is the additional block $S_{7,9}$.
+
+The slash-separated fields list the larger neighbors of vertices $1,\ldots,\ell+2$ in order. Each hexadecimal digit denotes one vertex and \texttt{-} denotes an empty field. Thus \texttt{234A} in field 1 means edges $12,13,14,1A$. Every block contains triangle $123$. The last column gives a triangle with no edge in common with it.
 \begin{center}
-\begin{tabular}{@{}rr@{\qquad\qquad}rr@{}}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}crrlc@{}}
 \toprule
-$\mathcal A$ & $h$ & $\mathcal B$ & $h$\\\midrule
-$(4,1)$&286&$(3,1)$&42\\
-$(4,1)$&286&$(7,10)$&55432\\
-$(8,1)$&$2145284/3$&$(9,122)$&1870794\\
-$(9,183)$&$3802538/3$&$(9,127)$&$19193020/9$\\
-$(10,861)$&10417112&$(10,341)$&13075992\\
-$(11,6276)$&56577360&$(11,5666)$&$1440492640/27$\\
-$(11,8615)$&32111640&$(11,6119)$&48072294\\
+List & $(\ell,j)$ & $h$ & Larger neighbors & Triangle\\\midrule
+$B$ & $(3,1)$ & $42$ & \texttt{2345/345/45/5/-} & \texttt{145}\\
+$A^*$ & $(4,1)$ & $286$ & \texttt{2345/346/56/56/6/-} & \texttt{145}\\
+$S$ & $(7,9)$ & $49284$ & \texttt{2345/368/79/567/89/89/89/-/-} & \texttt{145}\\
+$B$ & $(7,10)$ & $55432$ & \texttt{2345/368/79/567/89/78/9/9/-} & \texttt{145}\\
+$A$ & $(8,1)$ & $2145284/3$ & \texttt{2345/346/57/68/79/8A/9A/9A/A/-} & \texttt{246}\\
+$B$ & $(9,122)$ & $1870794$ & \texttt{2345/346/78/AB/679/89/8A/B/AB/B/-} & \texttt{378}\\
+$B$ & $(9,127)$ & $19193020/9$ & \texttt{2345/346/7A/9B/678/89/8A/B/AB/B/-} & \texttt{37A}\\
+$A$ & $(9,183)$ & $3802538/3$ & \texttt{234A/356/7B/567/89/89/8A/B/AB/B/-} & \texttt{9AB}\\
+$B$ & $(10,341)$ & $13075992$ & \texttt{2345/346/57/8A/BC/789/9A/9B/C/BC/C/-} & \texttt{5BC}\\
+$A$ & $(10,861)$ & $10417112$ & \texttt{2345/348/69/7A/67B/89/8A/C/BC/BC/C/-} & \texttt{369}\\
+$B$ & $(11,5666)$ & $1440492640/27$ & \texttt{2345/348/67/9C/67A/89/BD/AB/CD/BC/D/D/-} & \texttt{49C}\\
+$B$ & $(11,6119)$ & $48072294$ & \texttt{2345/348/69/7A/67B/8C/9B/AD/AC/D/CD/D/-} & \texttt{57B}\\
+$A$ & $(11,6276)$ & $56577360$ & \texttt{2345/34A/68/7C/679/89/BD/AB/CD/BC/D/D/-} & \texttt{368}\\
+$A$ & $(11,8615)$ & $32111640$ & \texttt{234A/358/69/56D/7C/7B/89/AB/AC/D/CD/D/-} & \texttt{BCD}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -471,7 +613,7 @@ In a cut keeping the triangle together the two old cut sizes add. If it splits t
 \[
  \HH(X)=2\cdot222^2 h(\mathcal A)^2=2h(\mathcal B)^2=\HH(Y).
 \]
-The entries were recomputed both by \eqref{eq:flat} and by grouping \eqref{eq:orders} by the last edge in each prefix. The latter recurrence starts at $D(\varnothing)=1$ and uses $D(F)=\sum_{e\in F}D(F\setminus\{e\})/w_G(F)$, replacing the denominator at $E$ by one. The supplement supplies all edge lists.
+For each row one may verify completed primitivity by enumerating all vertex subsets of sizes 2 through $\lfloor(\ell+2)/2\rfloor$ and checking that at least six edges cross each cut. Delete vertex 1 and divide its Hepp bound by two to obtain the entry $h$. We recomputed every entry both by \eqref{eq:flat} and by grouping \eqref{eq:orders} by the last edge in each prefix. The latter recurrence starts at $D(\varnothing)=1$ and uses $D(F)=\sum_{e\in F}D(F\setminus\{e\})/w_G(F)$, replacing the denominator at $E$ by one. The supplement supplies all edge lists.
 
 The two periods are $P(S_{7,9})a^2,b^2$, where $a=P(\mathcal A)$ and $b=P(\mathcal B)$ are positive. Panzer's evaluation of $P_{7,9}$ \cite[\S5.1.2, Eq.~(5.1.3) and the following paragraph]{phd} expresses it as a rational linear combination of products of convergent multiple zeta values of total weight 11. We use only the homogeneity and positivity. No evaluation of $a$ or $b$ is required.
 
@@ -521,25 +663,44 @@ On the zeta pieces the cohomology is Hodge--Tate and geometric conjugation $F_\i
 
 The form $\Omega$ is, up to sign, a wedge of $2m$ rational logarithmic differentials. At the generic point of any boundary divisor each differential is an integral multiple of $dz/z$ plus a regular differential, so the exterior product has at most a simple pole. It is regular in the interior. On a smooth normal crossings compactification it is thus a logarithmic top form by the codimension-one criterion. Its class lies in $F^{2m}\cap W_{4m}$ by the mixed Hodge filtration and the weight bound on $H^{2m}$. Conjugation reverses each sphere angle, so the Betti cycle $\gamma$ has sign $(-1)^m$.
 
-\textbf{Reflection.} Let $S=\mu(-1)\in G(\C)$ act by $(-1)^p$ on the Deligne summand $I^{p,q}$, using the tensor-compatible cocharacter \cite[proof of the bounded tensor detection lemma]{openai}. Use scalar conjugation in a rational Betti frame to form
+\textbf{Reflection.} Write $\mu(z)$ for the map acting by $z^p$ on each Deligne summand $I^{p,q}$. The splitting is functorial \cite[Lemma~1.2.11]{del2}. Its conjugation congruence is preserved by tensor products, so uniqueness \cite[Prop.~1.2(c)]{pink} gives tensor compatibility. Thus $\mu$ acts by tensor automorphisms of the complexified fiber functor on the category generated by $V$. By the Tannakian definition of the Mumford--Tate group this puts $S=\mu(-1)$ in $G(\C)$. Use scalar conjugation in a rational Betti frame to form
 \[
  L=(\bar S S)^2,\qquad g(t)=\exp\big((t/4)\log L\big).
 \]
 On each pure weight $k$ grade $\bar S S$ is $(-1)^k$. Hence $L$ is unipotent even on the unknown graph blocks. This polynomial curve lies in $G$ since it does at every nonnegative multiple of four. It fixes the Tate line.
 
-On a zeta block $S_0$ acts on $I^{j,j}=F^j\cap W_{2j}$ by $(-1)^j$. Thus $\bar S_0=F_\infty S_0F_\infty$ because geometric conjugation exchanges the Hodge filtrations in Betti coordinates and preserves weights. Put $u=F_\infty S_0$. The signs on the grades cancel, so $u$ is unipotent, $L$ restricts to $u^4$, and $g(t)$ to $u^t$. Since $F_\infty u F_\infty=u^{-1}$ and $S_0D[\Omega]=D[\Omega]$,
+On a zeta block $S_0$ acts on $I^{j,j}=F^j\cap W_{2j}$ by $(-1)^j$. Thus $\bar S_0=F_\infty S_0F_\infty$ because geometric conjugation exchanges the Hodge filtrations in Betti coordinates and preserves weights. Put $u=F_\infty S_0$. The signs on the grades cancel, so $u$ is unipotent. In the order of multiplication defining $L$ we have
+\[
+  \overline{S_0}\,S_0=(F_\infty S_0 F_\infty)S_0=u^2,\qquad
+  L|_{\rm zeta}=u^4,\qquad g(t)|_{\rm zeta}=\exp(t\log u)=u^t .
+\]
+Since $F_\infty u F_\infty=u^{-1}$, we have $F_\infty u^t S_0=u^{-t}F_\infty S_0=u^{1-t}$. The form class is fixed by $S_0$ because it lies in $I^{2m,2m}$. It follows that
 \[
          \gamma u^{1-t}D[\Omega]=\gamma F_\infty u^tS_0D[\Omega]
                        =(-1)^m\gamma u^tD[\Omega] .
 \]
-After division by the fixed Tate powers the weight-11 polynomial $f(t)$ therefore satisfies $f(1-t)=-f(t)$ and $f(0)=P(S_{7,9})>0$. Its order at $1/2$ is odd. If $P(X)=P(Y)$, express $P(S_{7,9})a^2-b^2=0$ using the indicated entries and clear the powers of the Tate entry before invoking Hypothesis~\ref{hyp:point}. The cleared polynomial has rational coefficients. Since the Tate entry is fixed on $g(t)D$, the equation along this curve reads $f(t)a(t)^2=b(t)^2$ for polynomials with $a(0),b(0)>0$. The two sides have opposite parity of vanishing order at $1/2$, a contradiction.
+After division by the fixed Tate powers the weight-11 polynomial $f(t)$ therefore satisfies $f(1-t)=-f(t)$ and $f(0)=P(S_{7,9})>0$. Its order at $1/2$ is odd.
+\paragraph{Clearing the Tate powers.}
+Write $\tau=2\pi i$ for the Tate entry of $D$. In the sector construction a block of loop order $\ell$ uses $2\ell-1$ cube variables. The lists $\mathcal A,\mathcal B$ each have seven entries and their sums of $\ell-1$ are 50 and 53, so the two products use $107$ and $113$ variables, respectively. The zeta realization uses total length 11. Consequently there are rational-coefficient polynomials $Z,U,V_*$ in the entries of the joint matrix such that
+\[
+ Z(D)=\tau^{11}P(S_{7,9}),\qquad U(D)=\tau^{107}a,\qquad V_*(D)=\tau^{113}b .
+\]
+If $P(X)=P(Y)$, the cleared relation is
+\[
+ \tau\, Z(D)U(D)^2 - V_*(D)^2=0,
+ \qquad 1+11+2\cdot107=2\cdot113.
+\]
+Crucially, the leading $\tau$ is a matrix coordinate when applying Hypothesis~\ref{hyp:point}. Only after propagation to $g(t)D$ do we use that it is constant along the curve. Dividing by $\tau^{226}$ gives $f(t)a(t)^2=b(t)^2$ for polynomials with $a(0),b(0)>0$. The two sides have opposite parity of vanishing order at $1/2$, a contradiction.
 \end{proof}
 
 \paragraph{Arithmetic scope.}
-A proposed source of Hypothesis~\ref{hyp:point} is the point specialization of \cite[Thm.~7.6(ii)]{openai}. We spell out the interface using that preprint's terminology. Use the constant anchor and the smooth affine top cohomology generators of its Definition 6.7. Fix a marking in regime U with exponent zero and no auxiliary coordinates. At a point the graph is a singleton, the actual $c=D^{-1}$ together with its inverses. The last existence assertion of part (ii) supplies a representative with gap on this graph. By the gap and low-locus results, each fixed algebraic relation then holds on the residue low locus. The asserted submersion gives all tangent directions $cX$ there, hence $-XD$ on the inverse matrices. For rational Lie generators the resulting derivations preserve the ideal of algebraic-coefficient relations at $D$. Iterate first and take complex linear combinations afterwards. Taylor expansion on the above unipotent curve then propagates the cleared equation. We do not establish the upstream arithmetic submersion theorem here. The conditional status of this appendix is independent of the proof of Theorem~\ref{thm}.
+Hypothesis~\ref{hyp:point} is a statement about algebraic relations among numbers. A functional identity theorem alone would not give it by specialization. The following explains the stronger arithmetic input one would need to extract from the finite-precision comparison statement \cite[Thm.~7.6(ii)]{openai}. The proposition above assumes the hypothesis directly. We spell out the interface using that preprint's terminology. Use the constant anchor and the smooth affine top cohomology generators of its Definition 6.7. Fix a marking in regime U with exponent zero and no auxiliary coordinates. At a point the graph is a singleton, the actual $c=D^{-1}$ together with its inverses. The last existence assertion of part (ii) supplies a representative with gap on this graph. By the gap and low-locus results, each fixed algebraic relation then holds on the residue low locus. The asserted submersion gives all tangent directions $cX$ there, hence $-XD$ on the inverse matrices. For rational Lie generators the resulting derivations preserve the ideal of algebraic-coefficient relations at $D$. Iterate first and take complex linear combinations afterwards. Taylor expansion on the above unipotent curve then propagates the cleared equation. We do not establish the upstream arithmetic submersion theorem here. The conditional status of this appendix is independent of the proof of Theorem~\ref{thm}.
 
 \section*{Reproducibility and disclosure}
-The accompanying source archive includes the graph data, a run script, reference outputs and independent implementations of the finite order count. The two edge lists for pair 3 are reformatted from \cite{data}, rows 477963 and 525621 of the decompressed thirteen-loop file counting from one including headers. The product blocks follow \cite{ps}. AI assistance was used in the graph search, mathematical derivations, drafting, coding and adversarial checks. The analytic proofs are written arguments. The programs verify the specified finite calculations.
+The \href{https://github.com/long-mathematics/feynman-periods/tree/main/hepp-bound}{project repository} contains the graph data, a run script, reference outputs and independent implementations of the finite order count. The two edge lists for pair 3 are reformatted from \cite{data}, rows 477963 and 525621 of the decompressed thirteen-loop file counting from one including headers. The product blocks follow \cite{ps}.
+
+\paragraph{Contributor and AI disclosure.}
+Christopher D. Long directed the research and selected the questions to pursue. OpenAI Codex conducted the graph search, developed the mathematical arguments, drafted the manuscript, and wrote and ran the verification programs. Anthropic Claude and Google Gemini provided additional critiques of earlier drafts. The contributor reports that no part of this work has been checked and understood by a human. The programs verify finite calculations and separately estimate the eighteen-loop periods. The analytic proofs have not been formally verified.
 
 \begin{thebibliography}{99}\small
 \bibitem{bal} P.-H. Balduf. Statistics of Feynman amplitudes in $\phi^4$ theory. \emph{JHEP} 11 (2023), 160. \arx{2305.13506}.
@@ -558,5 +719,11 @@ The accompanying source archive includes the graph data, a run script, reference
 \bibitem{numbers} O. Schnetz. Numbers and functions in quantum field theory. \emph{Phys. Rev. D} 97 (2018), 085018. \arx{1606.08598v2}.
 \bibitem{tutte} W. T. Tutte. Codichromatic graphs. \emph{J. Combin. Theory Ser. B} 16 (1974), 168--174.
 \bibitem{lead} V. S. Baraiya. \emph{Panzer's Hepp-bound conjecture contradicts the Martin and $c_2$ conjectures for $\phi^4$ periods}. Zenodo, v1.1, 26 November 2026. \href{https://doi.org/10.5281/zenodo.24560046}{doi:10.5281/zenodo.24560046}. Data under CC BY 4.0.
+\bibitem{cubic} M. Borinsky and O. Schnetz. Recursive computation of Feynman periods. \emph{JHEP} 08 (2022), 291. \href{https://doi.org/10.1007/JHEP08(2022)291}{doi:10.1007/JHEP08(2022)291}.
+\bibitem{five} O. Schnetz. The five-twist identity for Feynman periods. \arx{2505.02578v2}.
+\bibitem{pink} R. Pink. \emph{Arithmetical compactification of mixed Shimura varieties}. Bonner Mathematische Schriften 209, 1990. \href{https://people.math.ethz.ch/~pink/ftp/phd/PinkDissertation.pdf\#page=19}{Prop.~1.2}.
+\bibitem{bor} M. Borinsky. Tropical Monte Carlo quadrature for Feynman integrals. \arx{2008.12310}.
+\bibitem{kthree} F. Brown and O. Schnetz. A K3 in $\phi^4$. \arx{1006.4064}.
+\bibitem{crump} I. Crump. Properties of the extended graph permanent. \arx{1608.01414}.
 \end{thebibliography}
 \end{document}

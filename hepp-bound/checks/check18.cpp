@@ -21,7 +21,7 @@ const vector<edge> block = {
 };
 constexpr int N=20;
 using Graph=array<unsigned,N>;
-Graph glue(bool twist){
+Graph glue(bool twist, int deleted=0){
    Graph g={};
    for(int copy=0;copy<2;copy++){
       auto label=[&](int x){
@@ -31,7 +31,7 @@ Graph glue(bool twist){
          return x;
       };
       for(auto [a,b]:block){
-         auto flip=[](int x){return x==0 ? 19 : x==19 ? 0 : x;};
+         auto flip=[deleted](int x){return x==deleted ? 19 : x==19 ? deleted : x;};
          int u=flip(label(a)),v=flip(label(b));
          assert(u!=v && !(g[u]>>v&1));
          g[u]|=1u<<v;
@@ -63,7 +63,7 @@ void check(const Graph& g){
    }
 }
 pair<cpp_int,cpp_int> hepp(const Graph& g){
-   // Swap labels 0 and 19 first, then delete 19. Define h(singleton)=1. For connected S of rank
+   // Swap the chosen label and 19 first, then delete 19. Define h(singleton)=1. For connected S of rank
    // k=|S|-1, clear h(S)'s denominator by D[k]. For the full set omit its
    // zero final weight and hence retain D[17].
    constexpr unsigned full=(1u<<(N-1))-1;
@@ -110,5 +110,10 @@ int main(){
    cout<<"H(parallel) = "<<p.first<<"/"<<p.second<<"\n";
    cout<<"H(swapped) = "<<q.first<<"/"<<q.second<<endl;
    assert(p==q);
+   for(bool twist : {false,true}){
+       auto z=hepp(glue(twist,4));
+       assert(z==p);
+       cout<<"Deletion 4, "<<(twist ? "swapped" : "parallel")<<" = "<<z.first<<"/"<<z.second<<endl;
+   }
    assert(p.first==cpp_int("11453861079557697988") && p.second==1771875);
 }

@@ -34,6 +34,12 @@ All internal orders with the seven cuts: 32
 13-loop nontrivial cuts: [((1, 5, 7, 8), [2, 9])]
 13-loop nontrivial cuts: [((5, 6, 7, 8), [2, 9])]
 13-loop signed identity: edge permutations verified.
+fixes 0: True even/odd counts: 3 3
+coefficients in ascending powers of x-2: (1056072768, 1415607504, 755408400, 216863148, 38070816, 4396548, 346338, 18285, 585, 9)
+m(0), m(2): 0 1056072768
+fixes 0: False even/odd counts: 9 9
+coefficients in ascending powers of x-2: (1057055808, 1416547024, 755009936, 215968012, 37585448, 4270432, 329804, 17352, 576, 9)
+m(0), m(2): 0 1057055808
 k = 1 boundary counts indexed by multiplicities 01, 02, 03
 (0, 0, 2) 178
 (0, 1, 1) 740
@@ -122,8 +128,20 @@ equal circuit polynomials? False
 3 0 5237427787193/1944 71544 268222963836147204096 1 [(1, 4961264), (2, 6002064), (3, 2713124), (4, 599332), (5, 69108), (6, 3934), (7, 81)]
 3 1 5237427787193/1944 71604 268261011285444919296 0 [(1, 4961040), (2, 6002012), (3, 2713404), (4, 599397), (5, 69052), (6, 3921), (7, 81)]
 equal circuit polynomials? False
+13-loop pair 1a coefficient at 7: -3654923722 squared residues at 3,5,7: [1, 4, 4]
+13-loop pair 1b coefficient at 7: -10877314297 squared residues at 3,5,7: [1, 4, 2]
+13-loop pair 2a coefficient at 7: 4115892764 squared residues at 3,5,7: [1, 0, 2]
+13-loop pair 2b coefficient at 7: -1669383592 squared residues at 3,5,7: [1, 0, 4]
+13-loop pair 3a coefficient at 7: -1073467734 squared residues at 3,5,7: [0, 1, 2]
+13-loop pair 3b coefficient at 7: -2668447959 squared residues at 3,5,7: [0, 1, 4]
+parallel coefficient at 7: 148486683949248 squared residues at 3,5,7: [0, 1, 1]
+swapped coefficient at 7: 274631160883620 squared residues at 3,5,7: [0, 1, 4]
+All 24 gluings have the predicted squared residue at 7.
 H(parallel) = 11453861079557697988/1771875
 H(swapped) = 11453861079557697988/1771875
+Deletion 4, parallel = 11453861079557697988/1771875
+Deletion 4, swapped = 11453861079557697988/1771875
+Appendix B: 14 rows, 14 surviving triangles and Tate exponents 107, 113, 225, 226 verified.
 (3, 1) 84
 (4, 1) 572
 (7, 10) 110864

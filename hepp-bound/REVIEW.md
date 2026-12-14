@@ -1,6 +1,6 @@
 # Adversarial review of the Hepp-bound manuscript
 
-14 December 2026 · review of the accompanying 15-page manuscript
+14 December 2026 · review of the original 15-page manuscript with notes on this revision
 
 **Finding.** I found no remaining gap in the 18-loop proof after the checks below. Its decisive step is the strict comparison of the two integrals. At 13 loops a strict comparison remains unproved. The 107-loop argument proves an implication under a stated hypothesis. This is an AI-assisted mathematical audit with independently implemented calculations. It provides neither external peer review nor formal proof verification.
 
@@ -30,6 +30,20 @@ The graph switch and symmetry in Section 7 were checked on the edge lists. The a
 
 **107 loops.** Edge and vertex recurrences reproduce all fourteen block bounds. Both completed chains passed six-unit flow checks on 22,999 disjoint edge pairs apiece. The squared product identity for the bounds is exact. For period separation the arithmetic hypothesis must concern the joint system, including the unknown graph factors. Extending a field can introduce square roots. The proof clears Tate denominators before propagating the relation, distinguishes complex-linear geometric conjugation from scalar conjugation, and fixes the Tate entry along the curve. Odd reflection gives an odd order at the midpoint, contradicting the even order of a nonzero square. The upstream [comparison theorem at the pinned revision](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex#L2792-L2862) has not been independently proved in this review.
 
+## Follow-up checks
+
+**Ordering in Appendix B.** In the source of [commit 86cfe69](https://github.com/long-mathematics/feynman-periods/blob/86cfe6955a9b34c1b6a0187e4e04676565472756/hepp-bound/hepp-bound.tex#L524-L535) the barred operator is on the left. Thus the product on the zeta piece is the square of the operator defined there, and its square is the fourth power. The reflection is about one half. This revision displays the intermediate product and uses Deligne and Pink for the splitting. The arithmetic assumption remains explicit.
+
+**Circuit classification.** The supplementary program checks all 24 full ordinary Martin polynomials and the double coset sizes. The reported single-circuit counts are evaluations at 2 in the paper’s convention. Both polynomials vanish at 0. See [Panzer and Yeats, Definition 2.2](https://arxiv.org/pdf/2304.05299v2#page=12) for the variable shift and [their seven-loop twist example](https://arxiv.org/pdf/2304.05299v2#page=67) for the earlier failure of ordinary Martin polynomial invariance.
+
+**Numerical scope.** [The paired experiment](NUMERICS.md) checks the predicted ordering only weakly. The proof of strictness still uses Sections 3–5, with the revised domination and recombination arguments.
+
+### Additional checks
+
+**Scope of Gemini’s review.** I reproduced the principal numerical outputs of the four supplied programs. They concern the earlier 15-page draft. A check modulo four primes alone needs a height bound to imply exact equality, and the extra vertex deletion in that check covered one graph at one prime. The accompanying C++ program instead uses arbitrary-precision arithmetic for deletions 0 and 4 on both graphs. Appendix B now gives the fourteen graph codes and surviving triangles. The period claim there still requires the stated hypothesis.
+
+**Extended graph permanent.** For each of the eight completions in Section 7, coefficient extraction over the integers and direct summation over finite fields agreed at 3, 5 and 7. An alternative choice of deleted vertex and omitted row preserved the squares. The mod-7 result is a test of the third Martin invariant by the theorem of Panzer and Yeats. It adds a precise conflict with Crump’s conjecture at 13 loops, without deciding the period comparison. These checks and the AI-assisted review do not constitute independent human peer review.
+
 ## Release recommendation
 
-Lead with the 18-loop theorem, credit the 13-loop observation and keep the 107-loop construction explicitly conditional. The finite checks passed, and a negative control deleting one edge in a temporary copy was rejected. Before public submission, confirm the author line and obtain a specialist reading of Sections 4–5. No priority claim is needed.
+Lead with the 18-loop theorem, credit the 13-loop observation and keep the 107-loop construction explicitly conditional. The finite checks passed, and a negative control deleting one edge in a temporary copy was rejected. The contributor reports that no part has been checked and understood by a human. A specialist review of Sections 4–5 remains advisable. No priority claim is needed.
