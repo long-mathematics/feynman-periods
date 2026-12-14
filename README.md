@@ -1,0 +1,16 @@
+# Feynman periods
+
+Research on algebraic relations among individual graph integrals and combinations that survive in physical observables. The first example is the two-loop equal-mass sunrise in two dimensions.
+
+* [Sunrise](sunrise/README.md) fixes a normalization, derives a convergent expansion and gives a one-dimensional benchmark. The arithmetic independence question is open here.
+* [Gravitational scattering](gravity/README.md) records the fifth post-Minkowskian problem and the cancellation test for observables.
+
+## Questions recovered from the physics survey
+
+1. At algebraic kinematics, which numerical relations between convergent graph integrals follow from the period comparison? Identify the relative cohomology and the framed classes for each amplitude. Compute the stabilizer of the selected coordinates before using any dimension bound.
+2. For varying kinematics, how large is the image of monodromy on these coordinates after adjoining fixed periods? For the sunrise and higher loops, test which mixed extensions survive by computing Lie brackets and their action on the chosen classes.
+3. For several graph geometries, determine their common quotients and the effect on joint independence. Test completeness of numerical cosmic Galois relations. Specify the field of constants in each statement.
+
+The general period and projection arguments live in [relative-schanuel](https://github.com/long-mathematics/relative-schanuel). At an algebraic point an ordinary graph period already lies in the field of ordinary periods. A relative bound over that field alone contributes no absolute transcendence degree.
+
+The fixed Bessel moment matrices belong to [bessel-moments](https://github.com/long-mathematics/bessel-moments). Questions about which scalar graph periods occur as coaction factors belong to [cosmic-galois-coaction](https://github.com/long-mathematics/cosmic-galois-coaction).
