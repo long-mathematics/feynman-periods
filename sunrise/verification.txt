@@ -1,0 +1,7 @@
+PASS: blow-up chart, inverse map and two-form Jacobian
+PASS: discriminant, j, exact differential and reciprocal operator
+PASS: symmetric cube relation and endpoint term -6
+PASS: torus moments and Wronskian through degree 79
+PASS: j(2)=-15625/28, j(4)=357911/2160, j(3)=0 and 164 primes
+S(2) in [2612149086665525718110138001958250970398258547, 2612149086665525718110138001958250970398258548] * 10^-45
+S'(2) in [157530804329488880455845509922387053151122316, 157530804329488880455845509922387053151122317] * 10^-45

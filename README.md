@@ -2,7 +2,7 @@
 
 Research on algebraic relations among individual graph integrals and combinations that survive in physical observables. The first example is the two-loop equal-mass sunrise in two dimensions.
 
-* [Sunrise](sunrise/README.md) fixes a normalization, derives a convergent expansion and gives a one-dimensional benchmark. The arithmetic independence question is open here.
+* [Sunrise](sunrise/README.md) includes a [research draft](sunrise/sunrise.pdf) proving real non-splitting at every smooth fiber and functional independence of the amplitude and its derivative. Numerical algebraic independence at algebraic parameters is conditional on OpenAI’s finite-precision comparison theorem. The [checks](sunrise/verification.txt) include rational enclosures at $s=2$.
 * [Gravitational scattering](gravity/README.md) records the fifth post-Minkowskian problem and the cancellation test for observables.
 
 ## Questions recovered from the physics survey
