@@ -2,6 +2,24 @@
 
 This repository studies when Feynman integrals satisfy algebraic relations, which graph invariants can detect equal periods, and which combinations of integrals survive in physical observables.
 
+## Rank sequences and tropical corrections
+
+**[Rank sequences and tropical corrections to the Hepp bound](tropical-corrections/tropical.pdf)**
+
+Christopher D. Long · Submitted to Hexagon · 15 December 2026 UTC · `2612.02241v1` (under review) · [Submission record](tropical-corrections/submission.md)
+
+[Results and reproducibility](tropical-corrections/) · [Source](tropical-corrections/tropical.tex) · [Final review](tropical-corrections/final-review/FINAL-REVIEW.md) · [Prior work](tropical-corrections/LITERATURE.md)
+
+How much of a graph integral can be recovered from the ranks of successive edge sets? For binary matroids satisfying the strict convergence inequalities, the distribution of rank sequences determines the Taylor coefficients through degree five at the tropical limit. **Degree five is sharp even for graphs.** For our 18-loop pair, the two functions first differ at degree six,
+
+$$
+J_+(s)-J_-(s)=\frac{8454272}{3}\zeta(3)^2s^6+O(s^7).
+$$
+
+Section 5 and Appendix A evaluate the same six-edge integral by two methods. The appendix uses only absolutely convergent integrals. The sign near zero and the [period inequality at one](hepp-bound/hepp-bound.pdf) have separate proofs.
+
+The manuscript is primarily AI-generated. The contributor reports that no part has been checked and understood by a human.
+
 ## Sparse reconstruction
 
 **[Sparse reconstruction of Laurent polynomial periods and Mellin integrals](sparse-reconstruction/sparse.pdf)**
@@ -32,7 +50,7 @@ Separate [follow-up notes](hepp-bound/followup/) give an argument recovering the
 
 **[Research priorities and proposed papers](hepp-bound/followup/research.md)**
 
-The next goal after sparse reconstruction is a finite certificate for comparing Martin sequences, starting with the eight-loop pairs. The other two directions are [tropical corrections from rank sequences](hepp-bound/followup/tropical.md) and [an arithmetic obstruction at 3](hepp-bound/followup/diagonal.md) in a polynomial model. The notes distinguish the proofs and exact computations from the open graph questions.
+The next goal after sparse reconstruction is a finite certificate for comparing Martin sequences, starting with the eight-loop pairs. The [tropical corrections paper](tropical-corrections/) raises a second question about which statistics of six-element minors suffice in general. The [arithmetic obstruction at 3](hepp-bound/followup/diagonal.md) concerns a polynomial model. The notes distinguish the proofs and exact computations from the open graph questions.
 
 ## Equal-mass sunrise
 

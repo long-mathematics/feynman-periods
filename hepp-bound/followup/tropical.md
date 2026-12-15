@@ -1,5 +1,7 @@
 # Two eight-loop tests and the first corrections to the Hepp bound
 
+The [full paper](../../tropical-corrections/) extends this preliminary calculation. It resolves the question of sharpness left at the end of this note and gives an explicit local remainder estimate.
+
 For the [Mellin family](README.md) put $J(s)=s^{m-1}I(s)$. Equivalently the interpolated period with denominator $(\sum_T x_{\bar T}^{\beta})^{2/\beta}$ is $J(1/\beta)$ by changing variables. In particular $J(0)=H$ by continuity, and $J(1)=P$.
 
 [Chakraborty et al., equation (8.20)](https://arxiv.org/pdf/2604.25739v2#page=27) list two conjectural eight-loop period equalities. We get the following exact agreement **through cubic order at zero**.
@@ -94,3 +96,5 @@ R_{33}+R_{411}+R_{222}=R_{42}+2R_{321}.
 $$
 
 The corresponding products of basis counts have ratio $9\cdot9\cdot12/(8\cdot11^2)=243/242$. This is an obstruction to the linear reconstruction argument. It does not establish a nonzero integrated sixth-order difference for the 18-loop pair.
+
+For the [18-loop example](../), the paper now establishes the nonzero integrated difference. In the notation of its Section 4, the coefficient is $(32/3)\zeta(3)^2(A_D-A_S)^2$ with $A_D-A_S=-514$. See [Sections 4–6 and Appendix A](../../tropical-corrections/tropical.pdf) and the [verification programs](../../tropical-corrections/).

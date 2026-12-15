@@ -29,7 +29,7 @@ These AI-generated notes are separate from the Hexagon paper.
 - [Sparse uniqueness](followup/sparse.md) extends the reconstruction argument to positive Laurent polynomials with specified support conditions. This limits the possible coincidences of the Mellin families for all three 13-loop pairs.
 - [A divisibility obstruction at 3](followup/diagonal.md) gives a polynomial example outside the graph class and a proof covering every multiplier in the test.
 - [Reconstruction from the Martin sequence](followup/) gives a proof of the equivalence with equality of the full Mellin family and a deduction for the five-twist. The note credits the earlier announcement by Panzer and Yeats with Brown.
-- [Tropical corrections](followup/tropical.md) explains the universal quadratic term and checks the cubic coefficient for all 40 vertex deletions of the four completions in two conjectured eight-loop identities. Equality at the physical parameter remains open here. For the 18-loop pair, the rank-sequence argument gives agreement through fifth order at the tropical limit.
+- [Rank sequences and tropical corrections](../tropical-corrections/) proves that rank-word determination is sharp at degree five. For the 18-loop pair it computes the first nonzero difference at degree six. The [earlier note](followup/tropical.md) covers all 40 vertex deletions in two eight-loop comparisons. Equality at the physical point remains open for those pairs.
 
 To reproduce the follow-up computations separately, run the following from this directory with Python 3.10 or later.
 

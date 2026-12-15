@@ -10,7 +10,7 @@ These follow-up notes are separate from [the 18-loop counterexample](https://hex
 
 * [Sparse uniqueness](sparse.md) extends the argument to positive Laurent polynomials under explicit lattice and interior hypotheses. Agreement at infinitely many indices suffices. Distinct families have only finitely many positive crossings.
 * [An arithmetic obstruction at 3](diagonal.md) gives an all-index divisibility result for a polynomial model outside the graph class.
-* [Cubic correction and rank sequences](tropical.md) gives exact results for two conjectured eight-loop identities, with a proof of agreement through fifth order for graphs with identical rank-sequence counts.
+* [Rank sequences and tropical corrections](../../tropical-corrections/) computes the first difference of the 18-loop pair at degree six and includes two proofs of the local integral. The [preliminary calculations](tropical.md) explain the cubic agreement for two proposed eight-loop identities.
 
 **Verification status.** These are AI-generated research notes with written arguments and reproducible finite checks. No human or formal verification of the proofs is claimed.
 
