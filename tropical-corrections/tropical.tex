@@ -1,0 +1,524 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs,tikz,lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.12in,headheight=14pt,headsep=17pt]{geometry}
+\usepackage{xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{143E58}
+\definecolor{link}{HTML}{145C76}
+\usepackage[colorlinks=true,allcolors=link,bookmarksnumbered=true,
+ pdftitle={Rank sequences and tropical corrections to the Hepp bound},
+ pdfauthor={Christopher D. Long}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Tropical corrections to the Hepp bound}
+\fancyhead[R]{\small\color{ink}Christopher D. Long}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2em}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\begin{document}
+\thispagestyle{plain}
+\newcommand{\G}{\mathcal G}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\D}{\mathsf D}
+\newcommand{\Ser}{\mathsf S}
+\newcommand{\om}{\omega}
+\newcommand{\wt}{w}
+\newcommand{\PP}{\mathcal P}
+\begin{center}
+{\LARGE\bfseries\color{ink} Rank sequences and tropical corrections\\[4pt] to the Hepp bound\par}
+\vspace{11pt}
+{\large Christopher D. Long\par}
+\end{center}
+
+\begin{abstract}
+The Hepp bound is the constant term of a normalized Mellin integral and is determined by the distribution of rank sequences of edge orders. How far does this determination extend? For binary matroids satisfying strict convergence inequalities we prove that it extends through degree five, and that this is sharp even for graphs. For two eighteen-loop graphs with the same rank-sequence counts, the leading term of the difference is $8454272\,\zeta(3)^2s^6/3$. We localize Taylor coefficients on consecutive minors, evaluate a signed six-edge integral by beta integrals and express the sixth-order difference for a family of three-terminal gluings as a square. We also give the universal quadratic correction, a rank-sequence formula for the cubic correction and exact computations for two pairs of eight-loop graphs.
+\end{abstract}
+
+\section{The question}
+
+In an ordered sector of a graph integral, replacing the sum over trees by its largest monomial gives a rational number after integration. Summing over sectors gives the Hepp bound. The rank of each initial segment tells us the largest monomial. It need not tell us which other trees come close to it. We ask at what order this distinction first matters in the expansion about the tropical limit.
+
+Let $M$ be a matroid on $E$, with $m=|E|$, rank function $r$, $0<r(E)=h<m$ and $\lambda=m/h$. Assume
+\begin{equation}\label{strict}
+ \om(U)=\lambda r(U)-|U|>0\qquad(\varnothing\ne U\subsetneq E).
+\end{equation}
+Write $B_M(x)=\sum_T\prod_{e\in T}x_e$, summing over bases. Define
+\begin{equation}\label{J}
+ J_M(s)=s^{m-1}\int_{x_{e_*}=1,\ x_e>0}
+ \frac{\prod_e x_e^s}{B_M(x)^{\lambda s}}
+ \prod_{e\ne e_*}\frac{\dd x_e}{x_e},\qquad s>0 .
+\end{equation}
+The integrand is invariant under common rescaling. Changing the fixed edge subtracts one log coordinate from all the others and has absolute determinant one. For a connected graph, bases are spanning trees. When $m=2h$, the loop number is $h$ and inversion of all variables replaces $B_M$ by the complementary tree polynomial in the same formula. Thus $J_M(1)$ is the usual four-dimensional scalar graph period in projective normalization.
+
+For an order $\sigma$ let $U_j$ consist of its first $j$ elements and let $d_j=r(U_j)-r(U_{j-1})$. Derksen's invariant $\G(M)$ counts the occurrences of each binary word $d_1\cdots d_m$ over all $m!$ orders. Set
+\begin{equation}\label{H}
+ \om_j=\om(U_j),\quad w_\sigma=\prod_{j=1}^{m-1}\om_j^{-1},
+ \qquad H_M=\sum_\sigma w_\sigma .
+\end{equation}
+This convention uses the basis polynomial. For $m=2h$ it gives Panzer's unit-index Hepp bound. In other ranks it corresponds to the complementary polynomial of the dual.
+
+\begin{theorem}\label{main}
+The function $J_M$ extends holomorphically across zero, with
+\[
+ \frac{J_M(s)}{H_M}=1-\frac{\lambda(m-h)}2\zeta(2)s^2+C_M\zeta(3)s^3+O(s^4).
+\]
+The rational number $C_M$ is given by \eqref{cubic}. For binary matroids satisfying \eqref{strict}, each coefficient of $J_M$ through degree five is a linear functional of $\G(M)$ at fixed $m,h$. Degree five is optimal. The graphic matroids $M_+,M_-$ defined in Section~\ref{example} satisfy \eqref{strict}, have $m=36$, $h=18$, and $\G(M_+)=\G(M_-)$, but
+\begin{equation}\label{sharp}
+ J_{M_+}(s)-J_{M_-}(s)=\frac{8454272}{3}\zeta(3)^2s^6+O(s^7).
+\end{equation}
+\end{theorem}
+
+The order in \eqref{sharp} is exact. In particular the difference is positive for all sufficiently small positive $s$. Extrapolation to $s=1$ is unnecessary for sharpness and would require more information. The strict period inequality for these graphs has a separate proof \cite{long}.
+
+\subsection{Relation to previous work}
+
+Panzer \cite[Eq.~(2.2), Lemma~2.43]{pan} established the tropical limit and its evaluation from rank sequences. The decomposition of rank words at a prescribed cut is Derksen's coproduct identity \cite[Lemma~7.2]{der}. See also Derksen and Fink on valuative invariants \cite[Theorem~1.4]{df} and Bonin and Kung on the equivalent catenary data \cite{bk}. We use the coproduct to recover joint counts of small minors. The linear functionals in Theorem~\ref{main} agree with Taylor coefficients on the indicated class. We make no assertion about a valuation of the integral on all matroids.
+
+Arkani-Hamed, He and Lam \cite[p.~54]{ahl} ask about the higher coefficients of stringy integrals. Fixing one coordinate in \eqref{J} gives a one-polynomial instance of their framework. Borinsky \cite{bor} studies the simultaneous scaling of dimension and propagator powers in field theory. Benedetti \cite[p.~23]{ben} asks how to compute corrections at nonzero deformation parameter. Our expansion concerns individual convergent projective integrals. It does not address renormalization or summation over graphs.
+
+The example, its rank bijection and the distinction of its physical periods come from \cite{long}. A preliminary project note \cite{note} contains the active-gap argument, the first two nonconstant coefficients for $\lambda=2$, the eight-loop tests and the fifth-order bound. Its six-element rank relation only obstructs a linear inversion. To prove sharpness one must show that the discrepancy survives integration and the sum over the surrounding graph. Sections~\ref{rotor}--\ref{example} do both.
+
+\section{Ordered sectors and small minors}\label{sectors}
+
+We use the elementary rank description of a matroid. Rank is integer valued, starts at zero, has increments zero or one and is submodular. A basis is a set of size and rank $h$. Submodularity says that an element giving no increase on a set gives no increase on any larger set. Greedily accepting each increase therefore gives a basis meeting every prefix $U_j$ in exactly $r(U_j)$ elements.
+
+On the sector $x_{\sigma(1)}\ge\cdots\ge x_{\sigma(m)}$, fix the first coordinate to one and put $t_j=x_{\sigma(j+1)}/x_{\sigma(j)}$. In logarithmic coordinates this triangular substitution has absolute determinant one. Dividing $B_M$ by the greedy monomial gives
+\begin{equation}\label{Q}
+ Q(t)=\sum_T\prod_{j<m} t_j^{\,r(U_j)-|T\cap U_j|},\qquad 1\le Q(t)\le B_M(\mathbf1).
+\end{equation}
+All exponents are nonnegative. Only the greedy basis gives the constant term. Consequently the sector contributes
+\[
+ s^{m-1}\int_{[0,1]^{m-1}} Q(t)^{-\lambda s}
+ \prod_{j<m}t_j^{s\om_j}\frac{\dd t_j}{t_j}.
+\]
+This proves convergence for positive $s$. The term obtained by setting $Q=1$ is $w_\sigma$.
+
+\subsection{Which gaps contribute?}
+
+Write $I=\{1,\ldots,m-1\}$ and $Q_C$ for $Q$ with all variables outside $C$ zero. For $A\subseteq I$ put
+\[
+ D_A(b;t)=\sum_{C\subseteq A}(-1)^{|A|-|C|}Q_C(t)^{-b}.
+\]
+Summing over $A$ recovers $Q^{-b}$. Integrating out the unused gaps gives the exact contribution of $A$ to the sector,
+\begin{equation}\label{active}
+ s^{|A|}\prod_{j\notin A}\om_j^{-1}
+ \int_{[0,1]^A} D_A(\lambda s;t)\prod_{j\in A}t_j^{s\om_j}\frac{\dd t_j}{t_j}.
+\end{equation}
+All gap complements here are taken in $I$. For $A=\varnothing$ the integral is one.
+
+For $A\ne\varnothing$, the difference $D_A$ is the integral over the box $[0,t_A]$ of the derivative of $Q_A^{-b}$ taken once in each active variable. The derivative is entire in $b$, vanishes at zero and is uniformly bounded on the cube for $b$ in compact sets. Thus $|D_A|\le C|b|\prod_{j\in A}t_j$ near zero. The integral in \eqref{active} is holomorphic whenever $\Re(s\om_j)>-1$ for every active $j$, by uniform domination on compact subsets. This also justifies differentiation under the integral, including the resulting powers of logarithms.
+
+Cut the ordered list at all gaps outside $A$. A block $V$ after a prefix $U$ carries the minor with rank
+\[
+ r_{U,V}(W)=r(U\cup W)-r(U),\qquad W\subseteq V .
+\]
+A basis surviving the cuts has full prefix rank at each cut. It consists of one basis of each successive minor. Conversely these choices combine freely, since a basis of the preceding prefix spans that prefix even after adjoining further elements. Substitution in \eqref{Q} gives a product of block polynomials. Further zeroing any internal gaps preserves the product, so $D_A$ factors over blocks as well. Singleton blocks give one. If $A$ has $c$ nonempty runs of consecutive gaps, then \eqref{active} begins at order
+\begin{equation}\label{order}
+ |A|+c=\text{total size of the nonsingleton blocks}.
+\end{equation}
+In particular there is no linear coefficient. This is also an all-orders rule. To compute through degree $k$, retain the patterns of cost at most $k$ and differentiate their convergent integrals at zero.
+
+For an explicit local error estimate, let $0<\rho<1/W$ where $W=\max_{\varnothing\ne U\subsetneq E}\om(U)$. Put $B=B_M(\mathbf 1)$ and, for $k\ge0$, set
+\[
+ P_k=B^{\lambda\rho}\sum_{i=0}^k \genfrac{\{}{\}}{0pt}{}{k}{i}
+   (\lambda\rho)^{\overline i}(Bm^k)^i ,
+\]
+where the braces count partitions into $i$ nonempty sets and the superscript denotes a rising factorial. On $|s|=\rho$ the mixed derivative of order $k$ used above is bounded by $P_k$. Indeed, the chain rule groups derivatives by set partitions, $Q_A\ge1$, and each differentiated polynomial is bounded by $Bm^k$. Thus on this circle $|J_M|$ is bounded by
+\[
+ D_\rho=\sum_\sigma\sum_{A\subseteq I}
+ P_{|A|}\left(\frac{\rho}{1-\rho W}\right)^{|A|}
+ \prod_{j\notin A}\om_j^{-1}.
+\]
+Cauchy's estimate bounds the error after degree $k$ by $D_\rho(|s|/\rho)^{k+1}/(1-|s|/\rho)$ for $|s|<\rho$. This crude bound certifies a neighborhood of zero and is not intended for evaluating a period at one.
+
+\subsection{Recovering the block types}
+
+A binary matroid is represented by columns over $\mathbb F_2$, with rank given by linear span. Its minors are binary by restriction and passage to quotient spaces. Graphic matroids are binary by using incidence columns, since forests give independent columns and cycles give dependencies.
+
+\begin{lemma}\label{small}
+At fixed size at most five and fixed rank, the rank-word counts of the isomorphism classes of binary matroids are linearly independent over $\mathbb Q$.
+\end{lemma}
+\begin{proof}
+A loop is in no basis and a coloop is in every basis. They give initial zeros and final ones when placed first and last. In a putative nonzero relation choose a maximal pair $(l,c)$ of loop and coloop counts in the coordinatewise order among its nonzero terms. Restrict to words starting with $l$ zeros and ending with $c$ ones. The first $l$ elements must be loops. Removing the last $c$ lowers rank by $c$, so all must be coloops. Only the chosen pair survives and stripping those positions yields $l!c!$ times the relation on the cores. These remain distinct, since loops and coloops split off as direct summands.
+
+For loopless, coloopless cores, duality interchanges rank and corank and reverses and complements words. Indeed the dual has bases complementary to bases, with rank $r^*(S)=|S|-h+r(E\setminus S)$, and is represented by the orthogonal row space. We may assume rank at most two. The empty core and rank one are immediate. In rank two the three possible nonzero columns give parallel classes. Two classes must each have size at least two to avoid coloops. The possible lists of sizes at sizes three, four and five are
+\[
+ (111),\qquad (22),(211),\qquad (32),(311),(221).
+\]
+The number of words counted with multiplicity whose first $j$ elements span rank one is $(m-j)!\sum_i(\lambda_i)_j$, where $\lambda_i$ are the class sizes and $(x)_j$ is a falling factorial. These linear statistics recover the numbers of classes of each size by triangular inversion. At size four the vectors of counts of classes of sizes one and two are $(0,2),(2,1)$. At size five the rows $(0,1,1),(2,0,1),(1,2,0)$ have determinant $5$. This proves independence.
+\end{proof}
+
+Fix the cuts, and group orders by the ranks of the blocks, including singletons. For each ordered partition of the ground set into those blocks, all internal orders give the tensor product of their word-count vectors, since each earlier block enters the next minor only as a set. The sum of these tensors is read from $\G(M)$ by splitting each word at the cuts. If each block has size at most five, Lemma~\ref{small} and the independence of tensor products of independent lists recover the number of ordered partitions of every tuple of minor types. This recovery is linear, by applying left inverses to the individual factors.
+
+For each tuple the sum of \eqref{active} over internal orders is determined. Indeed the local polynomials are intrinsic to the ordered minors and the heights follow from the concatenated increments. This proves the fifth-order assertion by \eqref{order}. At degree six the only pattern still to be compared is a single block of six with singletons elsewhere. Even a pattern with several smaller blocks of total size six is already covered.
+
+\section{Explicit corrections through degree three}\label{low}
+
+Define a score $a$ on triples by
+\[
+\begin{array}{c|rrrr}
+v&100,110&010,101&001,011&000,111\\\hline
+a(v)&13&-8&-5&0 .
+\end{array}
+\]
+With $\om_0=\om_m=0$, the formula in Theorem~\ref{main} is
+\begin{equation}\label{cubic}
+\begin{split}
+ H_M C_M=\sum_\sigma w_\sigma\bigg[&
+ \sum_{j=1}^{m-1}\om_j(d_j-d_{j+1})
+ \left(\frac{3\lambda}{4}(\om_{j-1}+\lambda-1)+\frac{\lambda^2}{8}\right)\\
+ &-\frac{\lambda}{24}\sum_{j=1}^{m-2}
+ \om_j\om_{j+1}a(d_jd_{j+1}d_{j+2})\bigg].
+\end{split}
+\end{equation}
+
+\subsection{Two elements}
+A block with one active gap gives $Q=1$ or $1+t$. Let $E_j$ indicate the second case, in which both elements are bases of the rank-one minor. For $L(u)=\log(1+e^{-u})$ we need
+\begin{equation}\label{L}
+ \int_0^\infty L\,\dd u=\frac{\zeta(2)}2,\quad
+ \int_0^\infty uL\,\dd u=\frac{3\zeta(3)}4,\quad
+ \int_0^\infty L^2\,\dd u=\frac{\zeta(3)}4.
+\end{equation}
+The first two follow by integrating the logarithm series, with summable integrated absolute values. To see the third, split the beta integral at one and use inversion in the upper half,
+\[
+ s\int_0^1 t^{s-1}(1+t)^{-2s}\dd t
+ =\frac{\Gamma(1+s)^2}{\Gamma(1+2s)}.
+\]
+The Euler product gives $\log\Gamma(1+z)=-\gamma z+\sum_{k\ge2}(-1)^k\zeta(k)z^k/k$ for $|z|<1$. Thus the cubic coefficient is $2\zeta(3)$. Subtract the constant contribution on the left and put $t=e^{-u}$. The same coefficient is $2\int_0^\infty (uL+L^2)\dd u$, as asserted.
+
+It follows from \eqref{active} that the terms at degrees two and three from gap $j$, divided by $w_\sigma$, are
+\[
+ E_j\om_j\left[-\frac{\lambda}{2}\zeta(2)s^2+
+ \left(\frac{3\lambda\om_j}{4}+\frac{\lambda^2}{8}\right)\zeta(3)s^3\right].
+\]
+When $E_j=1$, the inner $\om_j$ equals $\om_{j-1}+\lambda-1$. Make this replacement first. In the resulting sum $w_\sigma\om_j$ cancels the internal denominator. Under exchange of the two elements the other factors are fixed. Hence $E_j$ can be replaced by $d_j-d_{j+1}$ in the sum. A unique basis of size one gives opposite signs, two choices always give $10$, and ranks zero and two give zero. Finally
+\[
+ \sum_{j<m}\om_j(d_j-d_{j+1})=\sum_{j=1}^m(\lambda d_j-1)d_j=m-h .
+\]
+This proves the quadratic formula.
+
+\subsection{Three elements}
+Only two adjacent gaps remain. Write $b_j\zeta(3)$ for the double integral of $\log Q_{12}-\log Q_1-\log Q_2$ against $\dd t_1\dd t_2/(t_1t_2)$ in the local coordinates. Its contribution to the cubic coefficient is $-\lambda w_\sigma\om_j\om_{j+1}b_j\zeta(3)$. In rank one the choices are the nonloops. With two choices in the extreme positions the integrand before the measure is $\log(1+t_1t_2)$, giving $b_j=3/4$ by the logarithm series. With three choices it is $\log(1+t_1+t_1t_2)-\log(1+t_1)$. In all remaining rank-one cases it vanishes. Rank two gives the reversed cases by complementing the basis and reversing the order, which reverses the gaps in \eqref{Q}. Ranks zero and three give zero.
+
+For three choices split the projective Dirichlet integral into six equal sectors,
+\[
+ 2s^2\int_0^1\!\!\int_0^1
+ t_1^{2s-1}t_2^{s-1}(1+t_1+t_1t_2)^{-3s}\dd t_1\dd t_2
+ =\frac{\Gamma(1+s)^3}{\Gamma(1+3s)} .
+\]
+Indeed one can integrate $\prod_{i=1}^3 x_i^{s-1}e^{-x_i}$ over the positive octant, ordering the variables and integrating out the largest scale. The cubic coefficient in units of $\zeta(3)$ is $8$. The one-gap term from \eqref{L} gives $3\cdot 2^2\cdot 3/4+9\cdot 2/8=45/4$. The remaining term is $-6b_j$, so $b_j=13/24$.
+
+Both internal denominators cancel. Over the six orders of a fixed rank-one block with three, two or one choices, the multiplicities of $100,010,001$ are respectively $(6,0,0),(4,2,0),(2,2,2)$. The totals of $24b_j$ are $78,36,0$, the same as the totals of $a$. Reverse complementation preserves the score. This proves \eqref{cubic}.
+
+\begin{example}
+For rank one with $m$ nonloops, the same Dirichlet argument gives $J_M(s)/H_M=\Gamma(1+s)^m/\Gamma(1+ms)$. The first two corrections are $-m(m-1)\zeta(2)/2$ and $(m^3-m)\zeta(3)/3$, providing a check on the scaling.
+\end{example}
+
+\section{Why six edges can distinguish a gluing}\label{rotor}
+
+Let $R$ be a connected graph with three ordered terminals $1,2,3$ and an automorphism cycling them. Glue two copies by sending the terminals of the second to those of the first by $p\in S_3$. Denote the graph by $G_p$. Suppose $R$ has $n$ edges, $\om_R(E_R)=2$ for $\om_R(U)=2r_R(U)-|U|$, and the gluings satisfy \eqref{strict} with $\lambda=2$. Write $J_+$ and $J_-$ for the two functions, indexed by the parity of $p$. All gluings of one parity are isomorphic. Consequently
+\begin{equation}\label{alt}
+ J_+-J_-=\frac13\sum_{p\in S_3}\sgn(p)J_{G_p}.
+\end{equation}
+
+For an edge set in a half, record its rank and the partition of the terminals by connectivity. These data in the two halves determine the joint rank. In fact the span of edge differences in each half consists of vectors with zero sum on each component, as is seen by telescoping along paths. The two spans intersect in vectors supported on the terminals with zero sum on each block of both partitions, after applying $p$. Joint rank is the sum of ranks less this intersection dimension. The dimension is zero if either partition is discrete and two if both are indiscrete.
+
+For any fixed edge order in the union, the second half has at most one particular two-terminal block along its increasing chain of partitions. Transposing the two elements of that block preserves every partition in the chain. If no such block occurs, any transposition works. Pairing $p$ with its composition with this transposition shows that every word cancels in the alternating sum. Hence $\G(G_+)=\G(G_-)$. This is the rank argument of \cite{long} in signed form. The classical rotor construction also preserves the Tutte polynomial \cite{tutte}.
+
+\subsection{The two local shapes}
+
+By Section~\ref{sectors} it remains at degree six to consider a single six-edge block. Fix its edge set and all orders outside. In each half let $U$ be the edges preceding the block and $V$ the block edges there. We need the partition for every outside prefix and for $U\cup W$ with $W\subseteq V$. These partitions and the half ranks determine both the outside weights and the full rank table of the joint block minor.
+
+If in one half there is at most one two-terminal block among all these partitions, an odd transposition again pairs the gluings with identical contributions. In particular a surviving half must have discrete partition at $U$ and indiscrete partition at $U\cup V$. Otherwise nesting allows at most one pair. With just two edges in $V$, the only way to join the terminals after contracting $U$ is a path through the three terminals. Interchanging its ends and its edges is an odd symmetry, and we sum over every internal order. Thus each half needs at least three edges, forcing a split of three and three.
+
+After contraction, a minimal tree joining the terminals uses two or three of these edges. If two, the extra edge is a loop, a bridge to an outside component, a third side of the triangle or a duplicate path edge. A loop or an extra edge to the outside makes no change to terminal connectivity and gives a loop or coloop in the block. The path reversal still cancels. A triangle admits every terminal permutation. For three necessary edges the tree is a star with three terminal leaves or a path with one side subdivided. The star cancels. The two remaining cases are shown in Figure~\ref{shapes}. Each specifies a unique ordered triple $(a,b,c)$, the edge $ab$ being single and the link $bc$ doubled or subdivided.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.9,thick,draw=ink,
+ port/.style={circle,draw=ink,fill=white,minimum size=6mm,inner sep=0pt}]
+\foreach \x/\lab in {0/{\D},7/{\Ser}}{
+\begin{scope}[shift={(\x,0)}]
+\node at (-1,0) {$\lab$};
+\draw (0,0)--(1.6,0);
+\foreach \i/\t in {0/a,1.6/b,4/c} \node[port] (\t\x) at (\i,0) {$\t$};
+\end{scope}}
+\draw (b0) to[bend left=26] (c0) (b0) to[bend right=26] (c0);
+\draw (b7)--(c7);
+\fill[ink] (9.8,0) circle (2.6pt);
+\end{tikzpicture}
+\caption{Ordered terminals of a surviving half. The internal vertex of $\Ser$ is distinct from all terminal components.}\label{shapes}
+\end{figure}
+
+\subsection{The weight of a half}
+
+Since the two preceding partitions are discrete, contracting both prefixes identifies no two terminals. Restricting to the block therefore gives exactly the gluing of its two contracted shapes, up to isolated vertices. For each surviving choice put $T=U\cup V$ and define
+\begin{align}
+ F(\varnothing)&=1,& F(U)&=\frac{\sum_{e\in U}F(U-e)}{\om_R(U)}
+       &&\text{for nonempty discrete prefixes},\label{pre}\\
+ K(E_R)&=1,& K(T)&=\frac{\sum_{e\notin T}K(T+e)}{\om_R(T)-2}
+       &&\text{for proper indiscrete prefixes}.\label{post}
+\end{align}
+Here $U-e$ removes $e$ and $T+e$ adjoins it. The denominators are positive by taking the opposite half empty in \eqref{pre} and full in \eqref{post}. Put $\eta_{\D}=1,\ \eta_{\Ser}=-1$ and define
+\begin{equation}\label{A}
+ A_X=\sum_{\substack{U,V\ \mathrm{disjoint}\\\mathrm{shape}\ X}}
+   \sgn(a,b,c) F(U)K(U\cup V),\qquad X\in\{\D,\Ser\}.
+\end{equation}
+Here the sign is relative to the given ordering of the terminals. Each choice of sets occurs once.
+
+The outside weights factor between halves after summing interleavings. Before the block, the joint height is the sum of the two heights. After it, the two-dimensional intersection subtracts four from the sum of heights, so add the shifted heights $\om_R-2$. For two fixed internal lists with heights $x_i,y_j$ and $x_0=y_0=0$, the sum of products of reciprocal heights over shuffles ending at $(i,j)$ obeys
+\[
+ W_{ij}=(W_{i-1,j}+W_{i,j-1})/(x_i+y_j)
+\]
+with missing terms zero and $W_{00}=1$. Induction gives $\prod_{u=1}^i x_u^{-1}\prod_{v=1}^j y_v^{-1}$. Use this first forwards and then backwards from the full graph. The heights immediately before and after the six-edge block, when present, are included. The five internal heights have canceled in \eqref{active}.
+
+\subsection{The local constant}
+
+For a six-element matroid $N$ define
+\[
+ L(N)=\sum_{\sigma}\int_{[0,1]^5}
+ \sum_{C\subseteq I}(-1)^{5-|C|}\log Q_C(t)\prod_{j=1}^5\frac{\dd t_j}{t_j},
+ \qquad I=\{1,\ldots,5\}.
+\]
+This is an ordinary absolutely convergent integral of the combined integrand by the mixed derivative estimate. No strict inequalities are needed for $N$. Write $N_p(X,Y)$ for the graph matroid obtained from the two shapes on their ordered terminals by gluing the second by $p$.
+\begin{lemma}\label{local}
+For $X,Y\in\{\D,\Ser\}$,
+\[
+ \sum_{p\in S_3}\sgn(p)L(N_p(X,Y))=-16\eta_X\eta_Y\zeta(3)^2.
+\]
+\end{lemma}
+We prove the lemma in Section~\ref{gamma}. It has the following consequence.
+\begin{theorem}\label{square}
+Under the hypotheses on $R$,
+\[
+ J_+(s)-J_-(s)=\frac{32}{3}\zeta(3)^2 (A_{\D}-A_{\Ser})^2s^6+O(s^7).
+\]
+\end{theorem}
+\begin{proof}
+The degree-six term of \eqref{active} on a six-edge block uses the first derivative of $D_I(2s;t)$ at zero. The derivative of the measure factor contributes nothing since $D_I(0;t)=0$. Summation over the $6!$ internal orders gives $-2L(N)$ times the outside weight. Reordering the terminals to put each shape in its displayed order changes the alternating sum by the product of their two signs. By \eqref{alt}, Lemma~\ref{local} and the shuffle computation, the answer in units of $\zeta(3)^2$ is
+\[
+ \frac{-2}{3}(-16)\sum_{X,Y}\eta_X\eta_Y A_X A_Y .
+\]
+This proves the formula.
+\end{proof}
+
+\section{Evaluation of the alternating integral}\label{gamma}
+
+We introduce exponents to evaluate the signed sum in Lemma~\ref{local}. The issue is that some of its summands correspond to disconnected matroids and others have different convergence regions. We first give a common sector prescription and show exactly which part of it is needed.
+
+\subsection{Isolating the full difference}
+
+Let $q=r_N(E)$ and impose $\sum_{i=1}^6 a_i=qb$. On each order put
+\[
+ u_j=b\,r_N(U_j)-\sum_{i\in U_j}a_i .
+\]
+Define the following meromorphic function near the origin of this hyperplane,
+\begin{equation}\label{regular}
+ \Phi_N(a,b)=
+ \sum_\sigma\sum_{A\subseteq I}
+ \left(\prod_{j\notin A}\frac1{u_j}\right)
+ \int_{[0,1]^A}D_A(b;t)\prod_{j\in A}t_j^{u_j}\frac{\dd t_j}{t_j}.
+\end{equation}
+The integrals in this expression are holomorphic for $\Re u_j>-1$ by Section~\ref{sectors}. For each single order this is the continuation of its integral of $x^a B_N(x)^{-b}$ in projective logarithmic measure, starting in $\Re u_j>0$ for that order. Those inequalities can always be achieved for a single order by prescribing the successive prefix sums. When a joint region exists it therefore gives the ordinary projective integral there.
+
+Let $z$ be a uniformly permuted copy of $(1,1,1,1,1,-5)$ and put
+\[
+ a_i=qb/6+\tau  z_i .
+\]
+Here $\tau$ is a scalar parameter, distinct from the gap coordinates $t_j$. No nonempty proper subset of the $z_i$ sums to zero. Let $\mathbb E$ denote the average over the six placements. For fixed $X,Y$, $q$ is independent of $p$. Consider
+\[
+ \mathcal F(b,\tau)=\sum_p\sgn(p)\,\mathbb E\Phi_{N_p(X,Y)}(a,b).
+\]
+
+For each proper $A\subsetneq I$, its contribution is zero in this sum. Indeed the signed word vector is zero by the chain-of-partitions argument in Section~\ref{rotor}, which requires no cyclic symmetry of the halves when summing over \emph{all} $p$. The blocks have size at most five. Their signed tuple counts therefore vanish by Lemma~\ref{small} and the tensor argument. After averaging the $z_i$, the sum over orders for each tuple is intrinsic to that tuple, since the exponent placements are exchangeable, including across the cuts. This proves cancellation as meromorphic functions.
+
+Only $A=I$ remains. Thus $\mathcal F$ is holomorphic at $(0,0)$ and
+\begin{equation}\label{der}
+ \sum_p\sgn(p)L(N_p(X,Y))=-\partial_b\mathcal F(0,0).
+\end{equation}
+In particular it is legitimate to differentiate at $b=0$ with small $\tau \ne0$ and take the constant term at $\tau=0$. There is no finite-part convention in \eqref{der}.
+
+\subsection{Beta integrals}
+
+For a direct sum of two nonempty matroids, \eqref{regular} is identically zero. To verify this, impose an internal order on each factor and normalize its largest variable to one. The original largest variables have a relative scale $\rho$, the maximum in the first divided by the maximum in the second. With the second maximum fixed, the measure and integrand separate into the two normalized sectors and $\rho^v\dd\rho/\rho$ with $v=\sum_{i\in E_1}a_i-br(E_1)$. The regions $\rho<1$ and $\rho>1$ give $1/v$ and $-1/v$ by continuation. Each region separately is a union of shuffle sectors. To justify the identities before continuation, choose positive real internal gap exponents for both orders and give $v$ the required sign. These parameters are independent, since one may prescribe proper prefix sums within each factor and then the two totals subject to homogeneity. The integrals converge absolutely on the chosen region, so the shuffle sum agrees there. Continuing the two identities gives the cancellation.
+
+For a subdivided side with variables $x,y$, its tree polynomial is $(x+y)$ times the compressed tree polynomial with variable $xy/(x+y)$. This follows by separating trees using both edges from those using just one. If the two exponents are $a_i,a_j$, change variables to $u=xy/(x+y)$ and $v=x/(x+y)$, fixing an unaffected edge as scale. Then $x=u/(1-v)$ and $y=u/v$, with logarithmic measure $(\dd u/u)\dd v/(v(1-v))$. The new exponent and multiplier are
+\begin{equation}\label{series}
+ a_i+a_j-b,\qquad
+ \frac{\Gamma(b-a_i)\Gamma(b-a_j)}{\Gamma(2b-a_i-a_j)} .
+\end{equation}
+After these replacements there are either two or three occupied sides of the terminal triangle. Two sides give a direct sum, already before compression, by splitting at the common vertex. For three sides let $\alpha_i$ be the compressed edge exponents, including those left unchanged, and $Z_k$ their sum on side $k$. Then $\sum_k Z_k=2b$. Summing the parallel variables on each side to $X_k$ gives a Dirichlet factor $\prod_i\Gamma(\alpha_i)/\prod_k\Gamma(Z_k)$. One can fix one side sum to one for this change of scale, since replacing a log scale by itself plus a function of the ratios has unit Jacobian. The remaining polynomial is $X_1X_2+X_2X_3+X_3X_1$. Inversion turns it into the sum of three variables times a monomial. The resulting integral including the parallel factors is
+\begin{equation}\label{triangle}
+ \frac{\prod_i\Gamma(\alpha_i)}{\Gamma(b)}
+ \prod_{k=1}^3\frac{\Gamma(b-Z_k)}{\Gamma(Z_k)} .
+\end{equation}
+Indeed the three inverted exponents are $b-Z_k$ with sum $b$. The projective integral of a negative power of a sum is the gamma product divided by the gamma function of the sum of exponents, by integrating out a common scale against an exponential.
+
+These formulas first hold on a nonempty open convergence region. For small $b>0$ take $Z_k=2b/3$ and divide it positively among the compressed edges. For each split edge of exponent $\alpha$ choose $a_i=a_j=(b+\alpha)/2<b$. All beta and Dirichlet parameters are then positive. The resulting positive integral is finite, so every sector converges and its gap exponents are positive by \eqref{Q}. This proves the identities for \eqref{regular} by meromorphic continuation near zero on the full parameter hyperplane, before inserting our special exponents.
+
+\subsection{The coefficient calculation}
+
+For an occupied triangle let $l$ be the number of subdivisions among $X,Y$. At $b=0$ write $C_k$ for the sum of the original $z_i$ on each side, counting both segments on a subdivided side. Form a list $D$ starting with the three $C_k$ and appending $z_i,z_j,-z_i-z_j$ for each subdivision. Put $R(u)=\Gamma(1-u)/\Gamma(1+u)$. We claim
+\begin{equation}\label{rat}
+ -\left.\partial_b\Phi_N(a,b)\right|_{b=0}
+ =(-1)^l\left(\prod_{i=1}^6\Gamma(\tau z_i)\right)\prod_{d\in D}R(\tau d).
+\end{equation}
+In fact $1/\Gamma(b)$ has a simple zero with derivative one, and the other factors are regular at $b=0$ for small nonzero $\tau$. Each of the three ratios in \eqref{triangle} contributes $-R(\tau C_k)$. Each subdivision contributes, after extracting the two original gamma factors,
+\[
+ \frac{\Gamma(-\tau z_i)\Gamma(-\tau z_j)\Gamma(\tau (z_i+z_j))}
+ {\Gamma(\tau z_i)\Gamma(\tau z_j)\Gamma(-\tau (z_i+z_j))}
+ =-R(\tau z_i)R(\tau z_j)R(-\tau (z_i+z_j)).
+\]
+This gives \eqref{rat}, including the initial minus sign in \eqref{der}.
+
+The gamma product is common to every term, with leading term $-\tau^{-6}/5$. The signed average of the remaining products of $R$ must therefore vanish to order at least six by holomorphy. Since $\sum_{d\in D}d=0$,
+\[
+ \log\prod_{d\in D} R(\tau d)=
+ \frac{2\zeta(3)}3 \tau^3\sum_{d\in D}d^3+
+ \frac{2\zeta(5)}5 \tau^5\sum_{d\in D}d^5+O(\tau^7).
+\]
+The only degree-six term after exponentiation is $2\zeta(3)^2(\sum d^3)^2/9$.
+
+For clarity, Table~\ref{powers} gives the entire remaining arithmetic. Label the first shape by $123$. The ordered triple in the second specifies its images. The choices $123,321$ omit the same side as the first shape and give zero by direct sum. In each other column place $-5$ on each of the six edges in turn, the remaining entries being one. Sum the cubes in the list $D$, square, and add over the six placements.
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$XY$ & $132$ & $213$ & $231$ & $312$\\
+$\sgn(p)$ & $-$ & $-$ & $+$ & $+$\\
+\midrule
+$\D\D$ &7344 &13824&11664&11664\\
+$\D\Ser$&17712&34992&29376&25488\\
+$\Ser\D$&17712&34992&25488&29376\\
+$\Ser\Ser$&31104&59184&46224&46224\\
+\bottomrule
+\end{tabular}
+\caption{Sums of $(\sum_{d\in D}d^3)^2$ over the six exponent placements.}\label{powers}
+\end{table}
+
+For example, in the first entry the side multiplicities are $4,1,1$. The cube sum is $-6$ in four placements and $-60$ in two, giving $7344$. Each signed row total is $2160$. Including the average, the pole coefficient and the exponential coefficient gives
+\[
+ (-1)^l\frac{2160}{6}\left(-\frac15\right)\frac{2}{9}\zeta(3)^2
+ =-16\eta_X\eta_Y\zeta(3)^2 .
+\]
+This proves Lemma~\ref{local}.
+
+\section{An eighteen-loop certificate}\label{example}
+
+Take the following graph $R$ on $1,\ldots,9,A,B$, with $A=10$, $B=11$. Juxtaposition means an unordered edge.
+\begin{equation}\label{edges}
+\begin{array}{c|llllllllllll}
+\text{at terminals}&16&19&28&2B&37&3A\\
+\text{internal}&49&4A&4B&59&5A&5B&67&68&6B&78&79&8A
+\end{array}
+\end{equation}
+This is the block of \cite[Section~2]{long} with terminal $0$ removed. It is connected and $(1\,2\,3)(6\,8\,7)(9\,B\,A)$ acts on it. Two copies glued by the identity and by $(1\,2)$ give the graphs of $M_+$ and $M_-$. They have $19$ vertices and $36$ edges.
+
+Here are all finite checks needed for the example. For a half subset $U$ let $c(U)$ count components on all eleven vertices and $k(U)$ count components meeting the terminals. With $w(U)=2(11-c(U))-|U|$, the minima over nonempty proper subsets are
+\[
+\begin{array}{c|ccc}
+ k(U)&1&2&3\\\hline
+ \min w(U)&3&2&1 .
+\end{array}
+\]
+In particular $w(U)\ge 1+(3-k(U))$. The intersection of the two edge spans has dimension at most $3-k(U)$ for either half, since this is the dimension available on its terminals. For two nonempty proper subsets the joint height is therefore at least two. If one side is empty, the other alone gives the height. If one side is full, its height is two and the intersection dimension is exactly $3-k(U)$ for the other side $U$. The joint height for a nonempty proper $U$ is then at least $3-(3-k(U))\ge1$. This proves \eqref{strict}.
+
+The two recursions \eqref{pre} and \eqref{post} give the following totals, with each sign column recording a positive magnitude.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Number of choices} & \multicolumn{2}{c}{Sum of $F(U)K(U\cup V)$}\\
+ Shape & even & odd & even & odd\\
+\midrule
+$\D$ &273657&274914&$828072$&$7429253/9$\\
+$\Ser$ &224544&225861&$1948600/3$&$5817779/9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $A_{\D}=23395/9$, $A_{\Ser}=28021/9$ and $A_{\D}-A_{\Ser}=-514$. Theorem~\ref{square} now gives \eqref{sharp}, completing Theorem~\ref{main}.
+
+\subsection{Reproduction of the finite calculation}
+
+The following pseudocode specifies the checks using only the edge list and rational arithmetic. Each subset is an 18-bit integer. Component labels can be computed by starting with singleton labels and, for every edge present, replacing all copies of one endpoint label by the other. For a fixed $U$, let $E_{xy}$ consist of unused edges between two distinct component labels $x,y$.
+\begin{quote}\small
+For every subset $U$, compute its labels, $k(U)$ and $w(U)$. Check the three minima above on their indicated domains. Compute $F$ in increasing size for $k=3$ and $K$ in decreasing size for $k=1$. Initialize the four counts and four sums to zero.
+
+For each $U$ with $k(U)=3$ and each permutation $(a,b,c)$ of $(1,2,3)$, let $x,y,z$ be their respective component labels. For each $e\in E_{xy}$ do both of the following.
+\begin{enumerate}
+\item For each unordered pair $\{f,g\}\subset E_{yz}$ record $\D$.
+\item For each component $v$ other than $x,y,z$ and each $(f,g)\in E_{yv}\times E_{vz}$ record $\Ser$.
+\end{enumerate}
+Each record increments the count of its shape and parity by one and adds $F(U)K(U\cup\{e,f,g\})$ to the corresponding sum.
+\end{quote}
+As a check, all denominators in the recursions divide $L=\operatorname{lcm}(1,\ldots,10)$, since $w(U)\le r_R(U)\le10$. Scaling $F(U)$ by $L^{|U|}$ and $K(T)$ by $L^{18-|T|}$ therefore gives an integer computation with a single final divisor $L^{15}$.
+
+\section{Two comparisons at eight loops}\label{eight}
+
+Equality of the first few coefficients can also occur without equal rank sequences. Consider the proposed period identities in \cite[Eq.~(7.1)]{py} and \cite[Eq.~(8.20)]{chak}. The following encodings give the completions from the ancillary file \emph{Periods} of \cite{ps}. The $i$th field lists the higher neighbors of vertex $i$, with $a=10$ and trailing empty fields omitted.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Label & Higher neighbors\\\midrule
+$P_{8,30}$ & \texttt{2345 34a 68 79 678 79 a 9a a}\\
+$P_{8,36}$ & \texttt{2345 368 79 567 8a 9a 89 a a}\\
+$P_{8,31}$ & \texttt{2345 349 67 8a 678 9a 9a 9a}\\
+$P_{8,35}$ & \texttt{2345 369 78 568 79 7a a 9a a}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Delete any one vertex. The resulting $16$-edge graphs satisfy \eqref{strict} and have $h=8$. Their common values within each pair are
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Completions & $H_M$ & $C_M$ & Four-edge counts for deletion of $1$\\\midrule
+$P_{8,30},P_{8,36}$ & $1724488/3$ & $1928220/215561$ & $36,\ 46$\\
+$P_{8,31},P_{8,35}$ & $536760$ & $39272/4473$ & $28,\ 34$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column counts four-edge subsets containing a cycle. These are exactly the subsets of rank less than four, each occurring as a prefix $4!12!$ times. The different counts disprove equality of the word distributions for these deletions.
+
+For a direct computation, tabulate all subset ranks by component counts, check \eqref{strict} and compute prefix and suffix sums $f,g$ as in \eqref{pre} and \eqref{post}, now on \emph{all} subsets of the deletion with denominator $\om$ in both recursions. Use $f(\varnothing)=g(E)=1$ and never divide at the opposite endpoints. Then $H=\sum_e f(E-e)$. For every prefix set $U$ and disjoint unordered block $V$ of size two or three put $T=U\cup V$. Add the following quantities times $f(U)g(T)$ to obtain $HC_M$.
+\begin{itemize}
+\item For a pair whose two singletons are bases of the minor, add $3(\om(U)+1)+1$, accounting for both orders.
+\item For a triple with three or two bases add $-78/12$ or $-36/12$, respectively, accounting for all six orders.
+\item All remaining cases contribute zero.
+\end{itemize}
+These rules follow from Section~\ref{low} before the word substitutions. They provide a second way to check \eqref{cubic}. Neither equality of periods at $s=1$ follows from these calculations.
+
+\section{Scope}
+
+A local integral with five gap variables accounts for the first failure of rank-sequence determination. For the three-terminal family it detects a signed excess of doubled over subdivided paths after contracting a prefix. This suggests two further questions. Which six-element minor statistics suffice for arbitrary binary matroids? When $A_{\D}=A_{\Ser}$, which larger blocks can distinguish the two gluings? The square in Theorem~\ref{square} controls a Taylor coefficient only. A comparison at a finite positive parameter requires additional analysis.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{ahl} N. Arkani-Hamed, S. He and T. Lam. Stringy canonical forms. \arx{1912.08707v3}.
+\bibitem{ben} D. Benedetti. Tropicalization and functional renormalization group. \arx{2612.06179v1}.
+\bibitem{bk} J. E. Bonin and J. P. S. Kung. The $\mathcal G$-invariant and catenary data of a matroid. \arx{1510.00682v4}.
+\bibitem{bor} M. Borinsky. Tropicalized quantum field theory and global tropical sampling. \arx{2508.14263v2}.
+\bibitem{chak} M. Chakraborty, M. Klann, S.-O. Moch, P. Mukherjee, T. Porsche, O. Schnetz and L. A. Shumilov. Graphical functions by examples. \arx{2604.25739v2}.
+\bibitem{der} H. Derksen. Symmetric and quasi-symmetric functions associated to polymatroids. \arx{0801.4393v1}.
+\bibitem{df} H. Derksen and A. Fink. Valuative invariants for polymatroids. \arx{0908.2988v2}.
+\bibitem{long} C. D. Long. An irreducible counterexample to the Hepp-bound conjecture. \href{https://hexagonmath.org/2612.01992v1}{Hexagon 2612.01992v1}.
+\bibitem{note} C. D. Long. Two eight-loop tests and the first corrections to the Hepp bound. \href{https://github.com/long-mathematics/feynman-periods/blob/3bd31c91fd331d4add7065fcda43b49b8cde0663/hepp-bound/followup/tropical.md}{Project note, revision 3bd31c9}.
+\bibitem{pan} E. Panzer. Hepp's bound for Feynman graphs and matroids. \arx{1908.09820v3}.
+\bibitem{ps} E. Panzer and O. Schnetz. The Galois coaction on $\phi^4$ periods. \arx{1603.04289v2}.
+\bibitem{py} E. Panzer and K. Yeats. Feynman symmetries of the Martin and $c_2$ invariants of regular graphs. \arx{2304.05299v2}.
+\bibitem{tutte} W. T. Tutte. Codichromatic graphs. \emph{J. Combin. Theory Ser. B} 16 (1974), 168--174.
+\end{thebibliography}
+\end{document}
