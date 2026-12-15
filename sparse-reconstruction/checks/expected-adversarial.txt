@@ -1,0 +1,8 @@
+n=96 scaled differences: -0.378790814 (limit -3/8), -0.001590525 (limit -5/3136)
+n=192 scaled differences: -0.376862416 (limit -3/8), -0.001592514 (limit -5/3136)
+n=384 scaled differences: -0.375923271 (limit -3/8), -0.001593465 (limit -5/3136)
+t=0.01 Laplace difference / sqrt(t) = 0.854945647 (limit 0.886226925)
+t=0.0001 Laplace difference / sqrt(t) = 0.883720345 (limit 0.886226925)
+t=1e-06 Laplace difference / sqrt(t) = 0.885976978 (limit 0.886226925)
+Skew 3D simplex (support index 5, period 7): returns through n=42 passed.
+W4: H=572 M1=14 M2=84096 CT1=28 CT2=7884

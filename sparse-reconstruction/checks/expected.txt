@@ -1,0 +1,7 @@
+Doubled triangular support: all coefficients through n=30 passed.
+n=128, relative correction times n: real 0.21502021, torus -0.21497593
+n=256, relative correction times n: real 0.21501058, torus -0.21498845
+n=512, relative correction times n: real 0.21500541, torus -0.21499435
+Predicted limits: 43/200 and -43/200
+K4: H=84, n=1, M=6, CT=12
+K4: H=84, n=2, M=2016, CT=756

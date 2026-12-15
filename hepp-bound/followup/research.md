@@ -1,25 +1,27 @@
 # Research priorities after the Hepp counterexample
 
-14 December 2026 · Working recommendations · [Published paper](https://hexagonmath.org/2612.01992v1) · [Follow-up arguments](README.md)
+15 December 2026 · Working recommendations · [Published paper](https://hexagonmath.org/2612.01992v1) · [Follow-up arguments](README.md)
 
 The goal is a combinatorial test for equality of primitive four-dimensional $\phi^4$ periods. The 18-loop example rules out the Hepp bound alone. The most useful replacement to study is the **entire Martin sequence**, with the explicit aim of finding a finite, verifiable certificate. The open reverse direction asks whether one real period determines that sequence.
 
 ## Paper recommendations
 
-| Priority | Proposed paper | Why it could stand on its own | What to do before submission |
+| Priority | Research direction | Contribution | Next step |
 | --- | --- | --- | --- |
-| 1 | *Sparse constant terms and Mellin integrals of positive Laurent polynomials* | A uniqueness theorem beyond graph polynomials, with Martin reconstruction and the five-twist as applications | Have the saddle comparison and the pole extraction checked independently. Compare the actual scope with Brown, Panzer and Yeats and with work on Laurent periods. |
+| 1 | [Sparse reconstruction of Laurent polynomial periods and Mellin integrals](../../sparse-reconstruction/) · Submitted to Hexagon | Sparse positive observations determine all return probabilities. The applications include Martin reconstruction and the five-twist. | Seek effective bounds and finite certificates for comparing graphs. |
 | 2 | *Rank sequences and the first corrections to the Hepp bound* | A local expansion, a universal quadratic term, a computable cubic term and a fifth-order agreement theorem for binary matroids under the stated rank hypothesis | Obtain an independent derivation of the local integrals and a second implementation. Decide sharpness at order six or supply a rigorous error estimate. |
 | 3 | *Divisibility obstructions in Martin-sequence reconstruction* | An all-index obstruction to a natural test at 3 and a possible general way to improve recurrence precision | Audit the formal-group input and either prove a graph-specific theorem or demonstrate a broader class of applications. Keep the polynomial example separate from any claim about graphs. |
 
-These are proposals for development. The follow-up arguments are AI-generated and have had neither human nor formal proof verification. The linked checks reproduce finite computations only. No priority claim is made.
+The second and third papers are proposals. The follow-up arguments are AI-generated and have had neither human nor formal proof verification. The linked checks reproduce finite computations only. No priority claim is made.
 
-## 1. Develop the general reconstruction theorem first
+## 1. Make reconstruction effective
 
-[The sparse uniqueness argument](sparse.md) uses a torus integral to recover the convergent expansion of a real level-volume density. The density determines the Mellin family. In the opposite direction, leading Laurent coefficients recover constant terms. This is useful even if a separate proof of the graph reconstruction theorem becomes available.
+The [preliminary argument](sparse.md) assumes the exponent differences generate the ambient lattice. The [submitted paper](../../sparse-reconstruction/sparse.pdf) treats general full-dimensional supports containing zero in the interior by normalizing log volume with the support lattice index and accounting for periodic returns. The [mathematical review](../../sparse-reconstruction/REVIEW.md) checks the saddle comparison and recovery from poles.
 
-* **Independent scope.** A finitely supported random walk on $\mathbb Z^d$ with step probabilities $p_a$ has return probability $\operatorname{CT}(\sum_a p_a x^a)^n$ at time $n$. Under the interior and lattice conditions, agreement at infinitely many times implies agreement at every time. Compare [Zhou’s one-dimensional inverse problem](https://arxiv.org/abs/1512.04142v1). The conclusion here concerns return probabilities and Mellin integrals. It does not identify the step distribution.
-* **Attribution.** [Panzer and Yeats](https://arxiv.org/pdf/2304.05299v2#page=9) announce reconstruction of periods and Hepp bounds with Brown. [Panzer’s slides](https://indico.mitp.uni-mainz.de/event/413/contributions/5723/attachments/4051/5363/MAMP2025_Panzer.pdf#page=40) exhibit the Mellin framework. Keep the two specializations in one paper. Lead with the precise hypotheses, sparse agreement and finite crossings.
+* **Effective bounds.** For fixed supports, Theorem 5.1 bounds the order of the first asymptotic discrepancy. A [separate supplement](../../sparse-reconstruction/uniform-crossings.md) bounds the number of positive intersections of distinct continuous transforms. Neither provides a numerical stopping rule. Seek explicit estimates and investigate whether the number of common positive discrete terms for unequal sequences admits a uniform bound.
+
+* **Independent scope.** A finitely supported random walk on $\mathbb Z^d$ with step probabilities $p_a$ has return probability $\operatorname{CT}(\sum_a p_a x^a)^n$ at time $n$. Agreement on a positive return probability at each of infinitely many common times implies agreement at every time, even after removing the interior assumption. Compare [Zhou’s one-dimensional inverse problem](https://arxiv.org/abs/1512.04142v1). The conclusion here concerns return probabilities and Mellin integrals. It does not identify the step distribution.
+* **Attribution.** [Panzer and Yeats](https://arxiv.org/pdf/2304.05299v2#page=9) announce reconstruction of periods and Hepp bounds with Brown. [Panzer’s slides](https://indico.mitp.uni-mainz.de/event/413/contributions/5723/attachments/4051/5363/MAMP2025_Panzer.pdf#page=40) exhibit the Mellin framework. Section 7 of the submitted paper states the rank hypotheses and deduces the graph results from sparse reconstruction.
 * **Short application.** [Five-twist invariance](README.md#consequence-for-the-five-twist) for ordinary unweighted endpoints only needs the integer moments and pole argument. This is the easiest part to send for independent checking. A separate short note would make sense if it yields additional graph identities.
 * **Practical objective.** Construct a common polynomial recurrence for a pair of Martin sequences with a certificate of validity. Check enough initial terms to start the recurrence beyond every nonnegative integer zero of its leading coefficient. Induction would then prove equality. [Panzer and Yeats, Corollary 5.22](https://arxiv.org/pdf/2304.05299v2#page=41) gives existence of recurrences. Fitting a recurrence to data supplies no such certificate.
 

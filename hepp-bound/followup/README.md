@@ -1,5 +1,7 @@
 # From the Martin sequence to the period and Hepp bound
 
+The [sparse reconstruction paper](../../sparse-reconstruction/) strengthens the graph result below. Under the strict rank inequalities, agreement at infinitely many common indices suffices. See also the [separate uniform crossings bound](../../sparse-reconstruction/uniform-crossings.md).
+
 These follow-up notes are separate from [the 18-loop counterexample](https://hexagonmath.org/2612.01992v1). The main point is that an entire sequence of integers determines a family of real integrals. The value at one gives the period, and the leading Laurent coefficient at zero gives the Hepp bound. The converse from **one** real period to the sequence remains open here.
 
 [Panzer and Yeats, §1.3 after Conjecture 1.10](https://arxiv.org/pdf/2304.05299v2#page=9) already announce reconstruction of the period and Hepp bound in work with Brown. See also [Panzer’s Mainz slides, pp. 40–43](https://indico.mitp.uni-mainz.de/event/413/contributions/5723/attachments/4051/5363/MAMP2025_Panzer.pdf#page=40). We give a direct argument below and make no priority claim.

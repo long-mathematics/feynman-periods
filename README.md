@@ -2,6 +2,18 @@
 
 This repository studies when Feynman integrals satisfy algebraic relations, which graph invariants can detect equal periods, and which combinations of integrals survive in physical observables.
 
+## Sparse reconstruction
+
+**[Sparse reconstruction of Laurent polynomial periods and Mellin integrals](sparse-reconstruction/sparse.pdf)**
+
+Christopher D. Long · Submitted to Hexagon · 15 December 2026 UTC · `2612.02228v1` (under review) · [Submission record](sparse-reconstruction/submission.md)
+
+[Results and reproducibility](sparse-reconstruction/) · [Source](sparse-reconstruction/sparse.tex) · [Mathematical review](sparse-reconstruction/REVIEW.md) · [Uniform crossings supplement](sparse-reconstruction/uniform-crossings.md)
+
+If two finite-range lattice walks have the same **positive** return probability at infinitely many common times, their return probabilities agree at every time. For graphs satisfying the strict rank inequalities in Section 7, any infinite subsequence of the Martin sequence with known indices determines the full Mellin family, the Feynman period and the Hepp bound. Whether a single period determines the sequence remains open here.
+
+The manuscript is primarily AI-generated. The contributor reports that no part has been checked and understood by a human.
+
 ## Hepp bounds and graph periods
 
 **[An irreducible counterexample to the Hepp-bound conjecture](hepp-bound/hepp-bound.pdf)**
@@ -20,7 +32,7 @@ Separate [follow-up notes](hepp-bound/followup/) give an argument recovering the
 
 **[Research priorities and proposed papers](hepp-bound/followup/research.md)**
 
-The first priority is [reconstruction from sparse data](hepp-bound/followup/sparse.md) for positive Laurent polynomials under explicit support conditions. The other two directions are [tropical corrections from rank sequences](hepp-bound/followup/tropical.md) and [an arithmetic obstruction at 3](hepp-bound/followup/diagonal.md) in a polynomial model. The notes distinguish the proofs and exact computations from the open graph questions.
+The next goal after sparse reconstruction is a finite certificate for comparing Martin sequences, starting with the eight-loop pairs. The other two directions are [tropical corrections from rank sequences](hepp-bound/followup/tropical.md) and [an arithmetic obstruction at 3](hepp-bound/followup/diagonal.md) in a polynomial model. The notes distinguish the proofs and exact computations from the open graph questions.
 
 ## Equal-mass sunrise
 

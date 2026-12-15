@@ -20,6 +20,8 @@ The 18-loop proof is independent of the 107-loop hypothesis. Appendix A gives th
 
 ## Follow-up notes
 
+The [sparse reconstruction paper](../sparse-reconstruction/) shows that under the strict rank inequalities, any infinite subsequence of Martin values with known indices determines the full Mellin family.
+
 These AI-generated notes are separate from the Hexagon paper.
 
 [Research priorities and proposed papers](followup/research.md) ranks the analytic, combinatorial and arithmetic projects and lists the open steps for each.

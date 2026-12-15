@@ -1,5 +1,7 @@
 # How much of the sequence is needed?
 
+This preliminary proof assumes that the support differences generate the ambient lattice. The [submitted paper](../../sparse-reconstruction/) handles periodic returns and sublattices and specifies when the common observations must be positive.
+
 The [reconstruction argument](README.md) gives a stronger uniqueness result. Exact agreement at an arbitrary infinite set of indices suffices. This also limits how often two different Mellin families can cross.
 
 ## Statement for positive Laurent polynomials
