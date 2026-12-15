@@ -1,6 +1,6 @@
 # An irreducible counterexample to the Hepp-bound conjecture
 
-Christopher D. Long · Submitted to Hexagon on 14 December 2026 · `2612.01992` · [Submission details](submission.md)
+Christopher D. Long · Published on Hexagon · 14 December 2026 · [2612.01992v1](https://hexagonmath.org/2612.01992v1) · [Publication record](submission.md)
 
 [Paper](hepp-bound.pdf) · [LaTeX source](hepp-bound.tex) · [Mathematical review](REVIEW.md) · [Prior work](PRIORITY.md)
 

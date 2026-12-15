@@ -6,7 +6,7 @@ This repository studies when Feynman integrals satisfy algebraic relations, whic
 
 **[An irreducible counterexample to the Hepp-bound conjecture](hepp-bound/hepp-bound.pdf)**
 
-Christopher D. Long · Submitted to Hexagon on 14 December 2026 · `2612.01992` · [Submission details](hepp-bound/submission.md)
+Christopher D. Long · Published on Hexagon · 14 December 2026 · [2612.01992v1](https://hexagonmath.org/2612.01992v1) · [Publication record](hepp-bound/submission.md)
 
 [Source](hepp-bound/hepp-bound.tex) · [Reproduce the calculations](hepp-bound/) · [Mathematical review](hepp-bound/REVIEW.md) · [Prior work](hepp-bound/PRIORITY.md)
 

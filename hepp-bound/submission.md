@@ -1,6 +1,6 @@
-# Hexagon submission record
+# Hexagon publication record
 
-Hexagon received **An irreducible counterexample to the Hepp-bound conjecture** on 14 December 2026 at 08:54 UTC and assigned **`hexagon:2612.01992`**. The PDF compiled successfully. As of 14 December 2026, the submission was awaiting moderator review.
+Hexagon published **[An irreducible counterexample to the Hepp-bound conjecture](https://hexagonmath.org/2612.01992v1)** as a preprint on 14 December 2026. The version 1 identifier is `hexagon:2612.01992v1`. Hexagon received the submission at 08:54 UTC that day.
 
 ## Contributor
 
