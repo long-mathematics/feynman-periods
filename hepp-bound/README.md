@@ -18,6 +18,24 @@ Across the 24 gluings, the ordinary Martin polynomial distinguishes whether the 
 
 The 18-loop proof is independent of the 107-loop hypothesis. Appendix A gives the finite calculations. The [review](REVIEW.md) describes the AI-assisted checks and the analytic steps that merit independent review. The text is primarily AI-generated. The contributor reports that no part has been checked and understood by a human.
 
+## Follow-up notes
+
+These AI-generated notes are separate from the Hexagon paper.
+
+[Research priorities and proposed papers](followup/research.md) ranks the analytic, combinatorial and arithmetic projects and lists the open steps for each.
+
+- [Sparse uniqueness](followup/sparse.md) extends the reconstruction argument to positive Laurent polynomials with specified support conditions. This limits the possible coincidences of the Mellin families for all three 13-loop pairs.
+- [A divisibility obstruction at 3](followup/diagonal.md) gives a polynomial example outside the graph class and a proof covering every multiplier in the test.
+- [Reconstruction from the Martin sequence](followup/) gives a proof of the equivalence with equality of the full Mellin family and a deduction for the five-twist. The note credits the earlier announcement by Panzer and Yeats with Brown.
+- [Tropical corrections](followup/tropical.md) explains the universal quadratic term and checks the cubic coefficient for all 40 vertex deletions of the four completions in two conjectured eight-loop identities. Equality at the physical parameter remains open here. For the 18-loop pair, the rank-sequence argument gives agreement through fifth order at the tropical limit.
+
+To reproduce the follow-up computations separately, run the following from this directory with Python 3.10 or later.
+
+~~~sh
+(python3 followup/local.py && python3 followup/eight.py && python3 followup/diagonal.py) > actual-followup.txt
+diff -u followup/checked.txt actual-followup.txt
+~~~
+
 ## Reproduce the finite calculations
 
 Run from the `hepp-bound/` directory on a Unix-like system with Python 3.10 or newer, g++ with C++20 support, and the Boost.Multiprecision headers. No external Python packages, network access or mathematical solver are required. The reference run used Python 3.14.4 and g++ 15.2.

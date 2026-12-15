@@ -16,6 +16,12 @@ Does equality of Hepp bounds force equality of Feynman periods? The paper gives 
 
 The reverse implication in [Panzer’s Conjecture 1.2](https://ems.press/content/serial-article-files/39461#page=4) remains open here. The paper also examines [Baraiya’s three 13-loop pairs](https://doi.org/10.5281/zenodo.24560046) and gives a separate 107-loop comparison conditional on an arithmetic hypothesis.
 
+Separate [follow-up notes](hepp-bound/followup/) give an argument recovering the Mellin family, the period and the Hepp bound from the entire Martin sequence. They also explain the five-twist case. Exact [eight-loop calculations](hepp-bound/followup/tropical.md) verify agreement through cubic order at the tropical limit for two conjectured pairs. Both period equalities remain open here.
+
+**[Research priorities and proposed papers](hepp-bound/followup/research.md)**
+
+The first priority is [reconstruction from sparse data](hepp-bound/followup/sparse.md) for positive Laurent polynomials under explicit support conditions. The other two directions are [tropical corrections from rank sequences](hepp-bound/followup/tropical.md) and [an arithmetic obstruction at 3](hepp-bound/followup/diagonal.md) in a polynomial model. The notes distinguish the proofs and exact computations from the open graph questions.
+
 ## Equal-mass sunrise
 
 **[The Arithmetic of the Equal-Mass Sunrise Feynman Integral](sunrise/sunrise.pdf)**
