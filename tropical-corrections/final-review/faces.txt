@@ -1,0 +1,13 @@
+DD 108 signed face factor counts all zero
+DD 32 0 96 96 signed 160 log constant -16
+DS 246 signed face factor counts all zero
+DS 32 32 128 96 signed 160 log constant 16
+SD 246 signed face factor counts all zero
+SD 32 32 96 128 signed 160 log constant 16
+SS 108 signed face factor counts all zero
+SS 0 32 96 96 signed 160 log constant -16
+Original Table 1
+DD 7344 13824 11664 11664 signed 2160 lower odd sums 0 0
+DS 17712 34992 29376 25488 signed 2160 lower odd sums 0 0
+SD 17712 34992 25488 29376 signed 2160 lower odd sums 0 0
+SS 31104 59184 46224 46224 signed 2160 lower odd sums 0 0

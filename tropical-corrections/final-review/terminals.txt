@@ -1,0 +1,8 @@
+Edges 16 19 28 2B 37 3A 49 4A 4B 59 5A 5B 67 68 6B 78 79 8A
+Minimum heights 3 2 1
+Intervals of length three from discrete to indiscrete 2690104
+(-1, 0) 274914 7429253/9
+(0, -1) 225861 5817779/9
+(0, 1) 224544 1948600/3
+(1, 0) 273657 828072
+D S D-S final 23395/9 28021/9 -514 8454272/3

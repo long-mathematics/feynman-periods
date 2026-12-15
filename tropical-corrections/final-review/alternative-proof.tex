@@ -1,0 +1,115 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,lmodern,microtype,fancyhdr,xcolor}
+\usepackage[margin=1.08in,headheight=15pt]{geometry}
+\definecolor{ink}{HTML}{143E58}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={The six-edge integral by real differentiation}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Tropical corrections to the Hepp bound}
+\fancyhead[R]{\small\color{ink}Independent calculation of Lemma 4.1}
+\fancyfoot[C]{\thepage}\renewcommand\headrulewidth{.3pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathsf D}
+\newcommand{\Sy}{\mathsf S}
+\newcommand{\dif}{\,d}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink}The six-edge integral by real differentiation\par}
+\smallskip
+A second proof of Lemma 4.1 in \emph{Rank sequences and tropical corrections to the Hepp bound}
+\end{center}
+
+\noindent
+The idea is to differentiate once in every log coordinate before separating the graphs. This kills all disconnected terms pointwise. Every integral below converges absolutely for sufficiently small real parameters. We use the rank and face arguments of Sections 2 and 4 of the manuscript, and no meromorphic continuation.
+
+\section*{1. A decaying sum on log space}
+Each half has ordered terminals $1,2,3$, one edge $12$, and either two parallel edges from $2$ to $3$ (type $\D$) or two edges in series there (type $\Sy$). Fix types $X,Y$. Glue the second half to the first by $p\in S_3$ and call the tree polynomial $B_p$. Write $l$ for the number of halves of type $\Sy$, so all polynomials have degree $2+l$. Set
+\[
+ f_p(y)=\log B_p(e^y),\qquad
+ F(y)=\frac1{6!}\sum_{\pi\in S_6}\sum_p\sgn(p) f_p(\pi y).
+\]
+The sum is invariant under common translation. On the quotient of $\R^6$ by this translation use measure $dy$ obtained by fixing $y_6=0$. Any coordinate may be pinned, by a linear map of absolute determinant one.
+
+In a chamber of decreasing coordinates let $t_j=\exp(y_{j+1}-y_j)$ in chamber order. Each $f_p$ splits into a linear greedy term and $\log Q$ as in (2.1). The linear terms cancel because the alternating sum of rank words is zero. Indeed, for fixed edge order the terminal partitions along the second half's prefixes admit a common transposition, and composing $p$ with it preserves the joint ranks.
+
+The sum of logs vanishes on each proper face $t_j=0$. To see this, the two factors of $Q$ there are the ordered restriction and contraction polynomials. Splitting the signed word count after position $j$ gives a zero tensor. Both block sizes are at most five. Lemma 2.1 therefore gives zero signed counts of each pair of types, and summing all orders within those types cancels their logs pointwise. This step can also be checked just by listing trees and comparing the two sets of monomials at each cut.
+
+Thus $F$ is the same sum with each log replaced by its full five-gap alternating difference. It is smooth on the closed gap cube and is $\prod_j t_j$ times a smooth bounded function there, by repeated integration of derivatives. Log-coordinate derivatives preserve this bound since they act by combinations of $t_j\partial_{t_j}$. The decay is $O(e^{-\operatorname{osc}y})$, where $\operatorname{osc}y=\max y_i-\min y_i$. All $6!$ chambers have the same integral and their number cancels the average. In the notation of Section 4,
+\begin{equation}\label{int}
+ \int F(y)\dif y=\sum_p\sgn(p)L(N_p(X,Y)).
+\end{equation}
+\newpage
+\section*{2. A convergent binary integration rule}
+Put $D=\partial_{y_1}\cdots\partial_{y_6}$, differentiating before pinning a coordinate. For real $a_i$ near zero with $\sum a_i=0$, integration by parts gives
+\begin{equation}\label{parts}
+ \int e^{a\cdot y}D F(y)\dif y
+  =\left(\prod_i a_i\right)\int e^{a\cdot y}F(y)\dif y .
+\end{equation}
+Indeed, the sixth derivative on the quotient acts as $-\sum_{i<6}\partial_{y_i}$. Each integration by parts gives $-a_i$, including $-a_6$. The exponential decay on page 1 justifies all six steps.
+
+For the left side we can now integrate each differentiated summand separately. A graph occupying only two sides splits at a vertex, so its log is a sum on disjoint proper subsets and $Df_p=0$. For three occupied sides define
+\[
+ M_\epsilon(x,y)=\epsilon\log(e^{\epsilon x}+e^{\epsilon y}),\qquad \epsilon=\pm1 .
+\]
+The effective log variables of subdivided sides are computed by $M_-$, and parallel bundles by iterating $M_+$. Write $v_1,v_2,v_3$ for the resulting side logs. The log tree polynomial differs from
+\[
+ \log(e^{-v_1}+e^{-v_2}+e^{-v_3})=-M_-(M_-(v_1,v_2),v_3)
+\]
+only by functions of proper subsets. In fact a subdivision contributes the additional log of a sum of two edge variables, and the triangle polynomial contributes $\sum_k v_k$ besides the displayed expression. All these additional terms disappear under $D$.
+
+Consider a pair of leaves $x,y$ combined at a node $u=M_\epsilon(x,y)$. Put $v=e^{\epsilon(x-u)}$, so $x=u+\epsilon\log v$ and $y=u+\epsilon\log(1-v)$. For an outer function $g$ already differentiated once in every other leaf,
+\[
+ \partial_x\partial_y g(u)=v(1-v)(g''(u)-\epsilon g'(u)),\qquad
+ \dif x\dif y=\frac{\dif u\dif v}{v(1-v)}.
+\]
+When another variable remains, pin that variable. For exponents $a,b$ on the leaves, integrate $v$ and integrate the $g''$ term by parts in $u$. This replaces the pair by a single derivative with exponent $a+b$ and multiplier
+\begin{equation}\label{node}
+ -(a+b+\epsilon)\,\mathrm B(1+\epsilon a,1+\epsilon b)
+ =-\epsilon\frac{\Gamma(1+\epsilon a)\Gamma(1+\epsilon b)}
+                      {\Gamma(1+\epsilon(a+b))}.
+\end{equation}
+At the final pair take $u=0$ as section. Equivalently $x-y=\epsilon\log(v/(1-v))$. Here $a+b=0$ and the outer function is linear, giving the same rule.
+
+For rigor, every fully mixed derivative of such a binary expression, with any further derivatives, decays exponentially in the oscillation of its leaves. Induct from the one-leaf derivative $1$. The displayed chain rule supplies $v(1-v)\le e^{-|x-y|}$ times derivatives fully mixed in the reduced leaves. Further derivatives preserve this factor since derivatives of $v$ have it as a factor and derivatives of $u$ are bounded. The old oscillation is at most the reduced one plus $2|x-y|+2\log 2$. This proves the claim, including the decay of $g'$ needed above.
+\newpage
+\section*{3. Extracting the sixth moment}
+Choose $a_i=t z_i$ with three $z_i=1$ and three $z_i=-1$. Now $\prod a_i=-t^6$. In \eqref{parts} the average over labels on the left is equivalent to a uniform average over the twenty choices of the positive triple. The coefficient of $t^6$ on the right is minus the integral in \eqref{int}. All differentiations are justified by exponential decay. It is harmless that many partial sums of exponents vanish.
+
+For the four permutations occupying three sides, apply \eqref{node} five times. There are $l$ negative nodes at subdivisions, $3-l$ positive parallel nodes and two negative nodes combining the three side logs. Including the outer minus sign gives overall sign $(-1)^l$. Write $C_k$ for the sum of the $z_i$ on side $k$ and put $R(w)=\Gamma(1-w)/\Gamma(1+w)$. The product of the five factors with the outer sign equals
+\[
+ (-1)^l [\Gamma(1+t)\Gamma(1-t)]^3
+ \prod_{k=1}^3 R(t C_k)
+ \prod_{\text{split pairs }i,j}
+    R(tz_i)R(tz_j)R(-t(z_i+z_j)).
+\]
+Indeed, the factors on adjoining nodes of the same sign telescope. At a change of sign their ratio is $R$ or its reciprocal. If a subdivision is the only link on its side, its last ratio cancels that side's ratio.
+
+The gamma prefactor is even and common. The logarithm of the remaining product of ratios is odd with zero linear coefficient. Its cubic term is $2\zeta(3)t^3 T$, where
+\[
+ T=C_1 C_2 C_3-\sum_{\text{split pairs }i,j}(z_i+z_j).
+\]
+This follows by expanding $\log\Gamma(1+w)$ at zero, using $\sum C_k=0$ and $z_i z_j(z_i+z_j)=z_i+z_j$. The constant products cancel in the signed sum since two triangle permutations are even and two odd. The only degree-six contribution is therefore $2\zeta(3)^2 T^2$ times the overall sign.
+
+Index each side by its missing terminal. If $p=(i,j,k)$ in one-line notation, form the vector of side sums by adding $z_1$ to slot $3$, $z_2+z_3$ to slot $1$, $z_4$ to slot $k$ and $z_5+z_6$ to slot $i$. Summing $T^2$ over all twenty placements gives
+\begin{center}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+$XY$ & $132$ & $213$ & $231$ & $312$ & signed total $(-,-,+,+)$\\
+\midrule
+$\D\D$&32&0&96&96&160\\
+$\D\Sy$&32&32&128&96&160\\
+$\Sy\D$&32&32&96&128&160\\
+$\Sy\Sy$&0&32&96&96&160\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example in the first entry the single edges occupy two separate sides. Their signs agree in eight placements, giving $T^2=4$, and otherwise $T=0$. Comparing the two sides of \eqref{parts} now gives
+\[
+ \boxed{\displaystyle\sum_p\sgn(p)L(N_p(X,Y))
+ =-(-1)^l\,2\zeta(3)^2\,\frac{160}{20}=-16(-1)^l\zeta(3)^2 .}
+\]
+This recovers the sign and normalization of Lemma 4.1 without assigning an integral to any undifferentiated individual logarithm.
+\end{document}
